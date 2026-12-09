@@ -43,7 +43,9 @@
     "private",
     "merge-fields",
     "merge-locals",
-    "var-all"
+    "var-all",
+    "drop-final",
+    "drop-override"
   ],
   "features": {
     "chronicle": "the Chronicle book, sketches, portraits and page news",

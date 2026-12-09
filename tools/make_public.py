@@ -1885,6 +1885,27 @@ def rw_var_all(out):
     return '%d files' % rewrite_files(out, var_edit('all'))
 
 
+def rw_drop_final(out):
+    """'final' on parameters and local variables goes (also catch and for variables); never
+    on fields or constants, nor on a local class. Java 8+ treats them as effectively final,
+    so lambdas and inner classes still compile. Compiled classes: identical bar the
+    parameter flags in debug info."""
+    def edit(path, s):
+        kd = kinds(blank(s))
+        return sub_code(r'\bfinal\s+(?!(?:static\s+)?(?:class|interface|enum)\b)',
+                        lambda m: '' if kd[m.start()] in ('code', 'paren') else m.group(0), s)
+    return '%d files' % rewrite_files(out, edit)
+
+
+def rw_drop_override(out):
+    """\Override goes (a compile-time check only; the full build keeps it). Compiled
+    classes: identical."""
+    def edit(path, s):
+        s = sub_code(r'(?m)^[ \t]*@Override[ \t]*\r?\n', '', s)
+        return sub_code(r'@Override\s+', '', s)
+    return '%d files' % rewrite_files(out, edit)
+
+
 REWRITES = {
     'lombok': rw_lombok,
     'fqn': rw_fqn,
@@ -1904,6 +1925,8 @@ REWRITES = {
     'merge-fields': rw_merge_fields,
     'merge-locals': rw_merge_locals,
     'var-all': rw_var_all,
+    'drop-final': rw_drop_final,
+    'drop-override': rw_drop_override,
 }
 
 
