@@ -1312,12 +1312,18 @@ or `::follower head tune on` for arrow-key control.
 
 `runelite-plugin.properties` holds the listing metadata and `icon.png` (48x72,
 the hub's maximum) sits in the repository root where the hub build looks for
-it. The icon is generated, not hand-painted, so it can be regenerated or
-tweaked reproducibly:
+it. Both it and the sidebar button (`panel-icon.png`, which RuneLite shows at
+16x16) are the game's own sprites, unchanged: the Friends Chat tab sprite (904)
+at exactly 2x with the follower saying "Ready!", and two Friends Chat rank
+smileys (2825). Dump the sprites from the cache, then build and check both:
 
 ```bash
-powershell -File tools/make-icon.ps1
+cd tools/cache-dumper && gradlew runSpriteProbe --args="--out <dir> 904 2825"
+python tools/make_icons.py <dir>
+python tools/check_icons.py <dir>
 ```
+
+The check fails any icon whose pixels are not the game's.
 
 What remains is process rather than code: fork
 [runelite/plugin-hub](https://github.com/runelite/plugin-hub), add a manifest
