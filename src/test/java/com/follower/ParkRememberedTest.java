@@ -81,6 +81,7 @@ public class ParkRememberedTest
 	 * source, as StayHoldsTest reads the parks: both spawns a login or a hop
 	 * takes put a waiting follower back on its post.
 	 */
+	// public:cut rawids
 	@Test
 	public void bothSpawnsALoginTakesReadThePost() throws IOException
 	{
@@ -105,4 +106,5 @@ public class ParkRememberedTest
 			+ " (PostArrivalTest)", 1, asPost);
 		assertTrue("and the tick keeps the park", source.contains("rememberThePark();"));
 	}
+	// public:end rawids
 }

@@ -807,7 +807,8 @@ public class FollowerPlugin extends Plugin
 				 */
 				private void takeOut(boolean reach)
 				{
-					int[] clip = reach ? parseAnimationIds(config.reachAnimation()) : new int[0];
+					int[] clip = reach ? parseAnimationIds(config.reachAnimation()) : new int[0]; // public:cut rawids
+					// public:else int[] clip = reach ? parseAnimationIds("827") : new int[0];
 					if (clip.length == 0 || follower.isEmotePlaying())
 					{
 						propBehindReach = false;
@@ -1684,7 +1685,7 @@ public class FollowerPlugin extends Plugin
 			|| filming;
 			// public:end posing
 		boolean wantRest = config.restWhenIdle()
-			&& config.restAnimation() > 0
+			&& config.restAnimation() > 0 // public:cut rawids
 			&& !busy
 			&& follower.isSpawned()
 			&& follower.isSettled()
@@ -1694,7 +1695,8 @@ public class FollowerPlugin extends Plugin
 			return;
 		}
 		resting = wantRest;
-		sitOrStand(wantRest, config.restAnimation());
+		sitOrStand(wantRest, config.restAnimation()); // public:cut rawids
+		// public:else sitOrStand(wantRest, 10061);
 	}
 
 	/**
@@ -4559,7 +4561,8 @@ public class FollowerPlugin extends Plugin
 	 */
 	private com.follower.appearance.SpotAnimRepository.Entry spawnGraphic()
 	{
-		int[] ids = parseAnimationIds(config.spawnGraphic());
+		int[] ids = parseAnimationIds(config.spawnGraphic()); // public:cut rawids
+		// public:else int[] ids = parseAnimationIds("1299");
 		if (ids.length == 0)
 		{
 			return null;
@@ -5598,6 +5601,7 @@ public class FollowerPlugin extends Plugin
 			disabled.add("fail-slip");
 		}
 		// public:end agility,agility-all
+		// public:cut rawids
 		for (String token : config.disabledGroups().split(","))
 		{
 			String trimmed = token.trim().toLowerCase(Locale.ROOT);
@@ -5606,6 +5610,7 @@ public class FollowerPlugin extends Plugin
 				disabled.add(trimmed);
 			}
 		}
+		// public:end rawids
 		return disabled;
 	}
 
@@ -5699,7 +5704,8 @@ public class FollowerPlugin extends Plugin
 					follower.spawn(appearance, at != null ? at : local.getWorldLocation(), null, 0);
 					return;
 				}
-				follower.setSpawnAnimation(parseAnimationIds(config.spawnAnimation()));
+				follower.setSpawnAnimation(parseAnimationIds(config.spawnAnimation())); // public:cut rawids
+				// public:else follower.setSpawnAnimation(parseAnimationIds("715"));
 				spawnFollower(appearance, local, true);
 			}
 		});
@@ -5718,7 +5724,8 @@ public class FollowerPlugin extends Plugin
 			: parkToReturnTo(config.parkedAt(), local.getWorldLocation());
 		WorldPoint free = post != null ? post : behind ? follower.restingTileBehind(local, 2) : null;
 		follower.spawn(appearance, free != null ? free : local.getWorldLocation(),
-			spawnGraphic(), config.spawnGraphicHeight(), post != null);
+			spawnGraphic(), config.spawnGraphicHeight(), post != null); // public:cut rawids
+			// public:else spawnGraphic(), 92, post != null);
 
 		// The very first spawn ever is the one moment naming is cheap and
 		// natural, and both spawns can be it: the queued rebuild a login
@@ -10539,7 +10546,8 @@ public class FollowerPlugin extends Plugin
 			if (local != null && appearanceService.getCurrent() != null)
 			{
 				follower.spawn(appearanceService.getCurrent(), local.getWorldLocation(),
-					spawnGraphic(), config.spawnGraphicHeight());
+					spawnGraphic(), config.spawnGraphicHeight()); // public:cut rawids
+					// public:else spawnGraphic(), 92);
 				sendStatus("Here I am.");
 			}
 			else

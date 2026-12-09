@@ -1121,7 +1121,8 @@ class KeepingCompany
 
 	private void sit()
 	{
-		int pose = config.restAnimation();
+		int pose = config.restAnimation(); // public:cut rawids
+		// public:else int pose = 10061;
 		if (pose <= 0)
 		{
 			return;

@@ -190,6 +190,7 @@ public interface FollowerConfig extends Config
 	 * ::follower gfx <id> set keeps one straight away.
 	 */
 
+	// public:cut rawids
 	@ConfigItem(
 		keyName = "spectateShieldAnimation",
 		name = "Shield summon animation",
@@ -334,6 +335,7 @@ public interface FollowerConfig extends Config
 	{
 		return 246;
 	}
+	// public:end rawids
 
 	// public:end spectate-shield
 	// public:end spectate,spectate-keep-fight-lines
@@ -487,6 +489,7 @@ public interface FollowerConfig extends Config
 		return 15;
 	}
 
+	// public:cut rawids
 	@ConfigItem(
 		keyName = "spawnAnimation",
 		name = "Arrival animation",
@@ -542,6 +545,7 @@ public interface FollowerConfig extends Config
 	{
 		return 92;
 	}
+	// public:end rawids
 
 	@ConfigItem(
 		keyName = "hideInPvp",
@@ -1396,6 +1400,7 @@ public interface FollowerConfig extends Config
 	}
 
 	// public:end agility,agility-all
+	// public:cut rawids
 	@ConfigItem(
 		keyName = "restAnimation",
 		name = "Rest pose",
@@ -1424,6 +1429,7 @@ public interface FollowerConfig extends Config
 		// id covers settling AND holding. Same shape as the prayer channel.
 		return 10061;
 	}
+	// public:end rawids
 
 	// public:cut outfit-profiles
 	// Which outfit profile the follower is wearing; managed by the panel
@@ -1652,6 +1658,7 @@ public interface FollowerConfig extends Config
 	}
 
 	// public:end likes
+	// public:cut rawids
 	@ConfigItem(
 		keyName = "reachAnimation",
 		name = "Reaching for something",
@@ -1695,4 +1702,5 @@ public interface FollowerConfig extends Config
 	{
 		return "";
 	}
+	// public:end rawids
 }

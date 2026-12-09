@@ -74,6 +74,7 @@ public class ConfigDefaultsTest
 		assertNotNull(config.defaultOutput());
 	}
 
+	// public:cut rawids
 	@Test
 	public void everyPhraseGroupIsOnByDefault()
 	{
@@ -88,6 +89,7 @@ public class ConfigDefaultsTest
 		assertEquals("nothing should be silenced before the user asks",
 			"", config.disabledGroups());
 	}
+	// public:end rawids
 
 	// public:cut skilling
 	@Test
@@ -132,6 +134,7 @@ public class ConfigDefaultsTest
 		}
 	}
 
+	// public:cut rawids
 	@Test
 	public void animationAndGraphicIdsAreRealNumbers()
 	{
@@ -154,6 +157,7 @@ public class ConfigDefaultsTest
 		}
 		assertTrue("the rest pose has to be something", config.restAnimation() > 0);
 	}
+	// public:end rawids
 
 	// public:cut outfit-profiles,thrall-outfits
 	@Test
@@ -311,6 +315,7 @@ public class ConfigDefaultsTest
 		assertTrue("settings with the same position order arbitrarily: " + clashes, clashes.isEmpty());
 	}
 
+	// public:cut rawids
 	@Test
 	public void silencingByNameSitsWithTheMessagesToggles() throws Exception
 	{
@@ -322,6 +327,7 @@ public class ConfigDefaultsTest
 		assertEquals(FollowerConfig.groupsSection, item.section());
 		assertEquals("after the last toggle", position("groupReactions") + 1, item.position());
 	}
+	// public:end rawids
 
 	@Test
 	public void movementReadsInOrder() throws Exception
@@ -374,6 +380,7 @@ public class ConfigDefaultsTest
 			SpeechOutput.parse(config.defaultOutput().name(), SpeechOutput.OVERHEAD));
 	}
 
+	// public:cut rawids
 	@Test
 	public void theSpawnAnimationSettingIsSomethingTheCodeCanRead()
 	{
@@ -382,6 +389,7 @@ public class ConfigDefaultsTest
 		assertFalse("a blank spawn setting would read as no animation at all",
 			spawn.trim().isEmpty());
 	}
+	// public:end rawids
 	@Test
 	public void thrallOnlyIsOptInAndAbsenceFollowsTheThrall()
 	{

@@ -19,7 +19,8 @@
     "nicknames",
     "long-descriptions",
     "worker",
-    "testhooks"
+    "testhooks",
+    "rawids"
   ],
   "budget": 190000,
   "exclude": [
@@ -79,6 +80,7 @@
     "side-games": "bets, challenges and advice follow-ups",
     "skilling": "skilling company",
     "souvenirs-wishes": "souvenirs and wishes",
+    "rawids": "the raw animation and graphic id settings and the free-text group silencer (the public build uses their defaults)",
     "testhooks": "methods that only tests call, and the tests that call them (the full build keeps both)",
     "spectate": "the spectator: standing clear in fights, fight lines, the shield",
     "spectate-keep-fight-lines": "the spectator, keeping the fight start and end lines",
@@ -180,19 +182,6 @@
         "thrallHintShown"
       ],
       "Advanced": [
-        "reachAnimation",
-        "restAnimation",
-        "spawnAnimation",
-        "spawnGraphic",
-        "spawnGraphicHeight",
-        "spectateShieldAnimation",
-        "spectateShieldChannelAnimation",
-        "spectateShieldChannelEnd",
-        "spectateShieldChannelGraphic",
-        "spectateShieldChannelStart",
-        "spectateShieldEndAnimation",
-        "spectateShieldEndGraphic",
-        "spectateShieldGraphic",
         "verticalOffset"
       ],
       "Combat": [
@@ -225,7 +214,6 @@
         "muted"
       ],
       "Messages": [
-        "disabledGroups",
         "groupArea",
         "groupBoss",
         "groupClock",
