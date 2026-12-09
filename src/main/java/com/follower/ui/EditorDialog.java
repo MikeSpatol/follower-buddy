@@ -1,5 +1,6 @@
 package com.follower.ui;
 
+import com.follower.Resources;
 import com.google.gson.Gson;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -84,7 +85,7 @@ abstract class EditorDialog extends JDialog
 		});
 
 		JButton reload = new JButton("Reload");
-		reload.setToolTipText("Discard unsaved edits and reload from disk");
+		reload.setToolTipText(Resources.text("editorDialogDiscardUnsavedEdits"));
 		reload.addActionListener(e -> refresh());
 		buttons.add(reload);
 		JButton save = new JButton("Save");

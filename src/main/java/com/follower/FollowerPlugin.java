@@ -3464,7 +3464,7 @@ public class FollowerPlugin extends Plugin
 			sketchBook.forgetAll(sketched);
 			context().noteSketchAccount(configManager.getRSProfileKey());
 			// public:end chronicle
-			sendStatus("Forgotten. All of it. Clean page.");
+			sendStatus(Resources.text("followerPluginForgottenAllOf"));
 
 			java.util.List<String[]> rows = memoryRows();
 			javax.swing.SwingUtilities.invokeLater(() ->
@@ -4532,7 +4532,7 @@ public class FollowerPlugin extends Plugin
 			return;
 		}
 		persistOutfit(Outfit.from(local.getPlayerComposition()));
-		sendStatus("Copied your gear onto the follower.");
+		sendStatus(Resources.text("followerPluginCopiedYourGear"));
 	}
 
 	/** Writes the outfit to config and rebuilds. */
@@ -6784,8 +6784,8 @@ public class FollowerPlugin extends Plugin
 		}
 		setConfig("thrallHintShown", true);
 		sendStatus(config.thrallOnly()
-			? "Untick Thrall only and Replace thralls in settings to keep your own."
-			: "Untick Replace thralls in settings to keep your own.");
+			? Resources.text("followerPluginUntickThrallOnly")
+			: Resources.text("followerPluginUntickReplaceThralls"));
 	}
 
 	/**
@@ -7644,7 +7644,7 @@ public class FollowerPlugin extends Plugin
 		{
 			client.addChatMessage(
 				net.runelite.api.ChatMessageType.NPC_EXAMINE, "",
-				"A travelling scribe. Always writing something down.", null);
+				Resources.text("followerPluginATravellingScribe"), null);
 			// Being looked up is worth noticing. The examine text is the
 			// game's line about the follower; a rule gets to give the
 			// follower's line about being looked up.
@@ -7795,7 +7795,7 @@ public class FollowerPlugin extends Plugin
 		// public:else boolean sent = follower.stayAt(besideIt(target));
 		if (!sent)
 		{
-			speak("I can't get to that spot from here.",
+			speak(Resources.text("followerPluginICanT"),
 				com.follower.speech.SpeechOutput.OVERHEAD, null, -1, null);
 		}
 		else
@@ -9333,14 +9333,14 @@ public class FollowerPlugin extends Plugin
 		if (event.getType() == ChatMessageType.GAMEMESSAGE)
 		{
 			String parsed = parseTailAfter(event.getMessage(),
-				"You have unlocked a new music track:");
+				Resources.text("followerPluginYouHaveUnlocked"));
 			if (parsed != null)
 			{
 				context().tally("music");
 				dispatch(TriggerEvent.musicUnlock(parsed));
 			}
 			parsed = parseTailAfter(event.getMessage(),
-				"New item added to your collection log:");
+				Resources.text("followerPluginNewItemAdded"));
 			if (parsed != null)
 			{
 				context().tally("collections");
@@ -9366,7 +9366,7 @@ public class FollowerPlugin extends Plugin
 	 * which is what lets it say "your forty-first" on the day they met.
 	 */
 	private static final java.util.regex.Pattern KILL_COUNT = java.util.regex.Pattern.compile(
-		"^Your (?:completed |subdued )?(.+?)(?: kill| chest| completion| success)? count is:? ?([\\d,]+)");
+		Resources.text("followerPluginYourCompletedSubdued"));
 
 	/** The boss and the number out of a kill-count message, or null for any other message. */
 	static java.util.Map.Entry<String, Integer> parseKillCount(String message)
@@ -10163,7 +10163,7 @@ public class FollowerPlugin extends Plugin
 	}
 
 	/** What the game says at a death, which the death rule answers. */
-	static final String DEATH_MESSAGE = "Oh dear, you are dead";
+	static final String DEATH_MESSAGE = Resources.text("followerPluginOhDearYou");
 
 	@Subscribe
 	public void onActorDeath(net.runelite.api.events.ActorDeath event)
@@ -10413,7 +10413,7 @@ public class FollowerPlugin extends Plugin
 	 * where the follower is. Wording awaits approval (fx/chat-text.json).
 	 */
 	static final String ERRANDS_OFF = Resources.text("errandsOff");
-	static final String ERRAND_MISSED = "That errand can't start here.";
+	static final String ERRAND_MISSED = Resources.text("followerPluginThatErrandCan");
 
 	// public:end errands
 	/**
@@ -10492,7 +10492,7 @@ public class FollowerPlugin extends Plugin
 	private java.util.List<String> commandLines()
 	{
 		java.util.List<String> lines = new java.util.ArrayList<>();
-		lines.add("Type ::follower and one of:");
+		lines.add(Resources.text("followerPluginTypeFollowerAnd"));
 		for (java.util.Map.Entry<String, String> entry : EVERYDAY_COMMANDS)
 		{
 			lines.add(entry.getKey() + " - " + entry.getValue());
@@ -10557,7 +10557,7 @@ public class FollowerPlugin extends Plugin
 			appearanceService.invalidate();
 			follower.despawn();
 			rebuildFollower();
-			sendStatus("Rebuilt from the current outfit.");
+			sendStatus(Resources.text("followerPluginRebuiltFromThe"));
 		});
 	}
 
@@ -10570,7 +10570,7 @@ public class FollowerPlugin extends Plugin
 		clientThread.invoke(() ->
 		{
 			follower.markNeedsReattach();
-			sendStatus("Re-attached the follower to the scene.");
+			sendStatus(Resources.text("followerPluginReAttachedThe"));
 		});
 	}
 
@@ -11224,7 +11224,7 @@ public class FollowerPlugin extends Plugin
 						setConfig("verticalOffset", offset);
 						clientThread.invoke(() -> follower.setVerticalOffset(offset));
 						sendStatus("Height offset " + offset
-							+ (asked > offset ? ", the most it goes" : asked < offset ? ", the least it goes" : "")
+							+ (asked > offset ? Resources.text("followerPluginTheMostIt") : asked < offset ? Resources.text("followerPluginTheLeastIt") : "")
 							+ " (positive lifts).");
 					}
 					catch (NumberFormatException e)
@@ -12223,7 +12223,7 @@ public class FollowerPlugin extends Plugin
 				{
 					sendStatus("  " + entry.getKey() + " - " + entry.getValue());
 				}
-				sendStatus("More in the Follower Buddy side panel.");
+				sendStatus(Resources.text("followerPluginMoreInThe"));
 				// public:cut dev
 				if (config.developerMode())
 				{
@@ -13273,7 +13273,7 @@ public class FollowerPlugin extends Plugin
 		setConfig("firstSpawnNoticeShown", true);
 		sendStatus("Only you can see " + followerName()
 			+ Resources.text("onlyYourScreen"));
-		sendStatus("Type ::follower in chat for commands.");
+		sendStatus(Resources.text("followerPluginTypeFollowerIn"));
 	}
 
 	/**

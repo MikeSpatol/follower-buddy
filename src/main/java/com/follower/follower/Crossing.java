@@ -1,6 +1,7 @@
 // public:file agility,agility-all
 package com.follower.follower;
 
+import com.follower.Resources;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -114,7 +115,7 @@ public final class Crossing
 	{
 		if (frames == null || frames.isEmpty())
 		{
-			throw new IllegalArgumentException("a crossing has at least one frame");
+			throw new IllegalArgumentException(Resources.text("crossingACrossingHas"));
 		}
 		// Rebased so the first frame is time zero whatever clock recorded it.
 		zero = frames.get(0).atMs;

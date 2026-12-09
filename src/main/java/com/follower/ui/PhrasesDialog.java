@@ -235,7 +235,7 @@ public class PhrasesDialog extends EditorDialog // public:cut messages-window
 		top.add(hint, BorderLayout.CENTER);
 
 		// public:cut messages-readonly
-		addLocation.setToolTipText("A new place for the follower to comment on");
+		addLocation.setToolTipText(Resources.text("phrasesDialogANewPlace"));
 		addLocation.addActionListener(e -> addBlankRow());
 		// Only the structural category can add rules; showCategory() keeps the
 		// button's visibility in step with the picked category.
@@ -412,7 +412,7 @@ public class PhrasesDialog extends EditorDialog // public:cut messages-window
 		if (category.structural)
 		{
 			JButton delete = new JButton("Delete");
-			delete.setToolTipText("Remove this rule entirely on Save");
+			delete.setToolTipText(Resources.text("phrasesDialogRemoveThisRule"));
 			delete.addActionListener(e ->
 			{
 				deleted.add(id);
@@ -518,7 +518,7 @@ public class PhrasesDialog extends EditorDialog // public:cut messages-window
 			// had them carry the id back by hand. The plugin knows where you
 			// are standing; the button just asks it.
 			JButton here = new JButton("Use my current location");
-			here.setToolTipText("Fill in the region you are standing in right now");
+			here.setToolTipText(Resources.text("phrasesDialogFillInThe"));
 			here.addActionListener(e ->
 			{
 				int region = currentRegion.getAsInt();
@@ -638,7 +638,7 @@ public class PhrasesDialog extends EditorDialog // public:cut messages-window
 
 			if (warnings.isEmpty())
 			{
-				setStatus("Saved - the follower picks it up within a second", false);
+				setStatus(Resources.text("phrasesDialogSavedTheFollower"), false);
 			}
 			else if (warnings.size() == 1)
 			{

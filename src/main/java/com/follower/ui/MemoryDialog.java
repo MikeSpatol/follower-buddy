@@ -275,7 +275,7 @@ public class MemoryDialog extends JDialog
 
 		rows.add(header("BOOKKEEPING"));
 		rows.add(row("One-time lines already said", c.getSpokenOnce().size()));
-		rows.add(row("Lines counted, to vary them", c.getLineWear().size()));
+		rows.add(row(Resources.text("memoryDialogLinesCountedTo"), c.getLineWear().size()));
 
 		return rows;
 	}
@@ -290,9 +290,9 @@ public class MemoryDialog extends JDialog
 		switch (tree)
 		{
 			case "want-outing":
-				return "Whether you'll take it somewhere";
+				return Resources.text("memoryDialogWhetherYouLl");
 			case "game-hands":
-				return "Which hand it's hiding something in";
+				return Resources.text("memoryDialogWhichHandIt");
 			// public:cut nicknames
 			case "nickname-offer":
 				return "The name it suggested for you";

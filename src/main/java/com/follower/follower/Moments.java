@@ -1,6 +1,7 @@
 // public:file moments
 package com.follower.follower;
 
+import com.follower.Resources;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -533,7 +534,7 @@ public class Moments implements Noticing.Looker // public:cut company-extras,not
 			gestures.spent(Gestures.Gesture.NOTES);
 			// public:end company-extras,gestures
 			log.debug("Big news at {}: going over to write it up", at); // public:cut logs
-			return "the walk over to write it up";
+			return Resources.text("momentsTheWalkOver");
 		}
 		String wrote = tier != Tier.SMALL ? writeUpInPlace(facing, forced) : null; // public:cut dev
 		// public:else String wrote = tier != Tier.SMALL ? writeUpInPlace(facing) : null;
@@ -587,7 +588,7 @@ public class Moments implements Noticing.Looker // public:cut company-extras,not
 			follower.glanceAt(facing, NOTES_TICKS * 600);
 			lookUpAt = now + NOTES_TICKS - 1;
 			log.debug("News: the notes out, facing {}", facing); // public:cut logs
-			return "the notes out where it stands";
+			return Resources.text("momentsTheNotesOut");
 		}
 		skilling.gesture(new int[]{NOD}, FollowerEntity.playerTile(client)); // public:cut skilling
 		// public:else gesture(new int[]{NOD}, FollowerEntity.playerTile(client));

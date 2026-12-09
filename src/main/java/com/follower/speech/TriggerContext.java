@@ -1966,7 +1966,7 @@ public final class TriggerContext
 	private static final Set<String> VAGUE = Resources.words("vague");
 
 	/** The old forms that named only the foe, which a restore says again in the current words. */
-	private static final String[] LEGACY_PREFIXES = {"how close that was with ", "the way that went with "};
+	private static final String[] LEGACY_PREFIXES = {Resources.text("triggerContextHowCloseThat"), Resources.text("triggerContextTheWayThat")};
 
 	/** Whether a memory said this way would tell the player nothing about which moment it was. */
 	public static boolean isVague(String phrase)

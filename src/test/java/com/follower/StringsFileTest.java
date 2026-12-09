@@ -190,6 +190,56 @@ public class StringsFileTest
 		OLD.put("findTip", "Show only the rules in this category whose title, note or lines"
 			+ " contain this");
 		// public:end messages-window
+		// Long text moved out of the code
+		OLD.put("followerPluginTypeFollowerIn", "Type ::follower in chat for commands.");
+		OLD.put("followerPluginMoreInThe", "More in the Follower Buddy side panel.");
+		OLD.put("followerPluginTheLeastIt", ", the least it goes");
+		OLD.put("followerPluginTheMostIt", ", the most it goes");
+		OLD.put("followerPluginReAttachedThe", "Re-attached the follower to the scene.");
+		OLD.put("followerPluginRebuiltFromThe", "Rebuilt from the current outfit.");
+		OLD.put("followerPluginTypeFollowerAnd", "Type ::follower and one of:");
+		OLD.put("followerPluginThatErrandCan", "That errand can't start here.");
+		OLD.put("followerPluginOhDearYou", "Oh dear, you are dead");
+		OLD.put("followerPluginYourCompletedSubdued", "^Your (?:completed |subdued )?(.+?)(?: kill| chest| completion| success)? count is:? ?([\\d,]+)");
+		OLD.put("followerPluginNewItemAdded", "New item added to your collection log:");
+		OLD.put("followerPluginYouHaveUnlocked", "You have unlocked a new music track:");
+		OLD.put("followerPluginICanT", "I can't get to that spot from here.");
+		OLD.put("followerPluginATravellingScribe", "A travelling scribe. Always writing something down.");
+		OLD.put("followerPluginUntickReplaceThralls", "Untick Replace thralls in settings to keep your own.");
+		OLD.put("followerPluginUntickThrallOnly", "Untick Thrall only and Replace thralls in settings to keep your own.");
+		OLD.put("followerPluginCopiedYourGear", "Copied your gear onto the follower.");
+		OLD.put("followerPluginForgottenAllOf", "Forgotten. All of it. Clean page.");
+		OLD.put("crossingACrossingHas", "a crossing has at least one frame");
+		OLD.put("momentsTheNotesOut", "the notes out where it stands");
+		OLD.put("momentsTheWalkOver", "the walk over to write it up");
+		OLD.put("skillingControllerNewTaskIs", "new task is to kill");
+		OLD.put("skillingControllerReturnToA", "return to a slayer master");
+		OLD.put("dialogTreeATreeWith", "a tree with no id");
+		OLD.put("triggerContextTheWayThat", "the way that went with ");
+		OLD.put("triggerContextHowCloseThat", "how close that was with ");
+		OLD.put("editorDialogDiscardUnsavedEdits", "Discard unsaved edits and reload from disk");
+		OLD.put("followerPanelHoverAnItem", "Hover an item to preview it");
+		OLD.put("followerPanelIndexingItemsTry", "Indexing items, try again in a moment...");
+		OLD.put("followerPanelRightClickThe", "  (right-click the slot to clear)");
+		OLD.put("followerPanelShowItemsFrom", "Show items from every slot");
+		OLD.put("followerPanelTypeToFilter", "Type to filter items for this slot");
+		OLD.put("followerPanelRunsTheChosen", "Runs the chosen errand at the next quiet moment");
+		OLD.put("followerPanelPlacesTheFollower", "Places the follower at your feet");
+		OLD.put("followerPanelNameForThe", "Name for the new outfit profile:");
+		OLD.put("followerPanelSaveTheFollower", "Save the follower's current outfit as a new profile");
+		OLD.put("followerPanelChangesSaveTo", "Changes save to the selected profile automatically");
+		OLD.put("followerPanelStripTheFollower", "Strip the follower back to the default body");
+		OLD.put("followerPanelFillEverySlot", "Fill every slot from what you are currently wearing");
+		OLD.put("followerPanelClickToOpen", "Click to open or close this section");
+		OLD.put("followerPanelNotKnownUntil", "not known until you log in");
+		OLD.put("followerPanelAlsoShowLines", "Also show lines in the chatbox");
+		OLD.put("memoryDialogWhichHandIt", "Which hand it's hiding something in");
+		OLD.put("memoryDialogWhetherYouLl", "Whether you'll take it somewhere");
+		OLD.put("memoryDialogLinesCountedTo", "Lines counted, to vary them");
+		OLD.put("phrasesDialogSavedTheFollower", "Saved - the follower picks it up within a second");
+		OLD.put("phrasesDialogFillInThe", "Fill in the region you are standing in right now");
+		OLD.put("phrasesDialogRemoveThisRule", "Remove this rule entirely on Save");
+		OLD.put("phrasesDialogANewPlace", "A new place for the follower to comment on");
 	}
 
 	@Test

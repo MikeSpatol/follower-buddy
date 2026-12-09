@@ -145,7 +145,7 @@ public class FollowerPanel extends PluginPanel
 	private final javax.swing.JComboBox<com.follower.speech.Chattiness> chattinessBox =
 		new javax.swing.JComboBox<>(com.follower.speech.Chattiness.values());
 	private final javax.swing.JCheckBox chatboxBox =
-		new javax.swing.JCheckBox("Also show lines in the chatbox");
+		new javax.swing.JCheckBox(Resources.text("followerPanelAlsoShowLines"));
 	private final javax.swing.JCheckBox errandsBox = new javax.swing.JCheckBox("Go on errands"); // public:cut errands
 
 	/** (config key, value) as the player changes a synced control; set by the plugin. */
@@ -307,7 +307,7 @@ public class FollowerPanel extends PluginPanel
 	public void setRegionId(int region)
 	{
 		SwingUtilities.invokeLater(() -> regionCaption.setText(Ui.html(160, "Your region id: "
-			+ (region > 0 ? Integer.toString(region) : "not known until you log in")
+			+ (region > 0 ? Integer.toString(region) : Resources.text("followerPanelNotKnownUntil"))
 			+ ", for Locations rules.")));
 	}
 
@@ -649,7 +649,7 @@ public class FollowerPanel extends PluginPanel
 	{
 		JLabel label = Ui.label("", ColorScheme.BRAND_ORANGE);
 		JPanel header = headerRow(label);
-		header.setToolTipText("Click to open or close this section");
+		header.setToolTipText(Resources.text("followerPanelClickToOpen"));
 		clickable(header, () -> toggleSection(key));
 
 		JPanel body = Ui.column();
@@ -848,9 +848,9 @@ public class FollowerPanel extends PluginPanel
 	{
 		JPanel buttons = buttonPair();
 		buttons.add(button("Copy my gear",
-			"Fill every slot from what you are currently wearing", () -> onCopyGear.run()));
+			Resources.text("followerPanelFillEverySlot"), () -> onCopyGear.run()));
 		buttons.add(button("Clear all",
-			"Strip the follower back to the default body", () -> onClearAll.run()));
+			Resources.text("followerPanelStripTheFollower"), () -> onClearAll.run()));
 		body.add(buttons);
 		body.add(javax.swing.Box.createVerticalStrut(6));
 		// public:cut outfit-profiles
@@ -891,14 +891,14 @@ public class FollowerPanel extends PluginPanel
 
 		// The autosave behaviour used to live in a hover tooltip, which is
 		// exactly where the one surprising fact about profiles should not be.
-		body.add(caption("Changes save to the selected profile automatically"));
+		body.add(caption(Resources.text("followerPanelChangesSaveTo")));
 
 		JPanel profileButtons = buttonPair();
 		profileButtons.add(button("New profile...",
-			"Save the follower's current outfit as a new profile", () ->
+			Resources.text("followerPanelSaveTheFollower"), () ->
 		{
 			newProfile(javax.swing.JOptionPane.showInputDialog(this,
-				"Name for the new outfit profile:", "New profile",
+				Resources.text("followerPanelNameForThe"), "New profile",
 				javax.swing.JOptionPane.PLAIN_MESSAGE));
 		}));
 
@@ -985,7 +985,7 @@ public class FollowerPanel extends PluginPanel
 	{
 		JPanel buttons = buttonPair();
 		buttons.add(button(stayButton, Resources.text("stayTip"), () -> onFollowEnabled.accept(staying)));
-		buttons.add(button("Come here", "Places the follower at your feet",
+		buttons.add(button("Come here", Resources.text("followerPanelPlacesTheFollower"),
 			() -> onComeHere.run()));
 		body.add(buttons);
 
@@ -1000,7 +1000,7 @@ public class FollowerPanel extends PluginPanel
 		row.setAlignmentX(LEFT_ALIGNMENT);
 		row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 24));
 		row.add(errandBox, BorderLayout.CENTER);
-		row.add(button("Go now", "Runs the chosen errand at the next quiet moment", () ->
+		row.add(button("Go now", Resources.text("followerPanelRunsTheChosen"), () ->
 		{
 			int index = errandBox.getSelectedIndex();
 			if (index >= 0 && index < errandKeys.size())
@@ -1071,13 +1071,13 @@ public class FollowerPanel extends PluginPanel
 		pickerTitle.setBorder(BorderFactory.createEmptyBorder(0, 0, 4, 0));
 		picker.add(pickerTitle);
 
-		search.setToolTipText("Type to filter items for this slot");
+		search.setToolTipText(Resources.text("followerPanelTypeToFilter"));
 		search.setAlignmentX(LEFT_ALIGNMENT);
 		search.setMaximumSize(new Dimension(Integer.MAX_VALUE, 24));
 		search.getDocument().addDocumentListener(Ui.onChange(this::refreshResults));
 		picker.add(search);
 
-		showAll.setText("Show items from every slot");
+		showAll.setText(Resources.text("followerPanelShowItemsFrom"));
 		styleTick(showAll, Resources.text("showAllTip"));
 		showAll.addActionListener(e -> refreshResults());
 		picker.add(showAll);
@@ -1494,7 +1494,7 @@ public class FollowerPanel extends PluginPanel
 		if (open)
 		{
 			pickerTitle.setText("Choose " + slot.name().toLowerCase()
-				+ (current.isItem(slot) ? "  (right-click the slot to clear)" : ""));
+				+ (current.isItem(slot) ? Resources.text("followerPanelRightClickThe") : ""));
 			search.setText("");
 			clearPreview();
 			refreshResults();
@@ -1599,7 +1599,7 @@ public class FollowerPanel extends PluginPanel
 			{
 				if (slotIndex.isEmpty())
 				{
-					resultList.add(hint("Indexing items, try again in a moment..."));
+					resultList.add(hint(Resources.text("followerPanelIndexingItemsTry")));
 				}
 				else
 				{
@@ -1732,7 +1732,7 @@ public class FollowerPanel extends PluginPanel
 	private void clearPreview()
 	{
 		previewIcon.setIcon(null);
-		previewName.setText("Hover an item to preview it");
+		previewName.setText(Resources.text("followerPanelHoverAnItem"));
 		preview.setVisible(false);
 	}
 
