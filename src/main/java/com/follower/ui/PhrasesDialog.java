@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.HashSet; // public:cut messages-readonly
 import java.util.List;
 import java.util.Locale;
-import java.util.Set; // public:cut messages-readonly
+import java.util.Set;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -103,6 +103,15 @@ public class PhrasesDialog extends EditorDialog // public:cut messages-window
 	/** Where "Use my current location" gets its region id; may be null. */
 	private final java.util.function.IntSupplier currentRegion;
 	// public:end messages-readonly
+
+	/** The muted sentences and the way to unmute one; set by the plugin. */
+	private MutedLinesDialog mutedLines;
+
+	public void setMutedLines(java.util.function.Supplier<Set<String>> muted,
+		java.util.function.Consumer<String> unmute)
+	{
+		mutedLines = new MutedLinesDialog(muted, unmute);
+	}
 
 	// public:cut sharevoice
 	/** The export-or-import choice, shared with the side panel; may be null. */
@@ -242,6 +251,16 @@ public class PhrasesDialog extends EditorDialog // public:cut messages-window
 		addLocation.setVisible(category.structural);
 		buttons.add(addLocation);
 		// public:end messages-readonly
+		JButton muted = new JButton(Resources.text("mutedLinesButton"));
+		muted.setToolTipText(Resources.text("mutedLinesTip"));
+		muted.addActionListener(e ->
+		{
+			if (mutedLines != null)
+			{
+				mutedLines.open();
+			}
+		});
+		buttons.add(muted);
 		// public:cut sharevoice
 		JButton share = new JButton("Share...");
 		share.setToolTipText("Export what you have written, or take on somebody else's");

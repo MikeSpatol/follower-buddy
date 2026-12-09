@@ -256,6 +256,32 @@ public class SpeechEngine
 	private boolean sceneQuiet;
 
 	/**
+	 * The sentences the player muted, as templates (see {@link MutedLines}).
+	 * Set by the plugin from the config; never cleared by forgetting.
+	 */
+	private volatile Set<String> mutedLines = Collections.emptySet();
+
+	public void setMutedLines(Set<String> templates)
+	{
+		mutedLines = templates;
+	}
+
+	private boolean isMuted(String template)
+	{
+		return template != null && mutedLines.contains(template.trim());
+	}
+
+	/** The last line that reached the player, as filled and as the rule wrote it. */
+	private volatile String lastHeardText;
+	private volatile String lastHeardTemplate;
+
+	/** The rule's template for a line the follower just said, or null if this is not one it said. */
+	public String templateOf(String heardText)
+	{
+		return heardText != null && heardText.equals(lastHeardText) ? lastHeardTemplate : null;
+	}
+
+	/**
 	 * The player is busy with something that wants no chatter over it: typing
 	 * in the chatbox, the bank PIN pad, the Grand Exchange item search, the
 	 * world map. Set by the plugin each tick. Held like an NPC dialogue:
@@ -1463,7 +1489,7 @@ public class SpeechEngine
 	private void speak(SpeechRule rule, TriggerEvent event, long now)
 	{
 		String drawn = rule.pickPhrase(recentLineSet,
-			line -> getContext().lineWear(line));
+			line -> getContext().lineWear(line), this::isMuted);
 		String filled = spokenText(drawn, event);
 		// Filled too long to fit over the head, a line gives way to the
 		// rule's first that fits: a place's memory has one way of being
@@ -1475,7 +1501,7 @@ public class SpeechEngine
 			for (String other : rule.say)
 			{
 				String fits = spokenText(other, event);
-				if (fitsOverhead(fits))
+				if (fitsOverhead(fits) && !isMuted(other))
 				{
 					drawn = other;
 					filled = fits;
@@ -1606,6 +1632,8 @@ public class SpeechEngine
 			// a line the queue dropped has not worn out its welcome.
 			if (!text.isEmpty())
 			{
+				lastHeardTemplate = template;
+				lastHeardText = text;
 				getContext().noteLineSaid(template);
 				event.noteSaid(); // public:cut agility-all,marks
 			}
@@ -1800,6 +1828,12 @@ public class SpeechEngine
 		// yet, nor brought up unprompted twice in a day.
 		if (tellsTheIncident(rule) && (memoryPhrases().isEmpty() || getContext().isIncidentFresh(now())
 			|| (isIdleRemark(rule) && getContext().wasIncidentRecalledToday(now()))))
+		{
+			return false;
+		}
+		// Every line muted and nothing else to do: as good as switched off.
+		if (rule.allLinesMuted(this::isMuted) && rule.animation == null && !rule.hasAnimationChain()
+			&& !Boolean.TRUE.equals(rule.mirrorAnimation) && !Boolean.TRUE.equals(rule.mirrorPose))
 		{
 			return false;
 		}

@@ -1643,6 +1643,18 @@ public interface FollowerConfig extends Config
 		return "";
 	}
 
+	// The sentences the player muted, one template per line; managed by the plugin
+	@ConfigItem(
+		keyName = "mutedLines",
+		name = "Muted lines",
+		description = "Sentences the follower will not say again",
+		hidden = true
+	)
+	default String mutedLines()
+	{
+		return "";
+	}
+
 	// public:cut likes
 	// The places this follower likes and dislikes, rolled once when it first met you;
 	// managed by the plugin

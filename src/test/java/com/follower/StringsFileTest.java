@@ -240,6 +240,16 @@ public class StringsFileTest
 		OLD.put("phrasesDialogFillInThe", "Fill in the region you are standing in right now");
 		OLD.put("phrasesDialogRemoveThisRule", "Remove this rule entirely on Save");
 		OLD.put("phrasesDialogANewPlace", "A new place for the follower to comment on");
+		// Muting a sentence
+		OLD.put("dontSayThat", "Don't say that");
+		OLD.put("wontSayAgain", "It won't say that again.");
+		OLD.put("mutedLinesButton", "Muted lines...");
+		OLD.put("mutedLinesTip", "Sentences you told the follower not to say again");
+		OLD.put("mutedLinesTitle", "Follower Buddy - Muted lines");
+		OLD.put("mutedLinesNone", "No sentences are muted. Right-click the follower just after it speaks"
+			+ " and pick Don't say that.");
+		OLD.put("mutedLinesUnmute", "Unmute");
+		OLD.put("mutedLinesUnmuteAll", "Unmute all");
 	}
 
 	@Test

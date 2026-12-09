@@ -710,7 +710,24 @@ public class SpeechRule
 	public String pickPhrase(java.util.Set<String> recentlySaid,
 		java.util.function.ToIntFunction<String> wear)
 	{
-		if (say == null || say.isEmpty())
+		return pickPhrase(recentlySaid, wear, line -> false);
+	}
+
+	/** Whether every line of the rule is one the player muted. */
+	public boolean allLinesMuted(java.util.function.Predicate<String> muted)
+	{
+		return say != null && !say.isEmpty() && say.stream().allMatch(muted);
+	}
+
+	/**
+	 * As above, never a line the player muted: "" when every line is. The
+	 * bag is drawn until an unmuted line comes up, which two cycles at most
+	 * can take, so the loop is bounded.
+	 */
+	public String pickPhrase(java.util.Set<String> recentlySaid,
+		java.util.function.ToIntFunction<String> wear, java.util.function.Predicate<String> muted)
+	{
+		if (say == null || say.isEmpty() || allLinesMuted(muted))
 		{
 			return "";
 		}
@@ -720,6 +737,10 @@ public class SpeechRule
 		}
 
 		int index = draw(wear);
+		for (int tries = 0; muted.test(say.get(index)) && tries < 2 * say.size(); tries++)
+		{
+			index = draw(wear);
+		}
 
 		// One pass over what is left in the bag, in bag order, looking for
 		// something unheard. Bounded deliberately: the alternative is
@@ -730,7 +751,7 @@ public class SpeechRule
 			int drawnAt = bagPos - 1;
 			for (int i = bagPos; i < bag.length; i++)
 			{
-				if (!recentlySaid.contains(say.get(bag[i])))
+				if (!recentlySaid.contains(say.get(bag[i])) && !muted.test(say.get(bag[i])))
 				{
 					// The rejected line goes back into the un-drawn part of the
 					// bag, so it still gets its turn later in this cycle.
