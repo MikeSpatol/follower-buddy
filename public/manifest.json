@@ -18,7 +18,8 @@
     "likes",
     "nicknames",
     "long-descriptions",
-    "worker"
+    "worker",
+    "testhooks"
   ],
   "budget": 190000,
   "exclude": [
@@ -78,6 +79,7 @@
     "side-games": "bets, challenges and advice follow-ups",
     "skilling": "skilling company",
     "souvenirs-wishes": "souvenirs and wishes",
+    "testhooks": "methods that only tests call, and the tests that call them (the full build keeps both)",
     "spectate": "the spectator: standing clear in fights, fight lines, the shield",
     "spectate-keep-fight-lines": "the spectator, keeping the fight start and end lines",
     "spectate-shield": "the spectator's shield only",

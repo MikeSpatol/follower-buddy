@@ -1,3 +1,4 @@
+// public:file testhooks
 package com.follower;
 
 import com.follower.speech.FollowerDialog;

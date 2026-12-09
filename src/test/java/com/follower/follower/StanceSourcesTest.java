@@ -112,13 +112,16 @@ public class StanceSourcesTest
 
 	// ----------------------------------------------------------------- poses
 
+	// public:cut testhooks
 	@Test
 	public void aLearnedStanceBeatsTheShippedOne()
 	{
 		library.setManual(WHIP, INVENTED[0], INVENTED[1], INVENTED[2], 0);
 		assertEquals(INVENTED[1], library.forWeapon(WHIP).walk);
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void aShippedStanceBeatsOneLearnedForAWeaponOfTheSameName()
 	{
@@ -133,6 +136,7 @@ public class StanceSourcesTest
 
 		assertEquals("the whip's own shipped walk", 1660, library.forWeapon(WHIP).walk);
 	}
+	// public:end testhooks
 
 	// ------------------------------------------------------------ the swings
 
@@ -146,13 +150,16 @@ public class StanceSourcesTest
 		assertEquals(0, library.attackFor(999999, 0, StanceLibrary.CRUSH));
 	}
 
+	// public:cut testhooks
 	@Test
 	public void aLearnedPunchOnARealWeaponIsNotUsed()
 	{
 		library.setManual(BASE + 2, INVENTED[0], INVENTED[1], INVENTED[2], 422);
 		assertEquals(0, library.attackFor(BASE + 2));
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void theShippedSwingForTheKindOfBlowComesFirst()
 	{
@@ -166,6 +173,7 @@ public class StanceSourcesTest
 		assertEquals("the shipped swing when neither is", 376,
 			library.attackFor(DRAGON_DAGGER, -1, -1));
 	}
+	// public:end testhooks
 
 	@Test
 	public void aKindTheWeaponDoesNotDealFallsBackToItsSwing()
@@ -174,13 +182,16 @@ public class StanceSourcesTest
 		assertEquals(1658, library.attackFor(WHIP, 0, StanceLibrary.STAB));
 	}
 
+	// public:cut testhooks
 	@Test
 	public void theShippedSwingBeatsALearnedOne()
 	{
 		library.setManual(WHIP, 808, 1660, 1661, 390);
 		assertEquals(1658, library.attackFor(WHIP));
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void blocksAndSpecialsLearnedAsSwingsArePassedOver()
 	{
@@ -191,7 +202,9 @@ public class StanceSourcesTest
 		assertEquals(0, library.attackFor(BASE + 3));
 		assertEquals(0, library.attackFor(BASE + 4));
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void theGodswordsSecondSlashIsNotMistakenForABlock()
 	{
@@ -199,6 +212,7 @@ public class StanceSourcesTest
 		library.setManual(BASE + 5, INVENTED[0], INVENTED[1], INVENTED[2], 7055);
 		assertEquals(7055, library.attackFor(BASE + 5));
 	}
+	// public:end testhooks
 
 	@Test
 	public void theSulphurBladesSwingTheirOwnSlashOnceSeen()
@@ -211,6 +225,7 @@ public class StanceSourcesTest
 		assertEquals(10990, library.attackFor(SULPHUR_BLADES));
 	}
 
+	// public:cut testhooks
 	@Test
 	public void aLearnedStyleThatWasABlockOrASpellIsPassedOver()
 	{
@@ -221,7 +236,9 @@ public class StanceSourcesTest
 		assertEquals("a spell cast at the target", 0, library.attackFor(BASE + 6, 1, -1));
 		assertEquals("a real swing", 390, library.attackFor(BASE + 6, 2, -1));
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void thePlainHumanClassLendsNoSwing()
 	{
@@ -240,7 +257,9 @@ public class StanceSourcesTest
 
 		assertEquals(0, library.attackFor(BASE + 13));
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void aClassNamedForItsWeaponStillLends()
 	{
@@ -255,6 +274,7 @@ public class StanceSourcesTest
 
 		assertEquals(1658, library.attackFor(BASE + 21));
 	}
+	// public:end testhooks
 
 	@Test
 	public void seeingAWeaponThatInheritsItsSwingByNameKeepsTheSwing()
@@ -274,6 +294,7 @@ public class StanceSourcesTest
 		assertEquals(376, library.attackFor(BASE + 50));
 	}
 
+	// public:cut testhooks
 	@Test
 	public void aWeaponThatInheritsByNameCastsAsItsPlainVersionDoes()
 	{
@@ -283,14 +304,18 @@ public class StanceSourcesTest
 
 		assertEquals(AnimationID.HUMAN_CASTWAVE_STAFF, library.castFor(BASE + 51));
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void aWeaponNothingIsKnownAboutTakesNoCastFromUnarmed()
 	{
 		library.setManual(StanceLibrary.UNARMED, 808, 819, 824, 1162);
 		assertEquals(0, library.castFor(999999));
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void aLearnedCastIsWhatACasterUses()
 	{
@@ -298,9 +323,11 @@ public class StanceSourcesTest
 		assertEquals(11423, library.castFor(1381));
 		assertEquals("and the staff still bashes for anyone else", 419, library.attackFor(1381));
 	}
+	// public:end testhooks
 
 	// ----------------------------------------------------- what gets written
 
+	// public:cut testhooks
 	@Test
 	public void onlyWhatWasLearnedIsSaved() throws IOException
 	{
@@ -311,6 +338,7 @@ public class StanceSourcesTest
 		assertEquals("the shipped stances were written out too: " + saved.keySet(),
 			Collections.singleton(Integer.toString(BASE + 30)), saved.keySet());
 	}
+	// public:end testhooks
 
 	@Test
 	public void copiesOfTheShippedStancesAreDroppedOnLoad() throws IOException

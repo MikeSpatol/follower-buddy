@@ -231,6 +231,7 @@ public class DialogTreeTest
 		assertTrue("something has to be asking, or none of this runs", asking > 0);
 	}
 
+	// public:cut testhooks
 	@Test
 	public void everyAnswerATreeCanGiveHasARuleListeningForIt() throws IOException
 	{
@@ -294,6 +295,7 @@ public class DialogTreeTest
 		assertTrue("rules waiting on answers no tree can give, so they can never"
 			+ " fire: " + imagined, imagined.isEmpty());
 	}
+	// public:end testhooks
 
 	private static void collectAnswers(Condition condition, Set<String> into)
 	{

@@ -1070,6 +1070,7 @@ public class StanceLibrary
 	 *
 	 * @param attack 0 to leave the learned attack alone
 	 */
+	// public:cut testhooks
 	public void setManual(int weaponItemId, int idle, int walk, int run, int attack)
 	{
 		int id = key(weaponItemId);
@@ -1103,6 +1104,7 @@ public class StanceLibrary
 			id, idle, walk, run, stance.attack);
 		// public:end logs
 	}
+	// public:end testhooks
 
 	/** The library's key for a wielded item id: nothing wielded (0 or -1) is {@link #UNARMED}. */
 	private static int key(int weaponItemId)

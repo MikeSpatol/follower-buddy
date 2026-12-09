@@ -249,6 +249,7 @@ public class DataFileRobustnessTest
 
 	// ------------------------------------------------------ unwritable places
 
+	// public:cut testhooks
 	@Test
 	public void savingIntoAPlaceThatCannotBeWrittenIsNotACrash() throws IOException
 	{
@@ -267,4 +268,5 @@ public class DataFileRobustnessTest
 		assertFalse("a failed save must not be fatal", Files.isRegularFile(
 			dir.resolve("stances.json")));
 	}
+	// public:end testhooks
 }

@@ -134,6 +134,7 @@ public class FollowerDialog extends Overlay
 		 * inside these runnables, so the only honest way to enumerate them is
 		 * to run them against a recording consumer.
 		 */
+		// public:cut testhooks
 		public void runFinish()
 		{
 			if (onFinish != null)
@@ -141,7 +142,9 @@ public class FollowerDialog extends Overlay
 				onFinish.run();
 			}
 		}
+		// public:end testhooks
 
+		// public:cut testhooks
 		/** The pages this node speaks, and the labels of any choices it offers. */
 		public java.util.List<String> getLines()
 		{
@@ -150,7 +153,9 @@ public class FollowerDialog extends Overlay
 			lines.addAll(java.util.Arrays.asList(optionText));
 			return lines;
 		}
+		// public:end testhooks
 
+		// public:cut testhooks
 		/** Every node id this one can lead to, by continuing or by choice. */
 		public java.util.List<String> getTargets()
 		{
@@ -162,24 +167,31 @@ public class FollowerDialog extends Overlay
 			}
 			return found;
 		}
+		// public:end testhooks
 
+		// public:cut testhooks
 		/** The choice labels, in the order they are offered. */
 		public java.util.List<String> getOptionLabels()
 		{
 			return java.util.Arrays.asList(optionText);
 		}
+		// public:end testhooks
 
+		// public:cut testhooks
 		/** Where each choice leads, parallel to {@link #getOptionLabels()}. */
 		public java.util.List<String> getOptionTargets()
 		{
 			return java.util.Arrays.asList(optionNext);
 		}
+		// public:end testhooks
 
+		// public:cut testhooks
 		/** The pages only, without the choice labels. */
 		public java.util.List<String> getPages()
 		{
 			return java.util.Arrays.asList(dynamicPages != null ? dynamicPages.get() : pages);
 		}
+		// public:end testhooks
 
 		/** Whether the PLAYER speaks this node, with their own head and name. */
 		public boolean isPlayerSpeaking()
@@ -930,18 +942,23 @@ public class FollowerDialog extends Overlay
 	 * moment the answer is delivered at. These touch the same fields and the
 	 * same {@link #latch} and {@link #close} the real path does.
 	 */
+	// public:cut testhooks
 	void openForTest(Map<String, Node> conversation)
 	{
 		script = conversation;
 		open = true;
 		pendingFinish = null;
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	void reachForTest(String nodeId)
 	{
 		latch(script.get(nodeId));
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	/** Shows a node's first page, as goTo does without the facing and the chathead. */
 	void showForTest(String nodeId)
 	{
@@ -949,17 +966,22 @@ public class FollowerDialog extends Overlay
 		pages = node.pages;
 		page = 0;
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	int pageForTest()
 	{
 		return page;
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	/** The option whose tick is in flight, or -1. */
 	int optionInFlightForTest()
 	{
 		return pendingAction == null ? -1 : pendingOptionIndex;
 	}
+	// public:end testhooks
 
 	public void close()
 	{

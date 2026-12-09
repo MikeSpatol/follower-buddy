@@ -48,6 +48,7 @@ public class DialogTimingTest
 		throw new AssertionError("the tree has no answering node");
 	}
 
+	// public:cut testhooks
 	@Test
 	public void theAnswerIsDeliveredWhenTheBoxCloses() throws IOException
 	{
@@ -71,7 +72,9 @@ public class DialogTimingTest
 		dialog.close();
 		assertEquals("and it must not arrive twice", 1, answers.size());
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void closingEarlyStillCounts() throws IOException
 	{
@@ -88,7 +91,9 @@ public class DialogTimingTest
 		dialog.close();
 		assertEquals(1, answers.size());
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void aFreshConversationInheritsNoAnswerFromTheLastOne() throws IOException
 	{
@@ -106,7 +111,9 @@ public class DialogTimingTest
 		dialog.close();
 		assertTrue("a new conversation must not carry the old latch", answers.isEmpty());
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void aConversationNobodyAnsweredDeliversNothing() throws IOException
 	{
@@ -119,4 +126,5 @@ public class DialogTimingTest
 		dialog.close();
 		assertTrue("opening and shutting the box is not an answer", answers.isEmpty());
 	}
+	// public:end testhooks
 }

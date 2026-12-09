@@ -518,6 +518,7 @@ public class ErrandSimulationTest
 		assertEquals("nor the quill", 0, heldLeft);
 	}
 
+	// public:cut testhooks
 	@Test
 	public void aStudyLooksBeforeItWritesAndNamesWhatItStudied()
 	{
@@ -550,7 +551,9 @@ public class ErrandSimulationTest
 		}
 		assertTrue("the verdict names the thing too", endNamed);
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void anExploreLooksThenNotesItDownForPosterity()
 	{
@@ -584,7 +587,9 @@ public class ErrandSimulationTest
 		}
 		assertTrue("the verdict names the thing too", endNamed);
 	}
+	// public:end testhooks
 
+	// public:cut testhooks
 	@Test
 	public void anInterruptedExploreReleasesEverything()
 	{
@@ -599,6 +604,7 @@ public class ErrandSimulationTest
 		assertEquals("the pose must not outlive the look", 0, follower.poseOverride);
 		assertEquals("nor the scroll", 0, heldProp);
 	}
+	// public:end testhooks
 
 	@Test
 	public void arrivingSomewhereNewEarnsALookOnceSettled()
@@ -766,6 +772,7 @@ public class ErrandSimulationTest
 			1, starts);
 	}
 
+	// public:cut testhooks
 	@Test
 	public void anInterruptedStudyReleasesEverything()
 	{
@@ -779,6 +786,7 @@ public class ErrandSimulationTest
 		assertEquals("the pose must not outlive the study", 0, follower.poseOverride);
 		assertEquals("nor the scroll", 0, heldProp);
 	}
+	// public:end testhooks
 
 	@Test
 	public void anErrandAnnouncesBothItsEndsExactlyOnce()
