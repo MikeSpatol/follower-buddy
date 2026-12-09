@@ -275,6 +275,28 @@ public class SpeechEngine
 	private volatile String lastHeardText;
 	private volatile String lastHeardTemplate;
 
+	/** How long after a line leaves the screen "Don't say that" is still offered. */
+	static final long MUTE_GRACE_MS = 5000;
+
+	private volatile String mutableTemplate;
+	private volatile long mutableUntilMs;
+
+	/**
+	 * A line has gone overhead for {@code showForMs}: its sentence can be muted
+	 * until then and a few seconds after. Null text clears it.
+	 */
+	public void noteOnScreen(String heardText, long showForMs)
+	{
+		mutableTemplate = templateOf(heardText);
+		mutableUntilMs = now() + showForMs + MUTE_GRACE_MS;
+	}
+
+	/** The template of the line on screen or just gone, or null once that window has passed. */
+	public String mutableLine()
+	{
+		return now() < mutableUntilMs ? mutableTemplate : null;
+	}
+
 	/** The rule's template for a line the follower just said, or null if this is not one it said. */
 	public String templateOf(String heardText)
 	{

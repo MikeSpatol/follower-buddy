@@ -7688,7 +7688,7 @@ public class FollowerPlugin extends Plugin
 
 		addFollowerMenuEntry("Dance", () -> follower.playAnimation(866));
 		addFollowerMenuEntry("Wave", () -> follower.playAnimation(863));
-		if (muteOffered(mutableTemplate, System.currentTimeMillis(), mutableUntilMs))
+		if (speechEngine.mutableLine() != null)
 		{
 			addFollowerMenuEntry(Resources.text("dontSayThat"), this::muteLastLine);
 		}
@@ -12334,29 +12334,17 @@ public class FollowerPlugin extends Plugin
 	// public:end dev
 	private long speakingUntilMs;
 
-	/** The rule's sentence behind the line last put overhead, and when "Don't say that" stops being offered. */
-	private String mutableTemplate;
-	private long mutableUntilMs;
-
-	/** How long after a line leaves the screen the follower's menu still offers to mute it. */
-	private static final long MUTE_GRACE_MS = 5000;
-
-	/** Whether the menu offers to mute: a rule's sentence was said, and its time on screen and the grace are not up. */
-	static boolean muteOffered(String template, long nowMs, long untilMs)
-	{
-		return template != null && nowMs < untilMs;
-	}
-
 	/** Mutes the sentence just said, for good: it is kept in the config, which Forget everything leaves alone. */
 	private void muteLastLine()
 	{
-		if (!muteOffered(mutableTemplate, System.currentTimeMillis(), mutableUntilMs))
+		String template = speechEngine.mutableLine();
+		if (template == null)
 		{
 			return;
 		}
 		Set<String> muted = com.follower.speech.MutedLines.decode(config.mutedLines());
-		muted.add(mutableTemplate.trim());
-		mutableTemplate = null;
+		muted.add(template.trim());
+		speechEngine.noteOnScreen(null, 0);
 		speechEngine.setMutedLines(muted);
 		setConfig("mutedLines", com.follower.speech.MutedLines.encode(muted));
 		sendStatus(Resources.text("wontSayAgain"));
@@ -12652,8 +12640,7 @@ public class FollowerPlugin extends Plugin
 			overlay.show(text, showFor);
 			onScreen = utterance;
 			onScreenSinceMs = System.currentTimeMillis();
-			mutableTemplate = speechEngine.templateOf(text);
-			mutableUntilMs = onScreenSinceMs + showFor + MUTE_GRACE_MS;
+			speechEngine.noteOnScreen(text, showFor);
 			speakingUntilMs = System.currentTimeMillis() + showFor + SPEECH_GAP_MS;
 		}
 
