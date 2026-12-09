@@ -97,6 +97,11 @@
     ]
   },
   "resources": {
+    "devfonts": {
+      "drop": [
+        "src/main/resources/com/follower/RuneScape-Plain-12.ttf"
+      ]
+    },
     "chronicle": {
       "drop": [
         "src/main/resources/com/follower/default-chronicle.json"
