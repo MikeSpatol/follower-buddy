@@ -31,7 +31,7 @@ describes the marker language). This tool:
  8. checks the result: no leftover names of dropped classes or resources, the
     settings, commands and follower menu entries the manifest expects, and the
     unknown-condition guard wherever a condition type is gone;
- 9. counts it with the Hub replica (hub_count.py, given by --hub-count or the
+ 9. counts it with the Hub replica (tools/hub_count.py, or --hub-count or the
     FOLLOWER_HUB_COUNT environment variable) against the manifest's "budget";
 10. builds it and runs its tests (gradle, build dir DIR/build-public).
 
@@ -2394,8 +2394,8 @@ def run_build(out, fail):
 
 
 def hub_count(out, counter, fail):
-    if not counter or not os.path.isfile(counter):
-        fail('budget: no Hub counter; give --hub-count or FOLLOWER_HUB_COUNT (hub_count.py)')
+    if not os.path.isfile(counter):
+        fail('budget: no Hub counter at %s' % counter)
         return None
     res = subprocess.run([sys.executable, counter, out, '0'], capture_output=True, text=True)
     m = re.search(r'hub_estimate (\d+)', res.stdout)
@@ -2432,8 +2432,8 @@ def main():
     ap.add_argument('--out', required=True, help='directory for the public tree')
     ap.add_argument('--worktree', action='store_true', help='export the working tree instead of HEAD')
     ap.add_argument('--manifest', help='manifest to use instead of the exported public/manifest.json')
-    ap.add_argument('--hub-count', default=os.environ.get('FOLLOWER_HUB_COUNT'),
-                    help='path of hub_count.py, the Hub bot replica')
+    ap.add_argument('--hub-count', default=os.environ.get('FOLLOWER_HUB_COUNT') or os.path.join(REPO, 'tools', 'hub_count.py'),
+                    help='path of hub_count.py, the Hub bot replica (default: tools/hub_count.py)')
     args = ap.parse_args()
     sys.stdout.reconfigure(line_buffering=True)
 
