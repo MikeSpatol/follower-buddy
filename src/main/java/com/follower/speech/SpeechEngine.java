@@ -256,6 +256,15 @@ public class SpeechEngine
 	private boolean sceneQuiet;
 
 	/**
+	 * The player is busy with something that wants no chatter over it: typing
+	 * in the chatbox, the bank PIN pad, the Grand Exchange item search, the
+	 * world map. Set by the plugin each tick. Held like an NPC dialogue:
+	 * a line that waits its turn is said once it is over.
+	 */
+	@Setter
+	private boolean quietMoment;
+
+	/**
 	 * The cutscene itself, without the quiet after it: what can move a
 	 * quest's step on under a line kept waiting (see the moved-on check).
 	 */
@@ -673,7 +682,8 @@ public class SpeechEngine
 	static boolean waitsOutTheScene(SpeechRule rule, String held, int waited)
 	{
 		return rule.waitsItsTurn() && waited < SCENE_WAIT_TICKS
-			&& ("scene".equals(held) || "dialogue".equals(held) || "unattended".equals(held)
+			&& ("scene".equals(held) || "dialogue".equals(held) || "busy".equals(held)
+				|| "unattended".equals(held)
 				|| (waited > 0 && ("gap".equals(held) || "hush".equals(held))));
 	}
 
@@ -877,7 +887,8 @@ public class SpeechEngine
 		{
 			return null;
 		}
-		String quiet = muted ? "muted" : sceneQuiet ? "scene" : heldForTheBox() ? "dialogue" : null;
+		String quiet = muted ? "muted" : sceneQuiet ? "scene" : heldForTheBox() ? "dialogue"
+			: quietMoment ? "busy" : null;
 		if (quiet != null || (rule == hushOwner && now < hushUntilMs))
 		{
 			return quiet;
@@ -1408,7 +1419,7 @@ public class SpeechEngine
 	 */
 	public void remark(String text)
 	{
-		if (!muted && !sceneQuiet && now() >= hushUntilMs)
+		if (!muted && !sceneQuiet && !quietMoment && now() >= hushUntilMs)
 		{
 			say(text, null);
 		}

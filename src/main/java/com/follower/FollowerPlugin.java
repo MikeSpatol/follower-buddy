@@ -1842,6 +1842,31 @@ public class FollowerPlugin extends Plugin
 		return inCutscene() || client.getTickCount() < quietUntilTick;
 	}
 
+	/**
+	 * The player is typing in the chatbox, at the bank PIN pad, in the Grand
+	 * Exchange item search, or has the world map up: nothing is said over it.
+	 * Chat text is varc 335 (VarClientID.CHATINPUT); the pad and the map are
+	 * interfaces 213 and 595; the item search is the chatbox results list
+	 * (Chatbox.MES_LAYER_SCROLLCONTENTS) while a chatbox input mode is set.
+	 */
+	private boolean quietMoment()
+	{
+		String typed = client.getVarcStrValue(net.runelite.api.gameval.VarClientID.CHATINPUT);
+		if (typed != null && !typed.isEmpty())
+		{
+			return true;
+		}
+		if (client.getWidget(net.runelite.api.gameval.InterfaceID.BANKPIN_KEYPAD, 0) != null
+			|| client.getWidget(net.runelite.api.gameval.InterfaceID.WORLDMAP, 0) != null)
+		{
+			return true;
+		}
+		net.runelite.api.widgets.Widget search = client.getWidget(
+			net.runelite.api.gameval.InterfaceID.Chatbox.MES_LAYER_SCROLLCONTENTS);
+		return search != null && !search.isHidden()
+			&& client.getVarcIntValue(net.runelite.api.gameval.VarClientID.MESLAYERMODE) != 0;
+	}
+
 	/** Whether the scene keeps the follower: not the player's park, a film's, or thrall work. */ // public:cut posing
 	// public:else /** Whether the scene keeps the follower: not the player's park or thrall work. */
 	private boolean sceneHolds()
@@ -8662,6 +8687,7 @@ public class FollowerPlugin extends Plugin
 		// An NPC dialogue up, or gone for under three ticks: the same reading
 		// the minutes take, so a page flip does not count as the box closing.
 		context().setDialogueOpen(npcDialogOpen() || dialogGoneTicks <= 2);
+		speechEngine.setQuietMoment(quietMoment());
 		// And who is in it, so a line about them held through the talk is
 		// still said once the player walks on from them. Not a cutscene's
 		// speakers: nobody the player walked up to.
