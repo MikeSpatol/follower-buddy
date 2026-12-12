@@ -52,6 +52,26 @@ capitals ("FOR THE GLORY OF BANDOS! ...Sorry. It's catching." - and that
 "sorry" is the joke, not an apology). The register breaking IS the gag in
 both; the rule exists so it never breaks by accident.
 
+## Three voices for new lines
+
+The older lines lean hard on one shape: a statement, a full stop, a quip. Too
+many of those together read as written by a machine, so a new set mixes three
+voices. Where this section and the half page above disagree, this one wins.
+
+- **The friend on the road.** Plain speech, tired feet, real worry. For urgent
+  moments. "Stay in front of me, would you, this one's enormous."
+- **Someone who lives here.** Names, places, things a man in Ardougne said. For
+  most of the rest. The follower may have met people and heard about others.
+- **The quiet observer.** One whole sentence, something noticed, no joke. Now
+  and then. "The ground always looks so ordinary just before you dig."
+
+Over a whole set, not a single line: at most a third are statement then quip, a
+quarter at most turn on ", and", at least a third name something real from the
+game, and at most one in ten mentions the notebook. Some lines aren't jokes.
+A line that would fit a different moment just as well is cut. Names and facts
+are checked on the wiki first, and hold for someone who has done the quest that
+changes them.
+
 ## The quirks, kept on purpose (R22)
 
 The uncanny-valley research argues FOR deliberate minor flaws rather than

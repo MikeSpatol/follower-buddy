@@ -1,6 +1,6 @@
 # The line book
 
-Every line the follower can say, organised for review against [voice.md](voice.md). **Generated** by `tools/lines.py` from the shipped rule file - do not edit here; edit the rules and re-run. 671 rules, 2750 spoken lines, 3 dialog trees.
+Every line the follower can say, organised for review against [voice.md](voice.md). **Generated** by `tools/lines.py` from the shipped rule file - do not edit here; edit the rules and re-run. 681 rules, 2818 spoken lines, 3 dialog trees.
 
 Each entry: **when** it fires (plain English of the condition tree), **does** (anything beyond speaking), **pacing** (priority, cooldown, delay, output), then the lines. `{x}` in a line is filled at say-time.
 
@@ -8,7 +8,7 @@ Each entry: **when** it fires (plain English of the condition tree), **does** (a
 
 - [misc](#misc) - Greetings, arrivals, level-ups, firsts, the everyday spine (41 rules, 163 lines)
 - [idle](#idle) - Standing still: chatter, wondering, offers, the trail-off's subjects (45 rules, 227 lines)
-- [reactions](#reactions) - Answering the world: pets, drops, examines, bags, crowds (63 rules, 379 lines)
+- [reactions](#reactions) - Answering the world: pets, drops, examines, bags, crowds (73 rules, 447 lines)
 - [combat](#combat) - The fight from the sidelines, and its ends (12 rules, 115 lines)
 - [health](#health) - Hitpoints, prayer, poison, the warnings that must land (8 rules, 74 lines)
 - [memory](#memory) - Deaths, incidents, comforts, the things it keeps bringing up (27 rules, 117 lines)
@@ -1195,6 +1195,151 @@ Each entry: **when** it fires (plain English of the condition tree), **does** (a
 - We have a pet. Today is a good page.
 - THE LUCK. Write it down, nobody will believe us.
 - It looked straight at you and chose. I'm writing that down.
+
+### `clue-done`
+
+> The game's own completion line, colour tags and all. RuneLite's ScreenshotPlugin test holds the wording: <col=3300ff>You have completed 2,823 medium Treasure Trails</col>. Game message or spam: which one it is has not been seen in game yet, so both count and a player typing it does not.
+
+- **when:** (a chat message (matching /You have completed [\d,]+ (beginner|easy|medium) Treasure Trail/) OR a chat message (matching /You have completed [\d,]+ (beginner|easy|medium) Treasure Trail/))
+- **does:** occasion (never held back)
+- **pacing:** priority 60, cooldown 1s, both
+
+- The ground always looks so ordinary just before you dig.
+- It's a strange sort of person who buries things for strangers to find.
+- Let's get something to eat before you read me another one of those.
+- A man in Ardougne found ranger boots in his. He cried.
+- I know a woman who had to blow raspberries at monkeys for hers.
+- The man dancing by himself near Draynor isn't mad, he's doing a clue.
+- I was sure it'd be by the windmill. I'm always sure it's by the windmill.
+- Do you ever wonder if whoever hid it was watching us?
+- Flared trousers. People walk the whole of Misthalin for flared trousers.
+- I'll miss it now, wandering about with a bit of paper.
+
+### `clue-done-hard`
+
+- **when:** (a chat message (matching /You have completed [\d,]+ (hard|elite) Treasure Trail/) OR a chat message (matching /You have completed [\d,]+ (hard|elite) Treasure Trail/))
+- **does:** occasion (never held back)
+- **pacing:** priority 61, cooldown 1s, both
+
+- I don't mind the riddles, it's the wizards jumping out I mind.
+- Next time one says Wilderness, I vote we pretend we can't read.
+- I wouldn't have found that in a hundred years. I think I stood on it.
+- Nobody I've asked has ever seen Uri arrive. He's just suddenly there.
+- Sit down a minute, I'm still getting over that last dig.
+- A woman in Catherby did all that and came home with purple sweets.
+- You never looked lost, even when the map was upside down.
+
+### `clue-done-master`
+
+- **when:** (a chat message (matching /You have completed [\d,]+ master Treasure Trail/) OR a chat message (matching /You have completed [\d,]+ master Treasure Trail/))
+- **does:** occasion (never held back)
+- **pacing:** priority 62, cooldown 1s, both
+
+- Watson must be lonely in that house, handing those to people like us.
+- I've heard of people giving up halfway and going to Port Sarim to fish.
+- Nobody at home would believe half of where that one took us.
+- It's odd, holding nothing but a spade after all that reading.
+- A man in Falador told me a cabbage wizard jumped him on one of these.
+- My legs have stopped asking where we're going.
+
+### `clue-first`
+
+- **when:** (a chat message (matching /You have completed 1 \w+ Treasure Trail/) OR a chat message (matching /You have completed 1 \w+ Treasure Trail/))
+- **does:** occasion (never held back)
+- **pacing:** priority 64, cooldown 1s, both
+
+- You'll remember that one long after you've sold what was in it.
+- I'd only ever heard about those from drunks in the Blue Moon Inn.
+- So that's what's in one of those.
+
+### `clue-round`
+
+- **when:** (a chat message (matching /You have completed (50|100|250|500|1,000) \w+ Treasure Trail/) OR a chat message (matching /You have completed (50|100|250|500|1,000) \w+ Treasure Trail/))
+- **does:** occasion (never held back)
+- **pacing:** priority 65, cooldown 1s, both
+
+- There are gardeners in Falador who've dug fewer holes than you.
+- I've stopped wondering what's in them, I just like the walk.
+- Do the people who write these know about you? I think they'd like you.
+- I don't recall us filling any of those holes in.
+- What did we do all day before the spade?
+
+### `clue-casket`
+
+> Reward caskets, beginner to master. The chance is rolled every tick, so 1 percent is about a minute in the bag.
+
+- **when:** a 1% roll AND inventoryhas AND NOT (in a fight)
+- **pacing:** priority 30, cooldown 1h, both
+
+- Go on, open it, I've been thinking about it since you picked it up.
+- Isn't that casket getting heavy?
+- You do know that casket opens, don't you?
+- Sorry, I keep looking at your bag. It's the casket.
+- If that casket's full of trousers I promise I'll look pleased.
+- A thief in Ardougne would've had that casket open an hour ago.
+- It could still be anything in there. I can see why you'd wait.
+- There's a banker in Varrock who never opens his, and he's miserable.
+- Give the casket a shake, at least.
+
+### `slayer-task-done`
+
+> The colour tag sits between 'completed' and the number, so a plain contains never fires. Wording from RuneLite's SlayerPlugin tests at 1.8.0, all variants in CommonActivityLinesTest. A combat task message has no number there and does not match.
+
+- **when:** (a chat message (matching /You've completed( at least)?(<[^>]*>|\s)*[\d,]+ (Wilderness )?tasks?\b/) OR a chat message (matching /You've completed( at least)?(<[^>]*>|\s)*[\d,]+ (Wilderness )?tasks?\b/))
+- **does:** occasion (never held back)
+- **pacing:** priority 60, cooldown 1s, both
+
+- I was starting to feel sorry for them by the end.
+- Funny how quickly a place goes back to being only a place.
+- I asked Vannaka once who decides the number. He just stared at me.
+- They'll have you back out tomorrow after something with more legs.
+- Can we go somewhere with a chair now?
+- Somebody has to count them. Funny it's always somebody indoors.
+- I thought it'd smell better once they were gone.
+
+### `slayer-task-done-wild`
+
+- **when:** (a chat message (matching /You've completed( at least)?(<[^>]*>|\s)*[\d,]+ Wilderness tasks?\b/) OR a chat message (matching /You've completed( at least)?(<[^>]*>|\s)*[\d,]+ Wilderness tasks?\b/))
+- **does:** occasion (never held back)
+- **pacing:** priority 61, cooldown 1s, both
+
+- I saw about one of those. I was watching for skulls the whole time.
+- Can we walk quickly and not talk until we see the ditch?
+- Nobody's shouted at us yet. I don't trust it.
+- A man at the Edgeville bank warned me about people like you.
+
+### `slayer-streak`
+
+- **when:** (a chat message (matching /You've completed(<[^>]*>|\s)*(50|100|250|500|1,000) (Wilderness )?tasks\b/) OR a chat message (matching /You've completed(<[^>]*>|\s)*(50|100|250|500|1,000) (Wilderness )?tasks\b/))
+- **does:** occasion (never held back)
+- **pacing:** priority 65, cooldown 1s, both
+
+- Do you ever dream about them? I do, and I was only watching.
+- I told them in Canifis how many you've done. They won't serve me now.
+- They keep asking, and you just pick up your things and go.
+- I think the hellhounds under Taverley know your footsteps by now.
+- Most people have a trade and a hobby. Which one's this, do you think?
+- When I was told I'd be following an adventurer I pictured more picnics.
+- Somebody must be running out of things to send you after.
+
+### `slayer-superior`
+
+> Repeats only what the game has just said in the chatbox.
+
+- **when:** (a chat message (matching /^(<[^>]*>)?A superior foe has appeared/) OR a chat message (matching /^(<[^>]*>)?A superior foe has appeared/))
+- **does:** occasion (never held back)
+- **pacing:** priority 140, cooldown 5m, both
+
+- Stay in front of me, would you, this one's enormous.
+- Every herd has one the others walk around, and here it comes.
+- Was that one here before?
+- Oh, I don't like that one at all.
+- Not that one, the big one. Oh, it's seen us.
+- I think that's what the others were hiding from.
+- Please tell me you've eaten.
+- Look at the way it's standing. The others don't stand like that.
+- If that gets past you I'm going to scream. I'm just telling you now.
+- I saw that one first and I said nothing, I'm sorry.
 
 ### `level-up-new`
 
