@@ -2926,6 +2926,4438 @@
       ]
     },
     {
+      "id": "boss-tempoross-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Tempoross, the first time you meet it.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "once": true,
+      "when": {
+        "type": "npcSpawn",
+        "names": [
+          "Tempoross"
+        ]
+      },
+      "say": [
+        "Nobody said the fishing trip came with its own storm.",
+        "Is the sea supposed to shout at us like that?"
+      ]
+    },
+    {
+      "id": "boss-tempoross-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Tempoross, from the day after the first meeting.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Tempoross"
+            ]
+          },
+          {
+            "type": "daysSinceSaid",
+            "rule": "boss-tempoross-new",
+            "minimum": 1
+          }
+        ]
+      },
+      "say": [
+        "I'm tying myself to the same mast as last time.",
+        "My hair never really dried out after the last Tempoross."
+      ]
+    },
+    {
+      "id": "boss-tempoross-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). [unverified] Its attacks are waves and fires rather than hits, so this may never be said.",
+      "about": "A hard hit while fighting Tempoross, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Tempoross"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I lost sight of you in the spray for a second there.",
+        "Was that the storm hitting you, or one of the fires?"
+      ]
+    },
+    {
+      "id": "boss-tempoross-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). Tempoross is subdued, never killed, so this answers the game's \"Your subdued Tempoross count is\" message (the kill count pattern's wording).",
+      "about": "When Tempoross is subdued.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 3,
+      "delayTicksMax": 5,
+      "mood": 18,
+      "when": {
+        "type": "killCount",
+        "names": [
+          "Tempoross"
+        ]
+      },
+      "say": [
+        "It's gone quiet, and I don't trust Tempoross when it's quiet.",
+        "Can we cook what's left of the harpoonfish before we go?"
+      ]
+    },
+    {
+      "id": "boss-hespori-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Hespori, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Hespori"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:hespori"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "You grew this Hespori on purpose?",
+        "I've never had a plant look back at me before."
+      ]
+    },
+    {
+      "id": "boss-hespori-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Hespori, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Hespori"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:hespori"
+          }
+        ]
+      },
+      "say": [
+        "Another Hespori, and I'm keeping my eye on the buds.",
+        "I still don't trust the roots on these things."
+      ]
+    },
+    {
+      "id": "boss-hespori-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Hespori, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Hespori"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I can't tell from here whether the roots have got you.",
+        "That plant hits harder than anything in my garden ever did."
+      ]
+    },
+    {
+      "id": "boss-hespori-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Hespori dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Hespori"
+        ]
+      },
+      "say": [
+        "I'm telling everyone at the Farming Guild you did that.",
+        "I'd like to keep a leaf, if nobody minds."
+      ]
+    },
+    {
+      "id": "boss-royal-titans-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Royal Titans, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Branda the Fire Queen",
+              "Eldric the Ice King"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:branda the fire queen"
+              },
+              {
+                "type": "tally",
+                "of": "kill:eldric the ice king"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Two of them, one on fire and the other frozen solid?",
+        "I don't know whether to wrap up warm or take my coat off.",
+        "Someone told me Branda and Eldric can't stand each other."
+      ]
+    },
+    {
+      "id": "boss-royal-titans-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Royal Titans, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Branda the Fire Queen",
+              "Eldric the Ice King"
+            ]
+          },
+          {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:branda the fire queen"
+              },
+              {
+                "type": "tally",
+                "of": "kill:eldric the ice king"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I can never decide which one I like less, but today it's Eldric.",
+        "My eyebrows still haven't grown back from Branda.",
+        "I'm standing on the cold side this time, over by Eldric."
+      ]
+    },
+    {
+      "id": "boss-royal-titans-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Royal Titans, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Branda the Fire Queen",
+              "Eldric the Ice King"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Fire or ice, you look awful either way.",
+        "I felt the heat off Branda from over here.",
+        "I didn't think Eldric could hit that hard."
+      ]
+    },
+    {
+      "id": "boss-royal-titans-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). Said when the first of the two dies, at most once an hour.",
+      "about": "When Royal Titans dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Branda the Fire Queen",
+          "Eldric the Ice King"
+        ]
+      },
+      "say": [
+        "One of them's down, and I'll cheer properly when it's both.",
+        "I can't tell if it just got warmer in here or colder.",
+        "I'm hoping for the prayer scroll. Is that greedy of me?"
+      ]
+    },
+    {
+      "id": "boss-blood-moon-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Blood Moon, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Blood Moon"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:blood moon"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Please tell me that's paint she's standing in.",
+        "Is this the moon they keep locked up in Neypotzli?"
+      ]
+    },
+    {
+      "id": "boss-blood-moon-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Blood Moon, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Blood Moon"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:blood moon"
+          }
+        ]
+      },
+      "say": [
+        "Last time she healed off every hit she landed on you.",
+        "It's the Blood Moon, so I'm watching out for the jaguars."
+      ]
+    },
+    {
+      "id": "boss-blood-moon-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Blood Moon, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Blood Moon"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "She's healing off you, I can see it from here.",
+        "Where did that jaguar come from?"
+      ]
+    },
+    {
+      "id": "boss-blood-moon-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Blood Moon dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Blood Moon"
+        ]
+      },
+      "say": [
+        "Do we walk through the blood, or wait for it to dry?",
+        "One moon down, and I'm not ready for the other two yet."
+      ]
+    },
+    {
+      "id": "boss-blue-moon-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Blue Moon, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Blue Moon"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:blue moon"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Did it just get very cold, or is that me?",
+        "I bet this Blue Moon doesn't serve ale like the one in Varrock."
+      ]
+    },
+    {
+      "id": "boss-blue-moon-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Blue Moon, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Blue Moon"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:blue moon"
+          }
+        ]
+      },
+      "say": [
+        "Last time your hands froze up and I couldn't do a thing.",
+        "I've brought nothing warm again, and I never learn."
+      ]
+    },
+    {
+      "id": "boss-blue-moon-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Blue Moon, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Blue Moon"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Your hands are freezing up again, punch the ice!",
+        "That was one of the Blue Moon's ice spikes, wasn't it?"
+      ]
+    },
+    {
+      "id": "boss-blue-moon-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Blue Moon dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Blue Moon"
+        ]
+      },
+      "say": [
+        "I want to light every brazier on the way out.",
+        "I'm buying you a drink at the Blue Moon Inn after that."
+      ]
+    },
+    {
+      "id": "boss-eclipse-moon-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Eclipse Moon, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Eclipse Moon"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:eclipse moon"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "It's so dark in here I can barely see you.",
+        "Apparently someone built Neypotzli just to keep her in."
+      ]
+    },
+    {
+      "id": "boss-eclipse-moon-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Eclipse Moon, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Eclipse Moon"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:eclipse moon"
+          }
+        ]
+      },
+      "say": [
+        "I always lose track of which Eclipse Moon is the real one.",
+        "My eyes still sting from the last time she blinded us."
+      ]
+    },
+    {
+      "id": "boss-eclipse-moon-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Eclipse Moon, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Eclipse Moon"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I can't keep up with which one's real and which one's a copy.",
+        "Are you still standing? I can't see a thing."
+      ]
+    },
+    {
+      "id": "boss-eclipse-moon-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Eclipse Moon dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Eclipse Moon"
+        ]
+      },
+      "say": [
+        "Is the light coming back, or is that just me?",
+        "I'm still not sure any of the copies were real."
+      ]
+    },
+    {
+      "id": "boss-doom-of-mokhaiotl-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Doom of Mokhaiotl, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Doom of Mokhaiotl"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:doom of mokhaiotl"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "What is that? It looks like a beetle that never stopped growing.",
+        "Word is the Doom just digs deeper whenever it loses."
+      ]
+    },
+    {
+      "id": "boss-doom-of-mokhaiotl-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Doom of Mokhaiotl, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Doom of Mokhaiotl"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:doom of mokhaiotl"
+          }
+        ]
+      },
+      "say": [
+        "I lost count of the delve levels last time we came down.",
+        "I've been dreaming about those legs since the last Doom."
+      ]
+    },
+    {
+      "id": "boss-doom-of-mokhaiotl-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Doom of Mokhaiotl, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Doom of Mokhaiotl"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I didn't even see it move.",
+        "{damage}, from a bug?"
+      ]
+    },
+    {
+      "id": "boss-doom-of-mokhaiotl-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). [unverified] It goes down to the next delve level rather than dying, so this may be said at each level or not at all.",
+      "about": "When Doom of Mokhaiotl dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Doom of Mokhaiotl"
+        ]
+      },
+      "say": [
+        "It's going further down, isn't it, and we're following.",
+        "Do we really have to follow the Doom down there?"
+      ]
+    },
+    {
+      "id": "boss-dagannoth-kings-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Dagannoth Kings, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Dagannoth Rex",
+              "Dagannoth Prime",
+              "Dagannoth Supreme"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:dagannoth rex"
+              },
+              {
+                "type": "tally",
+                "of": "kill:dagannoth prime"
+              },
+              {
+                "type": "tally",
+                "of": "kill:dagannoth supreme"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Three of them at once, and I don't know which one to hide from.",
+        "I heard one of these Kings drops the berserker ring.",
+        "So that's what lives down the ladder. I wish I hadn't asked."
+      ]
+    },
+    {
+      "id": "boss-dagannoth-kings-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Dagannoth Kings, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Dagannoth Rex",
+              "Dagannoth Prime",
+              "Dagannoth Supreme"
+            ]
+          },
+          {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:dagannoth rex"
+              },
+              {
+                "type": "tally",
+                "of": "kill:dagannoth prime"
+              },
+              {
+                "type": "tally",
+                "of": "kill:dagannoth supreme"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Rex, Prime and Supreme, and I still mix up the last two.",
+        "To me, Supreme's shots still sound like a wave spell.",
+        "Do you still fight Rex with magic? I would."
+      ]
+    },
+    {
+      "id": "boss-dagannoth-kings-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Dagannoth Kings, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Dagannoth Rex",
+              "Dagannoth Prime",
+              "Dagannoth Supreme"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I couldn't tell you which King that was.",
+        "That sounded like Supreme, like a wave coming in.",
+        "Are they taking turns on you?"
+      ]
+    },
+    {
+      "id": "boss-dagannoth-kings-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). Said when the first of the three dies, at most once an hour.",
+      "about": "When Dagannoth Kings dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Dagannoth Rex",
+          "Dagannoth Prime",
+          "Dagannoth Supreme"
+        ]
+      },
+      "say": [
+        "One King down, and I've lost track of which is which.",
+        "I want to see a berserker ring up close, if one drops.",
+        "Is that the last King, or are we still going?"
+      ]
+    },
+    {
+      "id": "boss-tormented-demon-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Tormented Demon, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Tormented Demon"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:tormented demon"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "It looks like it hurts all the time, poor creature.",
+        "They say Lucien was the one who brought these here."
+      ]
+    },
+    {
+      "id": "boss-tormented-demon-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Tormented Demon, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Tormented Demon"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:tormented demon"
+          }
+        ]
+      },
+      "say": [
+        "I haven't forgotten these demons switching prayers on you.",
+        "I still feel a bit sorry for every Tormented Demon we meet."
+      ]
+    },
+    {
+      "id": "boss-tormented-demon-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Tormented Demon, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Tormented Demon"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "That fire bomb landed right where you were standing.",
+        "Is this one angrier than the last, or is it me?"
+      ]
+    },
+    {
+      "id": "boss-tormented-demon-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Tormented Demon dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Tormented Demon"
+        ]
+      },
+      "say": [
+        "I hope it's out of pain now, I really do.",
+        "I'd rather not know how many more there are in that temple."
+      ]
+    },
+    {
+      "id": "boss-gemstone-crab-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Gemstone Crab, the first time you meet it.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "once": true,
+      "when": {
+        "type": "npcSpawn",
+        "names": [
+          "Gemstone Crab"
+        ]
+      },
+      "say": [
+        "Is it some kind of party, everyone hitting the crab?",
+        "I honestly can't tell if that's a crab or a rock with legs."
+      ]
+    },
+    {
+      "id": "boss-gemstone-crab-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Gemstone Crab, from the day after the first meeting.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Gemstone Crab"
+            ]
+          },
+          {
+            "type": "daysSinceSaid",
+            "rule": "boss-gemstone-crab-new",
+            "minimum": 1
+          }
+        ]
+      },
+      "say": [
+        "I wonder which mine the crab will dig to next.",
+        "I've stopped being scared of the Gemstone Crab."
+      ]
+    },
+    {
+      "id": "boss-gemstone-crab-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). [unverified] Its hits are weak, so this may never be said.",
+      "about": "A hard hit while fighting Gemstone Crab, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Gemstone Crab"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I thought the crab barely hit anyone.",
+        "I'd keep quiet about being hurt by a crab, if I were you."
+      ]
+    },
+    {
+      "id": "boss-gemstone-crab-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). The crab digs away when its health bar runs out. Whether the game reports that as a death is [unverified]; the burrow message reaches only players standing under it (OSRS wiki). No despawn listener: see FloodEventGatingTest.",
+      "about": "When the Gemstone Crab's health runs out and it digs away.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "any",
+        "conditions": [
+          {
+            "type": "npcKill",
+            "names": [
+              "Gemstone Crab"
+            ]
+          },
+          {
+            "type": "chatMessage",
+            "is": "GAMEMESSAGE",
+            "regex": "The burrowing crab forces you out of its way"
+          },
+          {
+            "type": "chatMessage",
+            "is": "SPAM",
+            "regex": "The burrowing crab forces you out of its way"
+          }
+        ]
+      },
+      "say": [
+        "There it goes into the ground, and now we mine the shell.",
+        "I wonder where in Varlamore it'll come up next."
+      ]
+    },
+    {
+      "id": "boss-shellbane-gryphon-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Shellbane Gryphon, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Shellbane Gryphon"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:shellbane gryphon"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Who let a gryphon loose on the Great Conch?",
+        "You need a tortugan shield for this one, I heard."
+      ]
+    },
+    {
+      "id": "boss-shellbane-gryphon-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Shellbane Gryphon, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Shellbane Gryphon"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:shellbane gryphon"
+          }
+        ]
+      },
+      "say": [
+        "I hope you brought the shield, I remember its melee without one.",
+        "Still the biggest bird I've ever seen, and I've looked."
+      ]
+    },
+    {
+      "id": "boss-shellbane-gryphon-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Shellbane Gryphon, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Shellbane Gryphon"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "That one looked like it went right through the shield.",
+        "I felt that one in my own ribs."
+      ]
+    },
+    {
+      "id": "boss-shellbane-gryphon-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Shellbane Gryphon dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Shellbane Gryphon"
+        ]
+      },
+      "say": [
+        "I'm telling everyone on the Conch it was you.",
+        "Can I keep one of the feathers?"
+      ]
+    },
+    {
+      "id": "boss-maggot-king-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Maggot King, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Maggot King"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:maggot king"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I don't like how that body's moving on its own.",
+        "There's a scoreboard for the Maggot King outside, someone said."
+      ]
+    },
+    {
+      "id": "boss-maggot-king-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Maggot King, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Maggot King"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:maggot king"
+          }
+        ]
+      },
+      "say": [
+        "I remember melee doing nothing to the Maggot King at first.",
+        "I start itching the moment we get near Sangvesti now."
+      ]
+    },
+    {
+      "id": "boss-maggot-king-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Maggot King, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Maggot King"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Something's crawling out of it and I can't look.",
+        "I can't believe a sack of maggots hit you that hard."
+      ]
+    },
+    {
+      "id": "boss-maggot-king-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Maggot King dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Maggot King"
+        ]
+      },
+      "say": [
+        "Are the maggots dead too, or just the body?",
+        "Can we look at the scoreboard on the way out?"
+      ]
+    },
+    {
+      "id": "boss-mimic-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "The Mimic, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "The Mimic"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:the mimic"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Since when do caskets have teeth?",
+        "Isn't this the thing Watson keeps upstairs?"
+      ]
+    },
+    {
+      "id": "boss-mimic-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "The Mimic, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "The Mimic"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:the mimic"
+          }
+        ]
+      },
+      "say": [
+        "I'm never opening a casket again without poking it first.",
+        "I still flinch every time a casket creaks."
+      ]
+    },
+    {
+      "id": "boss-mimic-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting The Mimic, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "The Mimic"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "It hit you with a candy, and it hit like a brick.",
+        "A box shouldn't be able to do that."
+      ]
+    },
+    {
+      "id": "boss-mimic-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When The Mimic dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "The Mimic"
+        ]
+      },
+      "say": [
+        "Is it just a box again now? Can I poke it?",
+        "I want to see if it was teeth all the way down."
+      ]
+    },
+    {
+      "id": "boss-deranged-archaeologist-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Deranged Archaeologist, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Deranged Archaeologist"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:deranged archaeologist"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "What did we do to make him shout about reading?",
+        "He's like the Crazy archaeologist in the Wilderness, only muddier."
+      ]
+    },
+    {
+      "id": "boss-deranged-archaeologist-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Deranged Archaeologist, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Deranged Archaeologist"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:deranged archaeologist"
+          }
+        ]
+      },
+      "say": [
+        "He's still telling people to learn to read, and I can read.",
+        "Those exploding books are why I'm staying behind you."
+      ]
+    },
+    {
+      "id": "boss-deranged-archaeologist-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Deranged Archaeologist, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Deranged Archaeologist"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Who throws a book that explodes?",
+        "He throws those books like he means it."
+      ]
+    },
+    {
+      "id": "boss-deranged-archaeologist-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Deranged Archaeologist dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Deranged Archaeologist"
+        ]
+      },
+      "say": [
+        "I wonder if he ever learned to read himself.",
+        "I heard he sometimes drops a steel ring."
+      ]
+    },
+    {
+      "id": "boss-ahrim-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Ahrim the Blighted in the Barrows, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Ahrim the Blighted"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:ahrim the blighted"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "He doesn't look pleased to see us.",
+        "They say Ahrim's the oldest of the six, and he looks it."
+      ]
+    },
+    {
+      "id": "boss-ahrim-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Ahrim the Blighted in the Barrows, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Ahrim the Blighted"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:ahrim the blighted"
+          }
+        ]
+      },
+      "say": [
+        "Middle mound means Ahrim, and I'm getting good at this.",
+        "I still feel weak from his spell the last time."
+      ]
+    },
+    {
+      "id": "boss-ahrim-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Ahrim the Blighted in the Barrows, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Ahrim the Blighted"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "You've gone pale, was that a spell?",
+        "For the oldest of them, he hits awfully hard."
+      ]
+    },
+    {
+      "id": "boss-ahrim-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Ahrim the Blighted in the Barrows dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Ahrim the Blighted"
+        ]
+      },
+      "say": [
+        "That's one brother down for today.",
+        "Off back to sleep with you, Ahrim."
+      ]
+    },
+    {
+      "id": "boss-dharok-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Dharok the Wretched in the Barrows, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Dharok the Wretched"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:dharok the wretched"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I heard Dharok hits harder the more you hurt him.",
+        "The big one's looking right at you."
+      ]
+    },
+    {
+      "id": "boss-dharok-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Dharok the Wretched in the Barrows, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Dharok the Wretched"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:dharok the wretched"
+          }
+        ]
+      },
+      "say": [
+        "North-east mound. I knew it'd be Dharok.",
+        "He hit harder the lower he got, and I hated watching it."
+      ]
+    },
+    {
+      "id": "boss-dharok-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Dharok the Wretched in the Barrows, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Dharok the Wretched"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "{damage}, and he's getting stronger as he goes.",
+        "Please tell me your melee prayer is on."
+      ]
+    },
+    {
+      "id": "boss-dharok-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Dharok the Wretched in the Barrows dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Dharok the Wretched"
+        ]
+      },
+      "say": [
+        "He's down, and I can breathe again.",
+        "Was I right that Dharok hit harder at the end?"
+      ]
+    },
+    {
+      "id": "boss-guthan-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Guthan the Infested in the Barrows, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Guthan the Infested"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:guthan the infested"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "It hardly seems fair that he heals when he hits you.",
+        "Somebody said Guthan's the third oldest."
+      ]
+    },
+    {
+      "id": "boss-guthan-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Guthan the Infested in the Barrows, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Guthan the Infested"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:guthan the infested"
+          }
+        ]
+      },
+      "say": [
+        "I'm counting how much Guthan heals back this time.",
+        "I'm standing further back from that spear of his."
+      ]
+    },
+    {
+      "id": "boss-guthan-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Guthan the Infested in the Barrows, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Guthan the Infested"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "And he's just healed off that, hasn't he?",
+        "He keeps poking you with that spear of his."
+      ]
+    },
+    {
+      "id": "boss-guthan-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Guthan the Infested in the Barrows dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Guthan the Infested"
+        ]
+      },
+      "say": [
+        "I swear Guthan was healing right up to the end.",
+        "I hope he stays down. He looked like he might not."
+      ]
+    },
+    {
+      "id": "boss-karil-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Karil the Tainted in the Barrows, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Karil the Tainted"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:karil the tainted"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Who's that shooting at you from back there?",
+        "I heard Karil makes your legs heavy."
+      ]
+    },
+    {
+      "id": "boss-karil-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Karil the Tainted in the Barrows, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Karil the Tainted"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:karil the tainted"
+          }
+        ]
+      },
+      "say": [
+        "My legs still feel slow from the last time I saw Karil.",
+        "I always mix up whether Karil's is the south mound."
+      ]
+    },
+    {
+      "id": "boss-karil-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Karil the Tainted in the Barrows, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Karil the Tainted"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I didn't even see that one coming.",
+        "He's shooting from right there, is your missile prayer on?"
+      ]
+    },
+    {
+      "id": "boss-karil-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Karil the Tainted in the Barrows dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Karil the Tainted"
+        ]
+      },
+      "say": [
+        "No more shooting, and I can stand up straight now.",
+        "Has your Agility come back now he's gone?"
+      ]
+    },
+    {
+      "id": "boss-torag-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Torag the Corrupted in the Barrows, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Torag the Corrupted"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:torag the corrupted"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "He's going to hit you with hammers?",
+        "Apparently Torag's the easy one. I'll believe that when I see it."
+      ]
+    },
+    {
+      "id": "boss-torag-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Torag the Corrupted in the Barrows, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Torag the Corrupted"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:torag the corrupted"
+          }
+        ]
+      },
+      "say": [
+        "My feet are already tired, and it's only Torag.",
+        "Of all six, Torag's the one I mind least."
+      ]
+    },
+    {
+      "id": "boss-torag-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Torag the Corrupted in the Barrows, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Torag the Corrupted"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Those hammers aren't just for show, are they?",
+        "I'm out of breath just watching you."
+      ]
+    },
+    {
+      "id": "boss-torag-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Torag the Corrupted in the Barrows dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Torag the Corrupted"
+        ]
+      },
+      "say": [
+        "He's taken all the run out of me, can we rest a minute?",
+        "I said he was the easy one. Didn't I say?"
+      ]
+    },
+    {
+      "id": "boss-verac-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Verac the Defiled in the Barrows, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Verac the Defiled"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:verac the defiled"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I heard prayers don't stop Verac.",
+        "He doesn't look like the youngest of anything."
+      ]
+    },
+    {
+      "id": "boss-verac-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Verac the Defiled in the Barrows, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Verac the Defiled"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:verac the defiled"
+          }
+        ]
+      },
+      "say": [
+        "I remember Verac hitting straight through your prayers.",
+        "I've never liked him, your armour does nothing against him."
+      ]
+    },
+    {
+      "id": "boss-verac-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Verac the Defiled in the Barrows, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Verac the Defiled"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "How does he keep hitting through your prayer?",
+        "Your armour didn't help at all with that one."
+      ]
+    },
+    {
+      "id": "boss-verac-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Verac the Defiled in the Barrows dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Verac the Defiled"
+        ]
+      },
+      "say": [
+        "I'm glad Verac's down, since prayers never stopped him.",
+        "Is Verac the last of them, or is there another?"
+      ]
+    },
+    {
+      "id": "boss-tekton-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Tekton in the Chambers of Xeric, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Tekton"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:tekton"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Is he working at an anvil in the middle of a fight?",
+        "Someone said Tekton made these chambers himself."
+      ]
+    },
+    {
+      "id": "boss-tekton-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Tekton in the Chambers of Xeric, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Tekton"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:tekton"
+          }
+        ]
+      },
+      "say": [
+        "I can hear Tekton's anvil in my sleep.",
+        "He'll keep going back to the anvil to fix himself up."
+      ]
+    },
+    {
+      "id": "boss-tekton-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Tekton in the Chambers of Xeric, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Tekton"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Was that Tekton or the sparks off the lava?",
+        "He hits like he's trying to forge you into something."
+      ]
+    },
+    {
+      "id": "boss-tekton-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Tekton in the Chambers of Xeric dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Tekton"
+        ]
+      },
+      "say": [
+        "I heard Tekton had children once, and I hope it's not true.",
+        "No more anvil. I can finally hear myself think."
+      ]
+    },
+    {
+      "id": "boss-vasa-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Vasa Nistirio in the Chambers of Xeric, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Vasa Nistirio"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:vasa nistirio"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Is he made of rock, or is that crystal growing out of him?",
+        "They say Vasa was a high priest once."
+      ]
+    },
+    {
+      "id": "boss-vasa-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Vasa Nistirio in the Chambers of Xeric, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Vasa Nistirio"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:vasa nistirio"
+          }
+        ]
+      },
+      "say": [
+        "Here's Vasa, ready to teleport you all over the room.",
+        "I'm watching the crystals this time, and you watch him."
+      ]
+    },
+    {
+      "id": "boss-vasa-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Vasa Nistirio in the Chambers of Xeric, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Vasa Nistirio"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Where did he just send you?",
+        "{damage}, from a lump of crystal."
+      ]
+    },
+    {
+      "id": "boss-vasa-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Vasa Nistirio in the Chambers of Xeric dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Vasa Nistirio"
+        ]
+      },
+      "say": [
+        "I'm not touching Vasa to find out if he's just rock now.",
+        "I'll miss nothing about this room. Not one crystal."
+      ]
+    },
+    {
+      "id": "boss-vanguard-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Vanguard in the Chambers of Xeric, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Vanguard"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:vanguard"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Are the three of them going to take turns?",
+        "Weren't these Xeric's commanders, once?"
+      ]
+    },
+    {
+      "id": "boss-vanguard-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Vanguard in the Chambers of Xeric, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Vanguard"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:vanguard"
+          }
+        ]
+      },
+      "say": [
+        "I remember the Vanguards hiding in their shells.",
+        "You had to keep them all at about the same health, didn't you?"
+      ]
+    },
+    {
+      "id": "boss-vanguard-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Vanguard in the Chambers of Xeric, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Vanguard"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Those rocks came up right under you.",
+        "They all look the same to me, which one hit you?"
+      ]
+    },
+    {
+      "id": "boss-vanguard-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). There are three; this is said when the first of them dies, at most once an hour.",
+      "about": "When Vanguard in the Chambers of Xeric dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Vanguard"
+        ]
+      },
+      "say": [
+        "One Vanguard's down, and the others won't be far behind.",
+        "Back in their shells for good, I hope."
+      ]
+    },
+    {
+      "id": "boss-vespula-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Vespula in the Chambers of Xeric, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Vespula"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:vespula"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Is that a wasp the size of a cart?",
+        "Apparently Vespula came through a tear from the Abyss."
+      ]
+    },
+    {
+      "id": "boss-vespula-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Vespula in the Chambers of Xeric, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Vespula"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:vespula"
+          }
+        ]
+      },
+      "say": [
+        "I'm watching the grubs, I remember what they turn into.",
+        "I've hated that buzzing since the first time I heard it."
+      ]
+    },
+    {
+      "id": "boss-vespula-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Vespula in the Chambers of Xeric, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Vespula"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "That sting's going to poison you, isn't it?",
+        "I think Vespula's getting tired."
+      ]
+    },
+    {
+      "id": "boss-vespula-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). [unverified] The room ends when the abyssal portal dies; if Vespula doesn't die, this moves to the portal.",
+      "about": "When Vespula in the Chambers of Xeric dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Vespula"
+        ]
+      },
+      "say": [
+        "Is it over? I can still hear buzzing.",
+        "Can we please get away from the grubs now?"
+      ]
+    },
+    {
+      "id": "boss-muttadile-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Muttadile in the Chambers of Xeric, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Muttadile"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:muttadile"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Someone told me the Muttadile started out as a stray dog.",
+        "There's a bigger one in the water. I just saw it move."
+      ]
+    },
+    {
+      "id": "boss-muttadile-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Muttadile in the Chambers of Xeric, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Muttadile"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:muttadile"
+          }
+        ]
+      },
+      "say": [
+        "I always check the water first now, after the last Muttadile.",
+        "Do they still run off to eat from the meat tree?"
+      ]
+    },
+    {
+      "id": "boss-muttadile-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Muttadile in the Chambers of Xeric, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Muttadile"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I didn't see the big one come out of the water.",
+        "Those jaws are bigger than they look."
+      ]
+    },
+    {
+      "id": "boss-muttadile-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). There are two; this is said when the first of them dies, at most once an hour.",
+      "about": "When Muttadile in the Chambers of Xeric dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Muttadile"
+        ]
+      },
+      "say": [
+        "Was that the big one or the little one?",
+        "Poor dog. It never asked for any of this."
+      ]
+    },
+    {
+      "id": "boss-ice-demon-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Ice demon in the Chambers of Xeric, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Ice demon"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:ice demon"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "No wonder it's cold, it's a demon made of ice.",
+        "I'll hold my hands over those braziers once they're lit."
+      ]
+    },
+    {
+      "id": "boss-ice-demon-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Ice demon in the Chambers of Xeric, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Ice demon"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:ice demon"
+          }
+        ]
+      },
+      "say": [
+        "Lighting the braziers is the one part of this I like.",
+        "I'd have brought a scarf if I'd known it was the ice demon."
+      ]
+    },
+    {
+      "id": "boss-ice-demon-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Ice demon in the Chambers of Xeric, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Ice demon"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "That one froze my teeth, and it didn't even hit me.",
+        "I can't tell if you're frozen or just shivering."
+      ]
+    },
+    {
+      "id": "boss-ice-demon-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Ice demon in the Chambers of Xeric dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Ice demon"
+        ]
+      },
+      "say": [
+        "Can we stand by the braziers a bit longer?",
+        "I'm warm again, mostly. My toes aren't."
+      ]
+    },
+    {
+      "id": "boss-skeletal-mystic-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Skeletal Mystic in the Chambers of Xeric, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Skeletal Mystic"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:skeletal mystic"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Who teaches a skeleton magic?",
+        "I can't count them, they keep shuffling about."
+      ]
+    },
+    {
+      "id": "boss-skeletal-mystic-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Skeletal Mystic in the Chambers of Xeric, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Skeletal Mystic"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:skeletal mystic"
+          }
+        ]
+      },
+      "say": [
+        "These mystics can hit you from right across the room.",
+        "I've seen enough bones today, thank you."
+      ]
+    },
+    {
+      "id": "boss-skeletal-mystic-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Skeletal Mystic in the Chambers of Xeric, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Skeletal Mystic"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Were they casting from all the way over there?",
+        "It's always the bony ones that hit hardest."
+      ]
+    },
+    {
+      "id": "boss-skeletal-mystic-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32). There are several; this is said when the first of them dies, at most once an hour.",
+      "about": "When Skeletal Mystic in the Chambers of Xeric dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Skeletal Mystic"
+        ]
+      },
+      "say": [
+        "One less skeleton for Xeric, then.",
+        "I'd like to never hear bones rattle again."
+      ]
+    },
+    {
+      "id": "boss-maiden-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "The Maiden of Sugadinti in the Theatre of Blood, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "The Maiden of Sugadinti"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:the maiden of sugadinti"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "There's blood everywhere already, and she's only the first.",
+        "I heard her name was Serafina, before all this."
+      ]
+    },
+    {
+      "id": "boss-maiden-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "The Maiden of Sugadinti in the Theatre of Blood, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "The Maiden of Sugadinti"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:the maiden of sugadinti"
+          }
+        ]
+      },
+      "say": [
+        "I'm not stepping in anything red near the Maiden.",
+        "The little ones will be crawling over to heal her again."
+      ]
+    },
+    {
+      "id": "boss-maiden-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting The Maiden of Sugadinti in the Theatre of Blood, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "The Maiden of Sugadinti"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Did you step in the blood?",
+        "Those things are healing her, freeze them!"
+      ]
+    },
+    {
+      "id": "boss-maiden-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When The Maiden of Sugadinti in the Theatre of Blood dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "The Maiden of Sugadinti"
+        ]
+      },
+      "say": [
+        "I keep thinking about Serafina's brother.",
+        "One room down. I'm not counting the rest yet."
+      ]
+    },
+    {
+      "id": "boss-bloat-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Pestilent Bloat in the Theatre of Blood, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Pestilent Bloat"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:pestilent bloat"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Why's he walking round in a square?",
+        "I heard he's made of an ogre and an apple pie. Why the pie?"
+      ]
+    },
+    {
+      "id": "boss-bloat-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Pestilent Bloat in the Theatre of Blood, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Pestilent Bloat"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:pestilent bloat"
+          }
+        ]
+      },
+      "say": [
+        "I can smell the Bloat from here.",
+        "I remember waiting ages for him to stop walking."
+      ]
+    },
+    {
+      "id": "boss-bloat-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Pestilent Bloat in the Theatre of Blood, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Pestilent Bloat"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I felt the floor shake when he stomped.",
+        "He was looking right at you when the flies came."
+      ]
+    },
+    {
+      "id": "boss-bloat-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Pestilent Bloat in the Theatre of Blood dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Pestilent Bloat"
+        ]
+      },
+      "say": [
+        "Has anyone got something that smells nice?",
+        "Is the Bloat properly finished this time?"
+      ]
+    },
+    {
+      "id": "boss-nylocas-vasilias-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Nylocas Vasilias in the Theatre of Blood, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Nylocas Vasilias"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:nylocas vasilias"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Why is it changing colour?",
+        "So all those little ones were just the warm-up?"
+      ]
+    },
+    {
+      "id": "boss-nylocas-vasilias-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Nylocas Vasilias in the Theatre of Blood, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Nylocas Vasilias"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:nylocas vasilias"
+          }
+        ]
+      },
+      "say": [
+        "Blue for magic, green for ranged. I've been practising.",
+        "I remember it hitting back when you used the wrong style."
+      ]
+    },
+    {
+      "id": "boss-nylocas-vasilias-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Nylocas Vasilias in the Theatre of Blood, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Nylocas Vasilias"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "I think it just bounced that one back at you.",
+        "Did it change again while I blinked?"
+      ]
+    },
+    {
+      "id": "boss-nylocas-vasilias-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Nylocas Vasilias in the Theatre of Blood dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Nylocas Vasilias"
+        ]
+      },
+      "say": [
+        "I lost track of what colour the Nylocas was at the end.",
+        "My eyes hurt from all the colours, and I'm glad that's done."
+      ]
+    },
+    {
+      "id": "boss-sotetseg-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Sotetseg in the Theatre of Blood, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Sotetseg"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:sotetseg"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Somehow it's worse that Sotetseg doesn't move.",
+        "They say it's a dark beast gone bad, so does it count for Slayer?"
+      ]
+    },
+    {
+      "id": "boss-sotetseg-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Sotetseg in the Theatre of Blood, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Sotetseg"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:sotetseg"
+          }
+        ]
+      },
+      "say": [
+        "I remember someone being pulled into the Shadow Realm.",
+        "It never moves, I remember. It doesn't need to."
+      ]
+    },
+    {
+      "id": "boss-sotetseg-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Sotetseg in the Theatre of Blood, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Sotetseg"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Wasn't that one meant to be shared out?",
+        "That went right through you, is your magic prayer on?"
+      ]
+    },
+    {
+      "id": "boss-sotetseg-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Sotetseg in the Theatre of Blood dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Sotetseg"
+        ]
+      },
+      "say": [
+        "I don't think Sotetseg moved once, the whole fight.",
+        "I'm glad it doesn't count for Slayer, I'd never come back."
+      ]
+    },
+    {
+      "id": "boss-xarpus-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Xarpus in the Theatre of Blood, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Xarpus"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:xarpus"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Is that a giant bat, or what's left of one?",
+        "I heard Xarpus is the last one of its kind."
+      ]
+    },
+    {
+      "id": "boss-xarpus-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Xarpus in the Theatre of Blood, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Xarpus"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:xarpus"
+          }
+        ]
+      },
+      "say": [
+        "I'm not looking wherever Xarpus is looking.",
+        "We stood on the exhumed patches to stop it, didn't we?"
+      ]
+    },
+    {
+      "id": "boss-xarpus-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Xarpus in the Theatre of Blood, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Xarpus"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "It was looking right at you, I'd move if I were you.",
+        "It looks like it's spitting at you."
+      ]
+    },
+    {
+      "id": "boss-xarpus-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Xarpus in the Theatre of Blood dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Xarpus"
+        ]
+      },
+      "say": [
+        "I heard a Drakan caught it and brought it here.",
+        "Was that really the last one ever?"
+      ]
+    },
+    {
+      "id": "boss-akkha-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Akkha in the Tombs of Amascut, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Akkha"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:akkha"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Is he really changing his style every few hits?",
+        "He served Het, they say, until Het walked away from him."
+      ]
+    },
+    {
+      "id": "boss-akkha-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Akkha in the Tombs of Amascut, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Akkha"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:akkha"
+          }
+        ]
+      },
+      "say": [
+        "I'm counting Akkha's shadows this time.",
+        "You stood very still for him before, and so did I."
+      ]
+    },
+    {
+      "id": "boss-akkha-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Akkha in the Tombs of Amascut, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Akkha"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Was that one of his shadows?",
+        "He switched styles again and you didn't see it coming."
+      ]
+    },
+    {
+      "id": "boss-akkha-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Akkha in the Tombs of Amascut dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Akkha"
+        ]
+      },
+      "say": [
+        "End of the Path of Het. I'll take it.",
+        "I almost feel bad for him. Almost."
+      ]
+    },
+    {
+      "id": "boss-baba-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Ba-Ba in the Tombs of Amascut, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Ba-Ba"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:ba-ba"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "That's the biggest monkey I've ever seen.",
+        "I can hear something rolling, can you?"
+      ]
+    },
+    {
+      "id": "boss-baba-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Ba-Ba in the Tombs of Amascut, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Ba-Ba"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:ba-ba"
+          }
+        ]
+      },
+      "say": [
+        "I keep one eye on the ceiling whenever it's Ba-Ba.",
+        "The boulders roll down in rows here, I haven't forgotten."
+      ]
+    },
+    {
+      "id": "boss-baba-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Ba-Ba in the Tombs of Amascut, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Ba-Ba"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Where did that boulder come from?",
+        "I saw a shadow on the ground just before it hit you."
+      ]
+    },
+    {
+      "id": "boss-baba-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Ba-Ba in the Tombs of Amascut dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Ba-Ba"
+        ]
+      },
+      "say": [
+        "I heard Amascut promised her she'd live forever. Didn't work.",
+        "Do the monkeys on Ape Atoll know about her?"
+      ]
+    },
+    {
+      "id": "boss-kephri-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Kephri in the Tombs of Amascut, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Kephri"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:kephri"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Is that a beetle with a shield made of more beetles?",
+        "Apparently Kephri's the last dawn scarab there is."
+      ]
+    },
+    {
+      "id": "boss-kephri-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Kephri in the Tombs of Amascut, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Kephri"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:kephri"
+          }
+        ]
+      },
+      "say": [
+        "I'm not going anywhere near Kephri's dung.",
+        "I remember the swarms flying in to shield her."
+      ]
+    },
+    {
+      "id": "boss-kephri-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Kephri in the Tombs of Amascut, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Kephri"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "Since when can a beetle throw fireballs?",
+        "I can hear the swarms coming back."
+      ]
+    },
+    {
+      "id": "boss-kephri-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Kephri in the Tombs of Amascut dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Kephri"
+        ]
+      },
+      "say": [
+        "She really was the last of them, wasn't she?",
+        "I'd like to never see dung again, if that's all right."
+      ]
+    },
+    {
+      "id": "boss-zebak-new",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Zebak in the Tombs of Amascut, when the follower has never seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Zebak"
+            ]
+          },
+          {
+            "type": "none",
+            "conditions": [
+              {
+                "type": "tally",
+                "of": "kill:zebak"
+              }
+            ]
+          }
+        ]
+      },
+      "say": [
+        "That crocodile looks starving.",
+        "Someone said Zebak can live forever but never eat."
+      ]
+    },
+    {
+      "id": "boss-zebak-seen",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "Zebak in the Tombs of Amascut, once the follower has seen one die.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "npcSpawn",
+            "names": [
+              "Zebak"
+            ]
+          },
+          {
+            "type": "tally",
+            "of": "kill:zebak"
+          }
+        ]
+      },
+      "say": [
+        "I'll hide behind the stones and you fight Zebak.",
+        "My boots still have holes from Zebak's acid."
+      ]
+    },
+    {
+      "id": "boss-zebak-fight",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "A hard hit while fighting Zebak in the Tombs of Amascut, about half the time.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "damageTaken",
+            "minimum": 15
+          },
+          {
+            "type": "chance",
+            "percent": 50
+          },
+          {
+            "type": "npcNearby",
+            "within": 12,
+            "visible": true,
+            "names": [
+              "Zebak"
+            ]
+          }
+        ]
+      },
+      "say": [
+        "That was acid, get behind a stone!",
+        "I thought you were covered, did that come through a gap?"
+      ]
+    },
+    {
+      "id": "boss-zebak-kill",
+      "occasion": true,
+      "note": "C3 boss lines, round 3 (D27 to D32).",
+      "about": "When Zebak in the Tombs of Amascut dies.",
+      "group": "boss",
+      "priority": 90,
+      "output": "both",
+      "cooldownMs": 3600000,
+      "delayTicks": 6,
+      "delayTicksMax": 8,
+      "markHere": "you put the {npc} down",
+      "mood": 18,
+      "when": {
+        "type": "npcKill",
+        "names": [
+          "Zebak"
+        ]
+      },
+      "say": [
+        "Is he still hungry, even now?",
+        "He guarded his god right to the end. I'll give him that."
+      ]
+    },
+    {
       "id": "death",
       "occasion": true,
       "group": "reactions",
