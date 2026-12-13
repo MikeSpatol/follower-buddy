@@ -78,6 +78,11 @@ friend on a walk and they would get it first time: plain words, a full
 sentence, the joke where a person would put it. Literary is fine in the
 chronicle, not in the mouth.
 
+Talk, don't guide. Over a set, at least two in five say I, me or my, at least
+one in eight asks something, at most one in seven gives an order, almost none
+glue two sentences with ", so" or "because", and backstory comes only as
+something it heard. The review check script fails a set that misses these.
+
 ## The quirks, kept on purpose (R22)
 
 The uncanny-valley research argues FOR deliberate minor flaws rather than
