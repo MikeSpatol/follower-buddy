@@ -16,6 +16,54 @@
     [
       "I tried talking to a camel in Al Kharid once.",
       "Apparently you need a special amulet. He made his opinion clear without one."
+    ],
+    [
+      "So a goblin in red armour bumps into a goblin in green armour.",
+      "And that's how the war started."
+    ],
+    [
+      "There's a shop in Lumbridge called Bob's Brilliant Axes.",
+      "I've been in. They're alright..."
+    ],
+    [
+      "How do you find a gnome in a crowd?",
+      "You wait for somebody to trip."
+    ],
+    [
+      "A man in Ardougne tried to sell me a cake, so I asked him if it was fresh.",
+      "He said it was so fresh the baker hadn't noticed it was gone yet."
+    ],
+    [
+      "My friend bought a house in Rimmington without going to look at it first.",
+      "It's a portal. He's put a doormat down and everything."
+    ],
+    [
+      "What does a dragon call a knight in full armour?",
+      "Tinned food."
+    ],
+    [
+      "Did you know trolls are named after the first thing they try to eat?",
+      "There's one called Dad."
+    ],
+    [
+      "I went to a H.A.M. meeting once, because I thought there'd be food.",
+      "There wasn't. It was just a lot of angry people, and me with a jar of mustard."
+    ],
+    [
+      "What do you get when you cross the River Lum?",
+      "A man asking you for ten coins."
+    ],
+    [
+      "How many wizards does it take to light a candle?",
+      "Just one, but I'd wait outside. They've burned that tower down before."
+    ],
+    [
+      "The Rising Sun in Falador does a drink that's meant to make you cleverer.",
+      "I had four of them, and then I couldn't find the door."
+    ],
+    [
+      "I gave a man in Varrock a coin, and he went straight to Aris to ask if his luck was about to change.",
+      "She said it already had, about five minutes ago, and then she charged him a coin."
     ]
   ],
   "moods": {
@@ -242,6 +290,7 @@
         { "label": "Writing what, exactly?", "next": "who-me-q" },
         { "label": "Do you have a name?", "next": "who-name-q" },
         { "label": "Don't you get tired of following me?", "next": "who-tired-q" },
+        { "label": "What's it like, being a scribe?", "next": "scribe-q" },
         { "label": "Back to business.", "next": "back-q" }
       ]
     },
@@ -252,6 +301,7 @@
         { "label": "Writing what, exactly?", "next": "who-me-q" },
         { "label": "Do you have a name?", "next": "who-name-q" },
         { "label": "Don't you get tired of following me?", "next": "who-tired-q" },
+        { "label": "What's it like, being a scribe?", "next": "scribe-q" },
         { "label": "Back to business.", "next": "back-q" }
       ]
     },
@@ -305,6 +355,85 @@
         "Nothing has tired me since."
       ],
       "next": "who-menu"
+    },
+    {
+      "id": "scribe-q",
+      "when": "!wish",
+      "note": "Being a scribe: the notebook, the bank's ledger, and why it writes things down (its mother). Lives under who-are-you, so like the rest of that branch it is only built while no wish is open.",
+      "you": [
+        "What's it like, being a scribe?"
+      ],
+      "next": "scribe-a"
+    },
+    {
+      "id": "scribe-a",
+      "when": "!wish",
+      "says": [
+        "My hand hurts, mostly. And everyone thinks I'm writing about them."
+      ],
+      "next": "scribe-menu"
+    },
+    {
+      "id": "scribe-menu",
+      "when": "!wish",
+      "choices": [
+        { "label": "What's the notebook like?", "next": "scribe-1-q" },
+        { "label": "Does anybody else do it?", "next": "scribe-2-q" },
+        { "label": "Why write it all down?", "next": "scribe-3-q" },
+        { "label": "Back to business.", "next": "back-q" }
+      ]
+    },
+    {
+      "id": "scribe-1-q",
+      "when": "!wish",
+      "you": [
+        "What's the notebook like?"
+      ],
+      "next": "scribe-1-a"
+    },
+    {
+      "id": "scribe-1-a",
+      "when": "!wish",
+      "says": [
+        "It's in a bit of a state. It's been in the Lum twice, and it doesn't close properly any more.",
+        "There's a leaf in the back that I was keeping for some reason. I wish I'd written down why."
+      ],
+      "next": "scribe-menu"
+    },
+    {
+      "id": "scribe-2-q",
+      "when": "!wish",
+      "you": [
+        "Does anybody else do it?"
+      ],
+      "next": "scribe-2-a"
+    },
+    {
+      "id": "scribe-2-a",
+      "when": "!wish",
+      "says": [
+        "The bank does. They've got a ledger, I've seen it over the counter, and the handwriting's really good.",
+        "I went and practised mine after that. I don't want to talk about it."
+      ],
+      "next": "scribe-menu"
+    },
+    {
+      "id": "scribe-3-q",
+      "when": "!wish",
+      "you": [
+        "Why write it all down?"
+      ],
+      "next": "scribe-3-a"
+    },
+    {
+      "id": "scribe-3-a",
+      "when": "!wish",
+      "says": [
+        "My mum knew everything about our road. Who lived where, who used to live there, who wasn't speaking to who.",
+        "I always meant to sit down with her and get it all on paper, and I left it too late.",
+        "So now I write things down when they happen."
+      ],
+      "next": "scribe-menu"
     },
     {
       "id": "do-q",
@@ -617,10 +746,34 @@
     {
       "id": "chat-menu",
       "choices": [
+        { "label": "Tell me a story.", "next": "story-q" },
+        { "label": "What do you make of the world?", "next": "world-q" },
+        { "label": "Tell me a joke.", "next": "chat-joke-q" },
+        { "label": "Let me ask you something else.", "next": "chat-more-q" },
+        { "label": "Back to business.", "next": "back-q" }
+      ]
+    },
+    {
+      "id": "chat-more-q",
+      "note": "The box holds five options, so the older small talk moved one level down to make room for stories and opinions. Each of its answers comes back here.",
+      "you": [
+        "Let me ask you something else."
+      ],
+      "next": "chat-more-a"
+    },
+    {
+      "id": "chat-more-a",
+      "says": [
+        "Go on then, what is it?"
+      ],
+      "next": "chat-more"
+    },
+    {
+      "id": "chat-more",
+      "choices": [
         { "label": "Seen anything interesting?", "next": "chat-seen-q" },
         { "label": "What do you think of my outfit?", "next": "chat-outfit-q" },
         { "label": "Any advice?", "next": "advice-q" },
-        { "label": "Tell me a joke.", "next": "chat-joke-q" },
         { "label": "Back to business.", "next": "back-q" }
       ]
     },
@@ -637,7 +790,7 @@
         "Mostly the back of your head.",
         "It's a fine head. It could carry a better hat."
       ],
-      "next": "chat-menu"
+      "next": "chat-more"
     },
     {
       "id": "chat-outfit-q",
@@ -652,7 +805,7 @@
         "Anyone who dresses their follower this well has taste.",
         "The rest of your wardrobe I couldn't comment on."
       ],
-      "next": "chat-menu"
+      "next": "chat-more"
     },
     {
       "id": "chat-joke-q",
@@ -739,7 +892,185 @@
       "says": [
         "That's the lot. The rest I've learned to keep to myself."
       ],
-      "next": "chat-menu"
+      "next": "chat-more"
+    },
+    {
+      "id": "story-q",
+      "note": "Fixed tales, one a page, picked by mood. Each ends back on the story menu, so the player can ask for another without hearing the opener again.",
+      "you": [
+        "Tell me a story."
+      ],
+      "next": "story-a"
+    },
+    {
+      "id": "story-a",
+      "says": [
+        "Oh, I've got a few. What kind do you want?"
+      ],
+      "next": "story-menu"
+    },
+    {
+      "id": "story-menu",
+      "choices": [
+        { "label": "A funny one.", "next": "story-1-q" },
+        { "label": "A sad one.", "next": "story-2-q" },
+        { "label": "A spooky one.", "next": "story-3-q" },
+        { "label": "A true one.", "next": "story-4-q" },
+        { "label": "Back to business.", "next": "back-q" }
+      ]
+    },
+    {
+      "id": "story-1-q",
+      "you": [
+        "A funny one."
+      ],
+      "next": "story-1-a"
+    },
+    {
+      "id": "story-1-a",
+      "says": [
+        "I followed the wrong person once. He had the same boots as you, and I wasn't really paying attention.",
+        "I only noticed when we got to Falador and he started whistling, because you never whistle.",
+        "He'd known I was there the whole time. He said he didn't like to say anything.",
+        "So he bought me a drink, and then he walked me all the way back. You hadn't even noticed."
+      ],
+      "next": "story-menu"
+    },
+    {
+      "id": "story-2-q",
+      "you": [
+        "A sad one."
+      ],
+      "next": "story-2-a"
+    },
+    {
+      "id": "story-2-a",
+      "says": [
+        "There was a woman in Rimmington who saw me writing, and she asked if I'd write something down for her.",
+        "It was just her husband's name. He'd gone out on a boat from Port Sarim and he never came back.",
+        "I asked her how to spell it, and she didn't know. Thirty years married, and it had never come up.",
+        "So I wrote it down two different ways. I've still got the page."
+      ],
+      "next": "story-menu"
+    },
+    {
+      "id": "story-3-q",
+      "you": [
+        "A spooky one."
+      ],
+      "next": "story-3-a"
+    },
+    {
+      "id": "story-3-a",
+      "says": [
+        "I stayed at the Hair of the Dog in Canifis once. They were really nice, they kept asking if I was comfortable.",
+        "Roavar showed me to my room and told me to bolt the door, and I thought, why would I need to do that?",
+        "Then in the middle of the night somebody tried the handle, and I heard them say, sorry, wrong room.",
+        "So I went back to sleep. And at breakfast I found out I was the only person staying there."
+      ],
+      "next": "story-menu"
+    },
+    {
+      "id": "story-4-q",
+      "you": [
+        "A true one."
+      ],
+      "next": "story-4-a"
+    },
+    {
+      "id": "story-4-a",
+      "says": [
+        "Did you ever meet that black cat, Bob? I always wondered where he went all day, so one morning I followed him.",
+        "We went right through Port Sarim and up towards Draynor, and he didn't look back at me the whole way.",
+        "I was feeling pretty pleased with myself. Then I got a stone in my shoe and I had to stop.",
+        "And he stopped too. He just sat there and waited for me until I'd finished."
+      ],
+      "next": "story-menu"
+    },
+    {
+      "id": "world-q",
+      "note": "Its opinions, two pages each. Things it has seen for itself, never facts the player would act on.",
+      "you": [
+        "What do you make of the world?"
+      ],
+      "next": "world-a"
+    },
+    {
+      "id": "world-a",
+      "says": [
+        "That's a big question. Which bit?"
+      ],
+      "next": "world-menu"
+    },
+    {
+      "id": "world-menu",
+      "choices": [
+        { "label": "The banks.", "next": "world-1-q" },
+        { "label": "Adventurers.", "next": "world-2-q" },
+        { "label": "The sea.", "next": "world-3-q" },
+        { "label": "Gnomes.", "next": "world-4-q" },
+        { "label": "Back to business.", "next": "back-q" }
+      ]
+    },
+    {
+      "id": "world-1-q",
+      "you": [
+        "The banks."
+      ],
+      "next": "world-1-a"
+    },
+    {
+      "id": "world-1-a",
+      "says": [
+        "I always feel like I should've wiped my feet. It's so quiet in there.",
+        "And I've never seen any of them eat. Have you? Not even a sandwich."
+      ],
+      "next": "world-menu"
+    },
+    {
+      "id": "world-2-q",
+      "you": [
+        "Adventurers."
+      ],
+      "next": "world-2-a"
+    },
+    {
+      "id": "world-2-a",
+      "says": [
+        "You're always in such a rush. I've seen people run right past the sea without even looking at it.",
+        "And then they'll stop and search a crate. I've never understood the thing with the crates."
+      ],
+      "next": "world-menu"
+    },
+    {
+      "id": "world-3-q",
+      "you": [
+        "The sea."
+      ],
+      "next": "world-3-a"
+    },
+    {
+      "id": "world-3-a",
+      "says": [
+        "I like looking at it. I don't like being on it.",
+        "I was sick the whole way to Karamja. One of the sailors lent me his hat, and he didn't want it back."
+      ],
+      "next": "world-menu"
+    },
+    {
+      "id": "world-4-q",
+      "you": [
+        "Gnomes."
+      ],
+      "next": "world-4-a"
+    },
+    {
+      "id": "world-4-a",
+      "says": [
+        "They're lovely. I stayed with some in the Stronghold, and they gave me their best bed.",
+        "My feet stuck out of the end. Nobody said anything about it, so I didn't either."
+      ],
+      "next": "world-menu"
     }
   ]
 }

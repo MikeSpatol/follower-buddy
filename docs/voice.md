@@ -72,6 +72,12 @@ A line that would fit a different moment just as well is cut. Names and facts
 are checked on the wiki first, and hold for someone who has done the quest that
 changes them.
 
+Say it out loud. Lines written to be admired ("I went away and practised my
+sevens") read as written, not said. A line passes if you would say it to a
+friend on a walk and they would get it first time: plain words, a full
+sentence, the joke where a person would put it. Literary is fine in the
+chronicle, not in the mouth.
+
 ## The quirks, kept on purpose (R22)
 
 The uncanny-valley research argues FOR deliberate minor flaws rather than

@@ -498,6 +498,66 @@ public class TalkScriptTest
 			text.contains("contain multitudes"));
 	}
 
+	@Test
+	public void noMenuOffersMoreThanTheBoxHasRoomFor()
+	{
+		// The box has measured spacing for five options. A sixth runs off the
+		// bottom, so new topics go one level down instead.
+		List<String> crowded = new ArrayList<>();
+		for (Map.Entry<String, Map<String, FollowerDialog.Node>> variant
+			: allVariants().entrySet())
+		{
+			for (Map.Entry<String, FollowerDialog.Node> entry : variant.getValue().entrySet())
+			{
+				if (entry.getValue().getOptionLabels().size() > 5)
+				{
+					crowded.add(variant.getKey() + " " + entry.getKey() + ": "
+						+ entry.getValue().getOptionLabels());
+				}
+			}
+		}
+		assertTrue("menus with more than five options:\n  "
+			+ String.join("\n  ", crowded), crowded.isEmpty());
+	}
+
+	@Test
+	public void everyJokeFitsTheBoxAndIsInThePoolOnce() throws IOException
+	{
+		// The jokes are drawn on each visit, so the walks above never see them.
+		JsonObject fonts = bundled("/com/follower/fonts.json");
+		JsonObject overhead = fontById(fonts, 496);
+		JsonObject dialog = fontById(fonts, 497);
+		List<String> problems = new ArrayList<>();
+		Set<String> seen = new HashSet<>();
+		for (String[] joke : talk().jokes)
+		{
+			if (joke.length < 2)
+			{
+				problems.add("no punchline: " + java.util.Arrays.toString(joke));
+			}
+			if (!seen.add(joke[0]))
+			{
+				problems.add("told twice: " + joke[0]);
+			}
+			for (String page : joke)
+			{
+				if (page.length() > 110)
+				{
+					problems.add("(" + page.length() + ") " + page);
+				}
+				for (char c : page.toCharArray())
+				{
+					if (c != ' ' && (!hasGlyph(overhead, c) || !hasGlyph(dialog, c)))
+					{
+						problems.add(String.format("'%c' (U+%04X) in %s", c, (int) c, page));
+					}
+				}
+			}
+		}
+		assertTrue("jokes that do not work:\n  "
+			+ String.join("\n  ", problems), problems.isEmpty());
+	}
+
 	// ------------------------------------------------------------- plumbing
 
 	/** talk.json, read as the plugin reads it. */
