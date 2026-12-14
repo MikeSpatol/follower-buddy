@@ -25,7 +25,9 @@
   "budget": 190000,
   "exclude": [
     "tools/make_public.py",
-    "public/"
+    "public/",
+    "docs/plans/",
+    "docs/DECISIONS.md"
   ],
   "export_rewrites": [
     "lombok",

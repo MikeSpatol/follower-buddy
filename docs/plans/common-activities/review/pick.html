@@ -1,0 +1,109 @@
+<title>Follower line review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1d2519;--panel:#28321f;--edge:#48563a;--ink:#f1f3e6;--soft:#b9c2a6;--say:#ffec5e;--keep:#93d67c;--drop:#ff947f}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-block:24px 120px}
+h1{font:600 clamp(32px,6vw,44px)/1.05 "Pixelify Sans",monospace;margin:0 0 10px;color:var(--say);text-shadow:2px 2px 0 #000}
+p{margin:0 0 8px;max-width:66ch}
+.facts,.moment{color:var(--soft);font-size:14px}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--edge);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--say);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+section{margin-top:22px;background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:16px}
+h2{font-size:17px;line-height:1.4;margin:0 0 12px}
+h2 span{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.opt{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px;width:100%;text-align:left;margin-top:8px;align-items:baseline}
+.opt b{color:var(--soft)}
+.opt span{color:var(--say);font-weight:700;font-size:18px;line-height:1.35;text-shadow:1px 1px 0 #000}
+[aria-pressed=true]{border-color:var(--keep);box-shadow:inset 0 0 0 2px var(--keep)}
+.opt[aria-pressed=true] b{color:var(--keep)}
+.more{display:flex;gap:8px;margin-top:8px}
+.more button{flex:1}
+.more [data-v=drop][aria-pressed=true]{border-color:var(--drop);box-shadow:inset 0 0 0 2px var(--drop)}
+.edit{margin-top:12px}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:10px;min-height:76px;resize:vertical}
+.count{font-size:14px;color:var(--soft);margin:4px 0 0}
+.count.over{color:var(--drop);font-weight:700}
+.bar{position:fixed;inset:auto 0 0 0;background:#141a11;border-top:1px solid var(--edge);padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+.bar>div{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar b{display:block}
+.bar span{font-size:14px;color:var(--soft)}
+.bar span.bad{color:var(--drop);font-weight:700}
+.bar button{flex:none}
+</style>
+<div class="wrap">
+<h1>Follower line review</h1>
+<p>These 14 lines you approved are too wide to show over the follower's head. Tap the shorter version you like for each, write your own, or drop it. Choices save as you tap.</p>
+<p class="facts">A is what's in the work branch now. Your other 56 approved lines fit and aren't changing.</p>
+<p class="facts">Open notes: "put the lines for me to choose on a page": done.</p>
+<p class="facts">__CHECK__</p>
+<div id="list"></div>
+<section><label for="overall">Anything else about these</label><textarea id="overall"></textarea></section>
+</div>
+<div class="bar"><div><p style="margin:0"><b id="done"></b><span id="state" role="status">Connecting...</span></p><button id="rest">Use A for the rest</button></div></div>
+<script>
+{
+const DATA=__DATA__,ADV=__ADV__,NOTE="note-pick-r"+DATA.round;
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const px=s=>[...s].reduce((n,c)=>n+(ADV[c.charCodeAt(0)]||8),0);
+const lines=new Map(DATA.lines.map(l=>[l.id,{...l,choice:"",own:""}])),rows=new Map(),timers=new Map(),chains=new Map(),busy=new Map();
+let col=null,failed=false;
+const status=(t,bad)=>{$("state").textContent=t;$("state").className=bad?"bad":""};
+function save(id,make){
+  if(!col)return;
+  busy.set(id,(busy.get(id)||0)+1);status("Saving...");
+  const body={...make(),round:DATA.round,at:new Date().toISOString()};
+  chains.set(id,(chains.get(id)||Promise.resolve()).then(()=>col.doc(id).set(body)).then(()=>{failed=false},()=>{failed=true}).then(()=>{
+    const n=busy.get(id)-1;if(n)busy.set(id,n);else busy.delete(id);
+    if(failed)status("Not saved. Check your connection and tap it again.",true);else if(!busy.size&&!timers.size)status("Saved")}));
+}
+const later=(id,make)=>{clearTimeout(timers.get(id));status("Saving...");timers.set(id,setTimeout(()=>{timers.delete(id);save(id,make)},700))};
+const body=l=>()=>({kind:"pick",rule:l.rule,was:l.was,choice:l.choice,own:l.own,line:"abc".includes(l.choice)&&l.choice?l.options["abc".indexOf(l.choice)]:l.choice==="own"?l.own:""});
+const open=()=>[...lines.values()].filter(l=>!l.choice);
+function totals(){const n=lines.size-open().length;$("done").textContent=n+" of "+lines.size+" chosen";$("rest").disabled=n===lines.size}
+function paint(id){
+  const l=lines.get(id),row=rows.get(id),edit=row.querySelector(".edit"),ta=edit.querySelector("textarea");
+  for(const b of row.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.v===l.choice));
+  edit.hidden=l.choice!=="own";
+  if(document.activeElement!==ta&&ta.value!==l.own)ta.value=l.own;
+  const w=px(ta.value),n=ta.value.length,over=w>480||n>80,c=edit.querySelector(".count");
+  c.textContent=over?"Too long. Cut about "+Math.max(Math.ceil((w-480)/7),n-80,1)+" from the length.":"Fits";c.classList.toggle("over",over);
+}
+function choose(id,v){
+  const l=lines.get(id);l.choice=l.choice===v?"":v;
+  if(l.choice==="own"&&!l.own)l.own=l.was;
+  clearTimeout(timers.get(id));timers.delete(id);paint(id);totals();save(id,body(l));
+}
+for(const [id,l] of lines){
+  const sec=el("section"),h=el("h2","",l.was),more=el("div","more"),edit=el("div","edit"),ta=el("textarea"),lab=el("label","","Your wording");
+  h.prepend(el("span","",l.spec+": "+l.title+". You approved:"));sec.append(h);
+  l.options.forEach((s,i)=>{const b=el("button","opt");b.dataset.v="abc"[i];b.append(el("b","","ABC"[i]),el("span","",s));b.onclick=()=>choose(id,"abc"[i]);sec.append(b)});
+  for(const [v,t] of [["own","Write my own"],["drop","Drop it"]]){const b=el("button","",t);b.dataset.v=v;b.onclick=()=>choose(id,v);more.append(b)}
+  ta.id="t-"+id;lab.htmlFor=ta.id;ta.oninput=()=>{l.own=ta.value;paint(id);later(id,body(l))};
+  edit.append(lab,ta,el("p","count"));sec.append(more,edit);rows.set(id,sec);$("list").append(sec);paint(id);
+}
+totals();
+$("rest").onclick=()=>open().forEach(l=>choose(l.id,"a"));
+$("overall").oninput=()=>later(NOTE,()=>({kind:"note",spec:"pick",note:$("overall").value}));
+(async()=>{
+  const slow=setTimeout(()=>status("Can't reach saving yet. Choices won't be kept until this says Ready.",true),10000);
+  const db=window.claude&&claude.use?await claude.use("db"):null;
+  if(!db){clearTimeout(slow);status("Saving isn't available. Open this page signed in to claude.ai.",true);return}
+  db.collection("feedback").onSnapshot(snap=>{
+    clearTimeout(slow);const first=!col;col=db.collection("feedback");
+    for(const d of snap.docs){
+      if(timers.has(d.id)||busy.has(d.id))continue;const v=d.data(),l=lines.get(d.id);
+      if(l){l.choice=v.choice||"";l.own=v.own||"";paint(d.id)}
+      else if(d.id===NOTE&&document.activeElement!==$("overall"))$("overall").value=v.note||"";
+    }
+    totals();if(first)status("Ready. Choices save as you tap.");
+  },()=>{clearTimeout(slow);status("Can't save right now. Reload the page.",true)});
+})();
+}
+</script>

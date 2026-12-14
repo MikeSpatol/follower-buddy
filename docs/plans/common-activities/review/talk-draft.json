@@ -1,0 +1,258 @@
+{
+ "round": 6,
+ "openNotes": [
+  "\"Some of these lines don't feel like something a human would say\": done, all 39 redone in plain speech.",
+  "\"More human and literary\": done, same ideas, said simply."
+ ],
+ "groups": [
+  {
+   "id": "jokes",
+   "title": "Jokes",
+   "rules": [
+    {
+     "id": "joke",
+     "title": "\"Tell me a joke.\"",
+     "when": "Picked at random, never the same one twice running. The plan is 16 new ones on top of today's 4; here are 20 to choose from.",
+     "pieces": [
+      [
+       "So a goblin in red armour bumps into a goblin in green armour.",
+       "And that's how the war started."
+      ],
+      [
+       "Did you know the Duke of Lumbridge gives out dragon shields for free?",
+       "I asked if anyone ever brings one back, and he changed the subject."
+      ],
+      [
+       "There's a shop in Lumbridge called Bob's Brilliant Axes.",
+       "I've been in. They're all right."
+      ],
+      [
+       "There are two guards at the Varrock gate, and one asks the other if he's seen any pickpockets.",
+       "He says no, and then his trousers fall down."
+      ],
+      [
+       "There are six brothers buried at Barrows, and every time you go, one of them's out.",
+       "My aunt's the same. You have to write to her first."
+      ],
+      [
+       "How do you find a gnome in a crowd?",
+       "You wait for somebody to trip."
+      ],
+      [
+       "A man in Ardougne tried to sell me a cake, so I asked him if it was fresh.",
+       "He said it was so fresh the baker hadn't noticed it was gone yet."
+      ],
+      [
+       "My friend bought a house in Rimmington without going to look at it first.",
+       "It's a portal. He's put a doormat down and everything."
+      ],
+      [
+       "What does a dragon call a knight in full armour?",
+       "Tinned food."
+      ],
+      [
+       "I asked Thessalia if these trousers made me look important.",
+       "She said, have you thought about a cape?"
+      ],
+      [
+       "Did you know trolls are named after the first thing they try to eat?",
+       "There's one called Dad."
+      ],
+      [
+       "I went to a H.A.M. meeting once, because I thought there'd be food.",
+       "There wasn't. It was just a lot of angry people, and me with a jar of mustard."
+      ],
+      [
+       "What do you get when you cross the River Lum?",
+       "A man asking you for ten coins."
+      ],
+      [
+       "You know that ditch along the edge of the Wilderness? I used to wonder what it was for.",
+       "Turns out it's for hiding in."
+      ],
+      [
+       "How many wizards does it take to light a candle?",
+       "Just one, but I'd wait outside. They've burned that tower down before."
+      ],
+      [
+       "The Rising Sun in Falador does a drink that's meant to make you cleverer.",
+       "I had four of them, and then I couldn't find the door."
+      ],
+      [
+       "I asked one of the bankers how he was the other day.",
+       "He said he'd have to look it up."
+      ],
+      [
+       "What's the difference between a cow and a new adventurer?",
+       "The cow's won a few fights."
+      ],
+      [
+       "A skeleton walks into the Blue Moon and orders a beer and a mop.",
+       "I don't really get that one, if I'm honest. I just like saying it."
+      ],
+      [
+       "You know those people at Catherby who catch sharks with their bare hands?",
+       "I went to shake hands with one, and it got a bit awkward."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stories",
+   "title": "Stories",
+   "rules": [
+    {
+     "id": "story",
+     "title": "\"Tell me a story.\"",
+     "when": "You pick the sort and it tells you one, a page at a time. Four fit on the menu. Here are six, so keep the four you like best.",
+     "asks": [
+      "A funny one.",
+      "A sad one.",
+      "A spooky one.",
+      "A true one.",
+      "A short one.",
+      "An old one."
+     ],
+     "pieces": [
+      [
+       "I followed the wrong person once. He had the same boots as you, and I wasn't really paying attention.",
+       "I only noticed when we got to Falador and he started whistling, because you never whistle.",
+       "He'd known I was there the whole time. He said he didn't like to say anything.",
+       "So he bought me a drink, and then he walked me all the way back. You hadn't even noticed."
+      ],
+      [
+       "There was a woman in Rimmington who saw me writing, and she asked if I'd write something down for her.",
+       "It was just her husband's name. He'd gone out on a boat from Port Sarim and he never came back.",
+       "I asked her how to spell it, and she didn't know. Thirty years married, and it had never come up.",
+       "So I wrote it down two different ways. I've still got the page."
+      ],
+      [
+       "I stayed at the Hair of the Dog in Canifis once. They were really nice, they kept asking if I was comfortable.",
+       "Roavar showed me to my room and told me to bolt the door, and I thought, why would I need to do that?",
+       "Then in the middle of the night somebody tried the handle, and I heard them say, sorry, wrong room.",
+       "So I went back to sleep. And at breakfast I found out I was the only person staying there."
+      ],
+      [
+       "Did you ever meet that black cat, Bob? I always wondered where he went all day, so one morning I followed him.",
+       "We went right through Port Sarim and up towards Draynor, and he didn't look back at me the whole way.",
+       "I was feeling pretty pleased with myself. Then I got a stone in my shoe and I had to stop.",
+       "And he stopped too. He just sat there and waited for me until I'd finished."
+      ],
+      [
+       "I gave a man in Varrock a coin, and he went straight to Aris to ask if his luck was about to change.",
+       "She said it already had, about five minutes ago, and then she charged him a coin."
+      ],
+      [
+       "My teacher told me this one. There was a king who wanted all his trees counted, so he sent a man to do it.",
+       "It took the man a whole year. And when he got back to where he'd started, the first lot had been cut down.",
+       "And they'd grown back, so now he didn't know if he'd counted those ones or not. So he started again.",
+       "I asked her how it ended, and she said it hasn't, he's still out there."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "opinions",
+   "title": "Opinions",
+   "rules": [
+    {
+     "id": "opinion",
+     "title": "\"What do you make of the world?\"",
+     "when": "You pick what to ask about. Four fit on the menu. Here are six, so keep the four you like best.",
+     "asks": [
+      "The banks.",
+      "The Wilderness.",
+      "Adventurers.",
+      "The gods.",
+      "The sea.",
+      "Gnomes."
+     ],
+     "pieces": [
+      [
+       "I always feel like I should've wiped my feet. It's so quiet in there.",
+       "And I've never seen any of them eat. Have you? Not even a sandwich."
+      ],
+      [
+       "I don't like it. It's so quiet you can hear your own footsteps, and after a bit you start counting them.",
+       "And then you think, hang on, that's too many."
+      ],
+      [
+       "You're always in such a rush. I've seen people run right past the sea without even looking at it.",
+       "And then they'll stop and search a crate. I've never understood the thing with the crates."
+      ],
+      [
+       "I say good morning to the altars when we go past. All of them, it doesn't matter whose.",
+       "I don't ask for anything. I just think it'd be rude not to."
+      ],
+      [
+       "I like looking at it. I don't like being on it.",
+       "I was sick the whole way to Karamja. One of the sailors lent me his hat, and he didn't want it back."
+      ],
+      [
+       "They're lovely. I stayed with some in the Stronghold, and they gave me their best bed.",
+       "My feet stuck out of the end. Nobody said anything about it, so I didn't either."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scribe",
+   "title": "Being a scribe",
+   "rules": [
+    {
+     "id": "scribe",
+     "title": "\"What's it like, being a scribe?\"",
+     "when": "A new question under \"Who are you, exactly?\", with three things to ask. The last one gives it a mother, which is new backstory.",
+     "asks": [
+      "What's the notebook like?",
+      "Does anybody else do it?",
+      "Why write it all down?"
+     ],
+     "pieces": [
+      [
+       "It's in a bit of a state. It's been in the Lum twice, and it doesn't close properly any more.",
+       "There's a leaf in the back that I was keeping for some reason. I wish I'd written down why."
+      ],
+      [
+       "The bank does. They've got a ledger, I've seen it over the counter, and the handwriting's really good.",
+       "I went and practised mine after that. I don't want to talk about it."
+      ],
+      [
+       "My mum knew everything about our road. Who lived where, who used to live there, who wasn't speaking to who.",
+       "I always meant to sit down with her and get it all on paper, and I left it too late.",
+       "So now I write things down when they happen."
+      ]
+     ]
+    },
+    {
+     "id": "between",
+     "title": "Short answers in between",
+     "when": "What it says when you open each new menu. \"Seen anything interesting?\", \"What do you think of my outfit?\" and \"Any advice?\" move behind the last one, because a menu only holds five.",
+     "asks": [
+      "Tell me a story.",
+      "What do you make of the world?",
+      "What's it like, being a scribe?",
+      "Let me ask you something else."
+     ],
+     "pieces": [
+      [
+       "Oh, I've got a few. What kind do you want?"
+      ],
+      [
+       "That's a big question. Which bit?"
+      ],
+      [
+       "My hand hurts, mostly. And everyone thinks I'm writing about them."
+      ],
+      [
+       "Go on then, what is it?"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

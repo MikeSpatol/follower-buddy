@@ -489,3 +489,13 @@ comes off with it. The same audit found a shift-click Talk-to that threw, and
 never opened the box, for the whole of a wish; it is now opened on the client
 thread too. LifecycleGlueTest pins both, and a sketch test pins the pose
 coming off first; undoing any part of it fails a test.
+
+**Talk rate at 840 rules, 2026-12-13**, after the C3 boss and C5 place lines,
+measured the same way (the soak driver, seeds 20260810 to 20260812, 3 x 20,000
+ticks, ten hours in all): 192 lines an hour, no repeat within a dozen in 1,924
+lines. Speech by group: reactions 57%, memory 28%, combat 7%, idle 5%, bet 2%,
+area 1%. Idle-chatter dealt 23 variants over 31 firings, mean repeat distance
+12.4. The rule file from just before C3 (1e7bec1, 681 rules) gives 192 an hour
+on the same seeds, so the new lines don't reach this driver: it never meets a
+named boss or walks into a new place. They need real play to measure. The drop
+from 250 an hour at 508 rules came earlier and is not explained here.

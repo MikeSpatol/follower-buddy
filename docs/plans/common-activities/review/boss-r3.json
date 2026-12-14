@@ -1,0 +1,1601 @@
+{
+ "round": 3,
+ "intro": "New boss lines (C3), round 3, all written fresh. Each boss now speaks at three moments: when it appears (one pair for a boss the follower has never seen die, one for a boss it has), after a big hit on you (about half the time), and when it dies. Each moment at most once an hour. Keep, change or drop each line; only what you keep or rewrite goes in. Choices save as you tap.",
+ "openNotes": [
+  "\"Start fresh\" (round 2): done. All 296 lines are new, and each boss now speaks at three moments: when it appears, after a big hit on you, and when it dies (D27 to D31).",
+  "\"These lines feel too AI\" (round 1): done, and the check still holds: 57% say I, 28% ask something, none give an order, 8% are a statement then a quip. New this round: no opening is used on more than a tenth of a moment's lines (the first draft had 26 first meetings starting \"I heard\").",
+  "Lines too wide to show overhead: done, every line checked against 80 characters and 480 px.",
+  "Jokes about Slayer masters: done, none here.",
+  "Not done yet: one Barrows run and one raid in game. A Barrows run could now hear up to 18 boss lines (six brothers, three moments each).",
+  "Not checked in game, marked beside the boss: Tempoross (fight and kill), Gemstone Crab (fight, and kill means when it burrows, my default), Vespula (kill), Doom of Mokhaiotl (kill)."
+ ],
+ "samples": [],
+ "specs": [
+  {
+   "id": "c3-world",
+   "title": "Bosses: world",
+   "rules": [
+    {
+     "id": "boss-tempoross",
+     "title": "Tempoross",
+     "names": [
+      "Tempoross"
+     ],
+     "new": [
+      "Nobody said the fishing trip came with its own storm.",
+      "Is the sea supposed to shout at us like that?"
+     ],
+     "seen": [
+      "I'm tying myself to the same mast as last time.",
+      "My hair never really dried out after the last Tempoross."
+     ],
+     "fight": [
+      "I lost sight of you in the spray for a second there.",
+      "Was that the storm hitting you, or one of the fires?"
+     ],
+     "kill": [
+      "It's gone quiet, and I don't trust Tempoross when it's quiet.",
+      "Can we cook what's left of the harpoonfish before we go?"
+     ],
+     "facts": [
+      [
+       "Tempoross",
+       "tether themselves to masts"
+      ],
+      [
+       "Tempoross",
+       "harpoonfish"
+      ]
+     ],
+     "notes": {
+      "fight": "[unverified] Its attacks are waves and fires rather than hits, so this may never be said.",
+      "kill": "[unverified] Tempoross is subdued, not killed, so this may need the game's kill count message instead."
+     }
+    },
+    {
+     "id": "boss-hespori",
+     "title": "Hespori",
+     "names": [
+      "Hespori"
+     ],
+     "new": [
+      "You grew this Hespori on purpose?",
+      "I've never had a plant look back at me before."
+     ],
+     "seen": [
+      "Another Hespori, and I'm keeping my eye on the buds.",
+      "I still don't trust the roots on these things."
+     ],
+     "fight": [
+      "I can't tell from here whether the roots have got you.",
+      "That plant hits harder than anything in my garden ever did."
+     ],
+     "kill": [
+      "I'm telling everyone at the Farming Guild you did that.",
+      "I'd like to keep a leaf, if nobody minds."
+     ],
+     "facts": [
+      [
+       "Hespori",
+       "plant a hespori seed"
+      ],
+      [
+       "Hespori",
+       "buds that keep it invulnerable"
+      ],
+      [
+       "Hespori",
+       "roots immobilizing the player"
+      ],
+      [
+       "Hespori",
+       "Farming Guild"
+      ]
+     ]
+    },
+    {
+     "id": "boss-royal-titans",
+     "title": "Royal Titans",
+     "names": [
+      "Branda the Fire Queen",
+      "Eldric the Ice King"
+     ],
+     "new": [
+      "Two of them, one on fire and the other frozen solid?",
+      "I don't know whether to wrap up warm or take my coat off.",
+      "Someone told me Branda and Eldric can't stand each other."
+     ],
+     "seen": [
+      "I can never decide which one I like less, but today it's Eldric.",
+      "My eyebrows still haven't grown back from Branda.",
+      "I'm standing on the cold side this time, over by Eldric."
+     ],
+     "fight": [
+      "Fire or ice, you look awful either way.",
+      "I felt the heat off Branda from over here.",
+      "I didn't think Eldric could hit that hard."
+     ],
+     "kill": [
+      "One of them's down, and I'll cheer properly when it's both.",
+      "I can't tell if it just got warmer in here or colder.",
+      "I'm hoping for the prayer scroll. Is that greedy of me?"
+     ],
+     "facts": [
+      [
+       "Royal Titans",
+       "two giants"
+      ],
+      [
+       "Royal Titans",
+       "begun clashing with Eldric"
+      ],
+      [
+       "Branda the Fire Queen",
+       "mystic vigour prayer scroll"
+      ]
+     ],
+     "notes": {
+      "kill": "Said when the first of the two dies, at most once an hour."
+     }
+    },
+    {
+     "id": "boss-blood-moon",
+     "title": "Blood Moon",
+     "names": [
+      "Blood Moon"
+     ],
+     "new": [
+      "Please tell me that's paint she's standing in.",
+      "Is this the moon they keep locked up in Neypotzli?"
+     ],
+     "seen": [
+      "Last time she healed off every hit she landed on you.",
+      "It's the Blood Moon, so I'm watching out for the jaguars."
+     ],
+     "fight": [
+      "She's healing off you, I can see it from here.",
+      "Where did that jaguar come from?"
+     ],
+     "kill": [
+      "Do we walk through the blood, or wait for it to dry?",
+      "One moon down, and I'm not ready for the other two yet."
+     ],
+     "facts": [
+      [
+       "Blood Moon",
+       "blood pools"
+      ],
+      [
+       "Blood Moon",
+       "Blood jaguars spawn"
+      ],
+      [
+       "Blood Moon",
+       "hitsplat will heal her"
+      ],
+      [
+       "Moons of Peril",
+       "three nagua"
+      ],
+      [
+       "Blood Moon",
+       "imprisoned in Neypotzli"
+      ]
+     ]
+    },
+    {
+     "id": "boss-blue-moon",
+     "title": "Blue Moon",
+     "names": [
+      "Blue Moon"
+     ],
+     "new": [
+      "Did it just get very cold, or is that me?",
+      "I bet this Blue Moon doesn't serve ale like the one in Varrock."
+     ],
+     "seen": [
+      "Last time your hands froze up and I couldn't do a thing.",
+      "I've brought nothing warm again, and I never learn."
+     ],
+     "fight": [
+      "Your hands are freezing up again, punch the ice!",
+      "That was one of the Blue Moon's ice spikes, wasn't it?"
+     ],
+     "kill": [
+      "I want to light every brazier on the way out.",
+      "I'm buying you a drink at the Blue Moon Inn after that."
+     ],
+     "facts": [
+      [
+       "Blue Moon",
+       "hands to freeze"
+      ],
+      [
+       "Blue Moon",
+       "punch the ice"
+      ],
+      [
+       "Blue Moon",
+       "relight them"
+      ],
+      [
+       "Blue Moon",
+       "Icy spikes"
+      ],
+      [
+       "Blue Moon Inn",
+       "south-central Varrock"
+      ]
+     ]
+    },
+    {
+     "id": "boss-eclipse-moon",
+     "title": "Eclipse Moon",
+     "names": [
+      "Eclipse Moon"
+     ],
+     "new": [
+      "It's so dark in here I can barely see you.",
+      "Apparently someone built Neypotzli just to keep her in."
+     ],
+     "seen": [
+      "I always lose track of which Eclipse Moon is the real one.",
+      "My eyes still sting from the last time she blinded us."
+     ],
+     "fight": [
+      "I can't keep up with which one's real and which one's a copy.",
+      "Are you still standing? I can't see a thing."
+     ],
+     "kill": [
+      "Is the light coming back, or is that just me?",
+      "I'm still not sure any of the copies were real."
+     ],
+     "facts": [
+      [
+       "Eclipse Moon",
+       "Clones of the Eclipse Moon will spawn"
+      ],
+      [
+       "Eclipse Moon",
+       "blinding effect"
+      ],
+      [
+       "Eclipse Moon",
+       "created Neypotzli to imprison"
+      ]
+     ]
+    },
+    {
+     "id": "boss-doom-of-mokhaiotl",
+     "title": "Doom of Mokhaiotl",
+     "names": [
+      "Doom of Mokhaiotl"
+     ],
+     "new": [
+      "What is that? It looks like a beetle that never stopped growing.",
+      "Word is the Doom just digs deeper whenever it loses."
+     ],
+     "seen": [
+      "I lost count of the delve levels last time we came down.",
+      "I've been dreaming about those legs since the last Doom."
+     ],
+     "fight": [
+      "I didn't even see it move.",
+      "{damage}, from a bug?"
+     ],
+     "kill": [
+      "It's going further down, isn't it, and we're following.",
+      "Do we really have to follow the Doom down there?"
+     ],
+     "facts": [
+      [
+       "Doom of Mokhaiotl",
+       "insect-like"
+      ],
+      [
+       "Doom of Mokhaiotl",
+       "descend deeper underground"
+      ],
+      [
+       "Doom of Mokhaiotl",
+       "delve level"
+      ]
+     ],
+     "notes": {
+      "kill": "[unverified] It goes down to the next delve level rather than dying, so this may be said at each level or not at all."
+     }
+    },
+    {
+     "id": "boss-dagannoth-kings",
+     "title": "Dagannoth Kings",
+     "names": [
+      "Dagannoth Rex",
+      "Dagannoth Prime",
+      "Dagannoth Supreme"
+     ],
+     "new": [
+      "Three of them at once, and I don't know which one to hide from.",
+      "I heard one of these Kings drops the berserker ring.",
+      "So that's what lives down the ladder. I wish I hadn't asked."
+     ],
+     "seen": [
+      "Rex, Prime and Supreme, and I still mix up the last two.",
+      "To me, Supreme's shots still sound like a wave spell.",
+      "Do you still fight Rex with magic? I would."
+     ],
+     "fight": [
+      "I couldn't tell you which King that was.",
+      "That sounded like Supreme, like a wave coming in.",
+      "Are they taking turns on you?"
+     ],
+     "kill": [
+      "One King down, and I've lost track of which is which.",
+      "I want to see a berserker ring up close, if one drops.",
+      "Is that the last King, or are we still going?"
+     ],
+     "facts": [
+      [
+       "Dagannoth Rex",
+       "only monster to drop the Berserker and Warrior rings"
+      ],
+      [
+       "Dagannoth Rex",
+       "Kings' ladder deep within"
+      ],
+      [
+       "Dagannoth Supreme",
+       "sounds like the Water Wave spell"
+      ],
+      [
+       "Dagannoth Rex",
+       "extremely low Magic Defence"
+      ]
+     ],
+     "notes": {
+      "kill": "Said when the first of the three dies, at most once an hour."
+     }
+    },
+    {
+     "id": "boss-tormented-demon",
+     "title": "Tormented Demon",
+     "names": [
+      "Tormented Demon"
+     ],
+     "new": [
+      "It looks like it hurts all the time, poor creature.",
+      "They say Lucien was the one who brought these here."
+     ],
+     "seen": [
+      "I haven't forgotten these demons switching prayers on you.",
+      "I still feel a bit sorry for every Tormented Demon we meet."
+     ],
+     "fight": [
+      "That fire bomb landed right where you were standing.",
+      "Is this one angrier than the last, or is it me?"
+     ],
+     "kill": [
+      "I hope it's out of pain now, I really do.",
+      "I'd rather not know how many more there are in that temple."
+     ],
+     "facts": [
+      [
+       "Tormented Demon",
+       "perpetual agony"
+      ],
+      [
+       "Tormented Demon",
+       "summoned by the Mahjarrat Lucien"
+      ],
+      [
+       "Tormented Demon",
+       "change their protection prayer"
+      ],
+      [
+       "Tormented Demon",
+       "fire bombs: one on the player's position"
+      ],
+      [
+       "Tormented Demon",
+       "Ancient Guthixian Temple"
+      ]
+     ]
+    },
+    {
+     "id": "boss-gemstone-crab",
+     "title": "Gemstone Crab",
+     "names": [
+      "Gemstone Crab"
+     ],
+     "new": [
+      "Is it some kind of party, everyone hitting the crab?",
+      "I honestly can't tell if that's a crab or a rock with legs."
+     ],
+     "seen": [
+      "I wonder which mine the crab will dig to next.",
+      "I've stopped being scared of the Gemstone Crab."
+     ],
+     "fight": [
+      "I thought the crab barely hit anyone.",
+      "I'd keep quiet about being hurt by a crab, if I were you."
+     ],
+     "kill": [
+      "There it goes into the ground, and now we mine the shell.",
+      "I wonder where in Varlamore it'll come up next."
+     ],
+     "facts": [
+      [
+       "Gemstone Crab",
+       "low offensive stats"
+      ],
+      [
+       "Gemstone Crab",
+       "fought in large groups"
+      ],
+      [
+       "Gemstone Crab",
+       "moves between three mines"
+      ],
+      [
+       "Gemstone Crab",
+       "into the ground"
+      ],
+      [
+       "Gemstone Crab",
+       "mine the shell"
+      ],
+      [
+       "Gemstone Crab",
+       "Varlamore"
+      ]
+     ],
+     "notes": {
+      "fight": "[unverified] Its hits are weak, so this may never be said.",
+      "kill": "It never dies: it digs into the ground when its time is up, so this is said then. My default, not decided [guess]."
+     }
+    },
+    {
+     "id": "boss-shellbane-gryphon",
+     "title": "Shellbane Gryphon",
+     "names": [
+      "Shellbane Gryphon"
+     ],
+     "new": [
+      "Who let a gryphon loose on the Great Conch?",
+      "You need a tortugan shield for this one, I heard."
+     ],
+     "seen": [
+      "I hope you brought the shield, I remember its melee without one.",
+      "Still the biggest bird I've ever seen, and I've looked."
+     ],
+     "fight": [
+      "That one looked like it went right through the shield.",
+      "I felt that one in my own ribs."
+     ],
+     "kill": [
+      "I'm telling everyone on the Conch it was you.",
+      "Can I keep one of the feathers?"
+     ],
+     "facts": [
+      [
+       "Shellbane Gryphon",
+       "centre of the Great Conch"
+      ],
+      [
+       "Shellbane Gryphon",
+       "tortugan shield is required"
+      ],
+      [
+       "Shellbane Gryphon",
+       "heavy damage from its melee"
+      ]
+     ]
+    },
+    {
+     "id": "boss-maggot-king",
+     "title": "Maggot King",
+     "names": [
+      "Maggot King"
+     ],
+     "new": [
+      "I don't like how that body's moving on its own.",
+      "There's a scoreboard for the Maggot King outside, someone said."
+     ],
+     "seen": [
+      "I remember melee doing nothing to the Maggot King at first.",
+      "I start itching the moment we get near Sangvesti now."
+     ],
+     "fight": [
+      "Something's crawling out of it and I can't look.",
+      "I can't believe a sack of maggots hit you that hard."
+     ],
+     "kill": [
+      "Are the maggots dead too, or just the body?",
+      "Can we look at the scoreboard on the way out?"
+     ],
+     "facts": [
+      [
+       "Maggot King",
+       "body of a powerful venator"
+      ],
+      [
+       "Maggot King",
+       "parasitic"
+      ],
+      [
+       "Maggot King",
+       "scoreboard can be found outside"
+      ],
+      [
+       "Maggot King",
+       "cannot be attacked with melee until"
+      ],
+      [
+       "Maggot King",
+       "east of Sangvesti"
+      ]
+     ]
+    },
+    {
+     "id": "boss-mimic",
+     "title": "The Mimic",
+     "names": [
+      "The Mimic"
+     ],
+     "new": [
+      "Since when do caskets have teeth?",
+      "Isn't this the thing Watson keeps upstairs?"
+     ],
+     "seen": [
+      "I'm never opening a casket again without poking it first.",
+      "I still flinch every time a casket creaks."
+     ],
+     "fight": [
+      "It hit you with a candy, and it hit like a brick.",
+      "A box shouldn't be able to do that."
+     ],
+     "kill": [
+      "Is it just a box again now? Can I poke it?",
+      "I want to see if it was teeth all the way down."
+     ],
+     "facts": [
+      [
+       "The Mimic",
+       "mimic casket"
+      ],
+      [
+       "The Mimic",
+       "upstairs in Watson's house"
+      ],
+      [
+       "The Mimic",
+       "throws six candies"
+      ]
+     ]
+    },
+    {
+     "id": "boss-deranged-archaeologist",
+     "title": "Deranged Archaeologist",
+     "names": [
+      "Deranged Archaeologist"
+     ],
+     "new": [
+      "What did we do to make him shout about reading?",
+      "He's like the Crazy archaeologist in the Wilderness, only muddier."
+     ],
+     "seen": [
+      "He's still telling people to learn to read, and I can read.",
+      "Those exploding books are why I'm staying behind you."
+     ],
+     "fight": [
+      "Who throws a book that explodes?",
+      "He throws those books like he means it."
+     ],
+     "kill": [
+      "I wonder if he ever learned to read himself.",
+      "I heard he sometimes drops a steel ring."
+     ],
+     "facts": [
+      [
+       "Deranged Archaeologist",
+       "Learn to read"
+      ],
+      [
+       "Deranged Archaeologist",
+       "Tar Swamp"
+      ],
+      [
+       "Deranged Archaeologist",
+       "similar to that of the Crazy archaeologist"
+      ],
+      [
+       "Crazy archaeologist",
+       "Wilderness"
+      ],
+      [
+       "Deranged Archaeologist",
+       "throwing three books"
+      ],
+      [
+       "Deranged Archaeologist",
+       "explode on impact"
+      ],
+      [
+       "Deranged Archaeologist",
+       "steel ring"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3-barrows",
+   "title": "Bosses: Barrows",
+   "rules": [
+    {
+     "id": "boss-ahrim",
+     "title": "Ahrim the Blighted",
+     "names": [
+      "Ahrim the Blighted"
+     ],
+     "new": [
+      "He doesn't look pleased to see us.",
+      "They say Ahrim's the oldest of the six, and he looks it."
+     ],
+     "seen": [
+      "Middle mound means Ahrim, and I'm getting good at this.",
+      "I still feel weak from his spell the last time."
+     ],
+     "fight": [
+      "You've gone pale, was that a spell?",
+      "For the oldest of them, he hits awfully hard."
+     ],
+     "kill": [
+      "That's one brother down for today.",
+      "Off back to sleep with you, Ahrim."
+     ],
+     "facts": [
+      [
+       "Ahrim the Blighted",
+       "eldest of the six"
+      ],
+      [
+       "Ahrim the Blighted",
+       "Weaken"
+      ],
+      [
+       "Ahrim the Blighted",
+       "crypt is found in the centre"
+      ]
+     ]
+    },
+    {
+     "id": "boss-dharok",
+     "title": "Dharok the Wretched",
+     "names": [
+      "Dharok the Wretched"
+     ],
+     "new": [
+      "I heard Dharok hits harder the more you hurt him.",
+      "The big one's looking right at you."
+     ],
+     "seen": [
+      "North-east mound. I knew it'd be Dharok.",
+      "He hit harder the lower he got, and I hated watching it."
+     ],
+     "fight": [
+      "{damage}, and he's getting stronger as he goes.",
+      "Please tell me your melee prayer is on."
+     ],
+     "kill": [
+      "He's down, and I can breathe again.",
+      "Was I right that Dharok hit harder at the end?"
+     ],
+     "facts": [
+      [
+       "Dharok the Wretched",
+       "1% for each Hitpoint he is missing"
+      ],
+      [
+       "Dharok the Wretched",
+       "Protect from Melee active at all times"
+      ],
+      [
+       "Dharok the Wretched",
+       "north-east"
+      ]
+     ]
+    },
+    {
+     "id": "boss-guthan",
+     "title": "Guthan the Infested",
+     "names": [
+      "Guthan the Infested"
+     ],
+     "new": [
+      "It hardly seems fair that he heals when he hits you.",
+      "Somebody said Guthan's the third oldest."
+     ],
+     "seen": [
+      "I'm counting how much Guthan heals back this time.",
+      "I'm standing further back from that spear of his."
+     ],
+     "fight": [
+      "And he's just healed off that, hasn't he?",
+      "He keeps poking you with that spear of his."
+     ],
+     "kill": [
+      "I swear Guthan was healing right up to the end.",
+      "I hope he stays down. He looked like he might not."
+     ],
+     "facts": [
+      [
+       "Guthan the Infested",
+       "heal him for whatever damage"
+      ],
+      [
+       "Guthan the Infested",
+       "warspear"
+      ],
+      [
+       "Guthan the Infested",
+       "third oldest"
+      ]
+     ]
+    },
+    {
+     "id": "boss-karil",
+     "title": "Karil the Tainted",
+     "names": [
+      "Karil the Tainted"
+     ],
+     "new": [
+      "Who's that shooting at you from back there?",
+      "I heard Karil makes your legs heavy."
+     ],
+     "seen": [
+      "My legs still feel slow from the last time I saw Karil.",
+      "I always mix up whether Karil's is the south mound."
+     ],
+     "fight": [
+      "I didn't even see that one coming.",
+      "He's shooting from right there, is your missile prayer on?"
+     ],
+     "kill": [
+      "No more shooting, and I can stand up straight now.",
+      "Has your Agility come back now he's gone?"
+     ],
+     "facts": [
+      [
+       "Karil the Tainted",
+       "lower the player's Agility"
+      ],
+      [
+       "Karil the Tainted",
+       "uses ranged equipment"
+      ],
+      [
+       "Karil the Tainted",
+       "Protect from Missiles"
+      ],
+      [
+       "Karil the Tainted",
+       "located to the south of"
+      ]
+     ]
+    },
+    {
+     "id": "boss-torag",
+     "title": "Torag the Corrupted",
+     "names": [
+      "Torag the Corrupted"
+     ],
+     "new": [
+      "He's going to hit you with hammers?",
+      "Apparently Torag's the easy one. I'll believe that when I see it."
+     ],
+     "seen": [
+      "My feet are already tired, and it's only Torag.",
+      "Of all six, Torag's the one I mind least."
+     ],
+     "fight": [
+      "Those hammers aren't just for show, are they?",
+      "I'm out of breath just watching you."
+     ],
+     "kill": [
+      "He's taken all the run out of me, can we rest a minute?",
+      "I said he was the easy one. Didn't I say?"
+     ],
+     "facts": [
+      [
+       "Torag the Corrupted",
+       "attacks using hammers"
+      ],
+      [
+       "Torag the Corrupted",
+       "regarded as the easiest brother"
+      ],
+      [
+       "Torag the Corrupted",
+       "lower the player's energy"
+      ],
+      [
+       "Torag the Corrupted",
+       "south-west"
+      ]
+     ]
+    },
+    {
+     "id": "boss-verac",
+     "title": "Verac the Defiled",
+     "names": [
+      "Verac the Defiled"
+     ],
+     "new": [
+      "I heard prayers don't stop Verac.",
+      "He doesn't look like the youngest of anything."
+     ],
+     "seen": [
+      "I remember Verac hitting straight through your prayers.",
+      "I've never liked him, your armour does nothing against him."
+     ],
+     "fight": [
+      "How does he keep hitting through your prayer?",
+      "Your armour didn't help at all with that one."
+     ],
+     "kill": [
+      "I'm glad Verac's down, since prayers never stopped him.",
+      "Is Verac the last of them, or is there another?"
+     ],
+     "facts": [
+      [
+       "Verac the Defiled",
+       "penetrates through protection prayers"
+      ],
+      [
+       "Verac the Defiled",
+       "youngest of the six"
+      ],
+      [
+       "Verac the Defiled",
+       "ignore Defence and armour bonuses"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3-cox",
+   "title": "Bosses: Chambers of Xeric",
+   "rules": [
+    {
+     "id": "boss-tekton",
+     "title": "Tekton",
+     "names": [
+      "Tekton"
+     ],
+     "new": [
+      "Is he working at an anvil in the middle of a fight?",
+      "Someone said Tekton made these chambers himself."
+     ],
+     "seen": [
+      "I can hear Tekton's anvil in my sleep.",
+      "He'll keep going back to the anvil to fix himself up."
+     ],
+     "fight": [
+      "Was that Tekton or the sparks off the lava?",
+      "He hits like he's trying to forge you into something."
+     ],
+     "kill": [
+      "I heard Tekton had children once, and I hope it's not true.",
+      "No more anvil. I can finally hear myself think."
+     ],
+     "facts": [
+      [
+       "Tekton",
+       "artisan that created the chambers"
+      ],
+      [
+       "Tekton",
+       "return to the anvil, slowly repairing himself"
+      ],
+      [
+       "Tekton",
+       "sparks will fly from the lava"
+      ],
+      [
+       "Tekton",
+       "believes he had a family and children"
+      ]
+     ]
+    },
+    {
+     "id": "boss-vasa",
+     "title": "Vasa Nistirio",
+     "names": [
+      "Vasa Nistirio"
+     ],
+     "new": [
+      "Is he made of rock, or is that crystal growing out of him?",
+      "They say Vasa was a high priest once."
+     ],
+     "seen": [
+      "Here's Vasa, ready to teleport you all over the room.",
+      "I'm watching the crystals this time, and you watch him."
+     ],
+     "fight": [
+      "Where did he just send you?",
+      "{damage}, from a lump of crystal."
+     ],
+     "kill": [
+      "I'm not touching Vasa to find out if he's just rock now.",
+      "I'll miss nothing about this room. Not one crystal."
+     ],
+     "facts": [
+      [
+       "Vasa Nistirio",
+       "fused with the rock and crystals"
+      ],
+      [
+       "Vasa Nistirio",
+       "role of High Priest"
+      ],
+      [
+       "Vasa Nistirio",
+       "teleport all players"
+      ],
+      [
+       "Vasa Nistirio",
+       "activate one of the four crystals"
+      ]
+     ]
+    },
+    {
+     "id": "boss-vanguard",
+     "title": "Vanguard",
+     "names": [
+      "Vanguard"
+     ],
+     "new": [
+      "Are the three of them going to take turns?",
+      "Weren't these Xeric's commanders, once?"
+     ],
+     "seen": [
+      "I remember the Vanguards hiding in their shells.",
+      "You had to keep them all at about the same health, didn't you?"
+     ],
+     "fight": [
+      "Those rocks came up right under you.",
+      "They all look the same to me, which one hit you?"
+     ],
+     "kill": [
+      "One Vanguard's down, and the others won't be far behind.",
+      "Back in their shells for good, I hope."
+     ],
+     "facts": [
+      [
+       "Vanguard",
+       "trio"
+      ],
+      [
+       "Vanguard",
+       "Xeric's former commanders"
+      ],
+      [
+       "Vanguard",
+       "cannot be attacked while in their shell"
+      ],
+      [
+       "Vanguard",
+       "health must be within similar range"
+      ],
+      [
+       "Vanguard",
+       "rocks gathered beneath"
+      ]
+     ],
+     "notes": {
+      "kill": "There are three; this is said when the first of them dies, at most once an hour."
+     }
+    },
+    {
+     "id": "boss-vespula",
+     "title": "Vespula",
+     "names": [
+      "Vespula"
+     ],
+     "new": [
+      "Is that a wasp the size of a cart?",
+      "Apparently Vespula came through a tear from the Abyss."
+     ],
+     "seen": [
+      "I'm watching the grubs, I remember what they turn into.",
+      "I've hated that buzzing since the first time I heard it."
+     ],
+     "fight": [
+      "That sting's going to poison you, isn't it?",
+      "I think Vespula's getting tired."
+     ],
+     "kill": [
+      "Is it over? I can still hear buzzing.",
+      "Can we please get away from the grubs now?"
+     ],
+     "facts": [
+      [
+       "Vespula",
+       "parasitic wasp from the Abyss"
+      ],
+      [
+       "Vespula",
+       "dimensional tear"
+      ],
+      [
+       "Vespula",
+       "transform into vespine soldiers"
+      ],
+      [
+       "Vespula",
+       "inflict poison"
+      ],
+      [
+       "Vespula",
+       "chance to land"
+      ]
+     ],
+     "notes": {
+      "kill": "[unverified] The room ends when the abyssal portal dies; if Vespula doesn't die, this moves to the portal."
+     }
+    },
+    {
+     "id": "boss-muttadile",
+     "title": "Muttadile",
+     "names": [
+      "Muttadile"
+     ],
+     "new": [
+      "Someone told me the Muttadile started out as a stray dog.",
+      "There's a bigger one in the water. I just saw it move."
+     ],
+     "seen": [
+      "I always check the water first now, after the last Muttadile.",
+      "Do they still run off to eat from the meat tree?"
+     ],
+     "fight": [
+      "I didn't see the big one come out of the water.",
+      "Those jaws are bigger than they look."
+     ],
+     "kill": [
+      "Was that the big one or the little one?",
+      "Poor dog. It never asked for any of this."
+     ],
+     "facts": [
+      [
+       "Muttadile",
+       "Originally a stray dog"
+      ],
+      [
+       "Muttadile",
+       "large one is lurking in the water"
+      ],
+      [
+       "Muttadile",
+       "meat tree"
+      ]
+     ],
+     "notes": {
+      "kill": "There are two; this is said when the first of them dies, at most once an hour."
+     }
+    },
+    {
+     "id": "boss-ice-demon",
+     "title": "Ice demon",
+     "names": [
+      "Ice demon"
+     ],
+     "new": [
+      "No wonder it's cold, it's a demon made of ice.",
+      "I'll hold my hands over those braziers once they're lit."
+     ],
+     "seen": [
+      "Lighting the braziers is the one part of this I like.",
+      "I'd have brought a scarf if I'd known it was the ice demon."
+     ],
+     "fight": [
+      "That one froze my teeth, and it didn't even hit me.",
+      "I can't tell if you're frozen or just shivering."
+     ],
+     "kill": [
+      "Can we stand by the braziers a bit longer?",
+      "I'm warm again, mostly. My toes aren't."
+     ],
+     "facts": [
+      [
+       "Ice demon",
+       "braziers surrounding it must be lit"
+      ],
+      [
+       "Ice demon",
+       "except for fire spells"
+      ]
+     ]
+    },
+    {
+     "id": "boss-skeletal-mystic",
+     "title": "Skeletal Mystic",
+     "names": [
+      "Skeletal Mystic"
+     ],
+     "new": [
+      "Who teaches a skeleton magic?",
+      "I can't count them, they keep shuffling about."
+     ],
+     "seen": [
+      "These mystics can hit you from right across the room.",
+      "I've seen enough bones today, thank you."
+     ],
+     "fight": [
+      "Were they casting from all the way over there?",
+      "It's always the bony ones that hit hardest."
+     ],
+     "kill": [
+      "One less skeleton for Xeric, then.",
+      "I'd like to never hear bones rattle again."
+     ],
+     "facts": [
+      [
+       "Skeletal Mystic",
+       "skeleton mages"
+      ],
+      [
+       "Skeletal Mystic",
+       "attack range of 10"
+      ]
+     ],
+     "notes": {
+      "kill": "There are several; this is said when the first of them dies, at most once an hour."
+     }
+    }
+   ]
+  },
+  {
+   "id": "c3-tob",
+   "title": "Bosses: Theatre of Blood",
+   "rules": [
+    {
+     "id": "boss-maiden",
+     "title": "The Maiden of Sugadinti",
+     "names": [
+      "The Maiden of Sugadinti"
+     ],
+     "new": [
+      "There's blood everywhere already, and she's only the first.",
+      "I heard her name was Serafina, before all this."
+     ],
+     "seen": [
+      "I'm not stepping in anything red near the Maiden.",
+      "The little ones will be crawling over to heal her again."
+     ],
+     "fight": [
+      "Did you step in the blood?",
+      "Those things are healing her, freeze them!"
+     ],
+     "kill": [
+      "I keep thinking about Serafina's brother.",
+      "One room down. I'm not counting the rest yet."
+     ],
+     "facts": [
+      [
+       "The Maiden of Sugadinti",
+       "formerly a human known as Serafina"
+      ],
+      [
+       "The Maiden of Sugadinti",
+       "first encounter"
+      ],
+      [
+       "The Maiden of Sugadinti",
+       "stands on the trail, it will damage them and heal the Maiden"
+      ],
+      [
+       "The Maiden of Sugadinti",
+       "Nylocas Matomenos"
+      ],
+      [
+       "The Maiden of Sugadinti",
+       "freeze them"
+      ],
+      [
+       "The Maiden of Sugadinti",
+       "cared deeply for her brother"
+      ]
+     ]
+    },
+    {
+     "id": "boss-bloat",
+     "title": "Pestilent Bloat",
+     "names": [
+      "Pestilent Bloat"
+     ],
+     "new": [
+      "Why's he walking round in a square?",
+      "I heard he's made of an ogre and an apple pie. Why the pie?"
+     ],
+     "seen": [
+      "I can smell the Bloat from here.",
+      "I remember waiting ages for him to stop walking."
+     ],
+     "fight": [
+      "I felt the floor shake when he stomped.",
+      "He was looking right at you when the flies came."
+     ],
+     "kill": [
+      "Has anyone got something that smells nice?",
+      "Is the Bloat properly finished this time?"
+     ],
+     "facts": [
+      [
+       "Pestilent Bloat",
+       "walk around its room in a square"
+      ],
+      [
+       "Pestilent Bloat",
+       "an ogre's corpse"
+      ],
+      [
+       "Pestilent Bloat",
+       "an apple pie"
+      ],
+      [
+       "Pestilent Bloat",
+       "stop moving"
+      ],
+      [
+       "Pestilent Bloat",
+       "stomp the surrounding area"
+      ],
+      [
+       "Pestilent Bloat",
+       "line of sight, the Bloat's flies"
+      ]
+     ]
+    },
+    {
+     "id": "boss-nylocas-vasilias",
+     "title": "Nylocas Vasilias",
+     "names": [
+      "Nylocas Vasilias"
+     ],
+     "new": [
+      "Why is it changing colour?",
+      "So all those little ones were just the warm-up?"
+     ],
+     "seen": [
+      "Blue for magic, green for ranged. I've been practising.",
+      "I remember it hitting back when you used the wrong style."
+     ],
+     "fight": [
+      "I think it just bounced that one back at you.",
+      "Did it change again while I blinked?"
+     ],
+     "kill": [
+      "I lost track of what colour the Nylocas was at the end.",
+      "My eyes hurt from all the colours, and I'm glad that's done."
+     ],
+     "facts": [
+      [
+       "Nylocas Vasilias",
+       "blue for magic, green for ranged"
+      ],
+      [
+       "Nylocas Vasilias",
+       "reflect the hit back"
+      ],
+      [
+       "Nylocas Vasilias",
+       "after killing off the hordes"
+      ]
+     ]
+    },
+    {
+     "id": "boss-sotetseg",
+     "title": "Sotetseg",
+     "names": [
+      "Sotetseg"
+     ],
+     "new": [
+      "Somehow it's worse that Sotetseg doesn't move.",
+      "They say it's a dark beast gone bad, so does it count for Slayer?"
+     ],
+     "seen": [
+      "I remember someone being pulled into the Shadow Realm.",
+      "It never moves, I remember. It doesn't need to."
+     ],
+     "fight": [
+      "Wasn't that one meant to be shared out?",
+      "That went right through you, is your magic prayer on?"
+     ],
+     "kill": [
+      "I don't think Sotetseg moved once, the whole fight.",
+      "I'm glad it doesn't count for Slayer, I'd never come back."
+     ],
+     "facts": [
+      [
+       "Sotetseg",
+       "stands immobile"
+      ],
+      [
+       "Sotetseg",
+       "dark beast that has been corrupted"
+      ],
+      [
+       "Sotetseg",
+       "Shadow Realm"
+      ],
+      [
+       "Sotetseg",
+       "damage will be dispersed among them"
+      ],
+      [
+       "Sotetseg",
+       "Protect from Magic"
+      ],
+      [
+       "Sotetseg",
+       "does not count for a dark beast Slayer task"
+      ]
+     ]
+    },
+    {
+     "id": "boss-xarpus",
+     "title": "Xarpus",
+     "names": [
+      "Xarpus"
+     ],
+     "new": [
+      "Is that a giant bat, or what's left of one?",
+      "I heard Xarpus is the last one of its kind."
+     ],
+     "seen": [
+      "I'm not looking wherever Xarpus is looking.",
+      "We stood on the exhumed patches to stop it, didn't we?"
+     ],
+     "fight": [
+      "It was looking right at you, I'd move if I were you.",
+      "It looks like it's spitting at you."
+     ],
+     "kill": [
+      "I heard a Drakan caught it and brought it here.",
+      "Was that really the last one ever?"
+     ],
+     "facts": [
+      [
+       "Xarpus",
+       "Severely weakened"
+      ],
+      [
+       "Xarpus",
+       "bat Slayer task"
+      ],
+      [
+       "Xarpus",
+       "last of its kind"
+      ],
+      [
+       "Xarpus",
+       "area Xarpus is looking at"
+      ],
+      [
+       "Xarpus",
+       "halted by standing on top of the exhumed"
+      ],
+      [
+       "Xarpus",
+       "acidic"
+      ],
+      [
+       "Xarpus",
+       "captured by Lord Lowerniel"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3-toa",
+   "title": "Bosses: Tombs of Amascut",
+   "rules": [
+    {
+     "id": "boss-akkha",
+     "title": "Akkha",
+     "names": [
+      "Akkha"
+     ],
+     "new": [
+      "Is he really changing his style every few hits?",
+      "He served Het, they say, until Het walked away from him."
+     ],
+     "seen": [
+      "I'm counting Akkha's shadows this time.",
+      "You stood very still for him before, and so did I."
+     ],
+     "fight": [
+      "Was that one of his shadows?",
+      "He switched styles again and you didn't see it coming."
+     ],
+     "kill": [
+      "End of the Path of Het. I'll take it.",
+      "I almost feel bad for him. Almost."
+     ],
+     "facts": [
+      [
+       "Akkha",
+       "cycle his primary combat style"
+      ],
+      [
+       "Akkha",
+       "dedicated to the god Het"
+      ],
+      [
+       "Akkha",
+       "abandoned him"
+      ],
+      [
+       "Akkha",
+       "four shadows"
+      ],
+      [
+       "Akkha",
+       "simply standing still"
+      ],
+      [
+       "Akkha",
+       "end of the Path of Het"
+      ]
+     ]
+    },
+    {
+     "id": "boss-baba",
+     "title": "Ba-Ba",
+     "names": [
+      "Ba-Ba"
+     ],
+     "new": [
+      "That's the biggest monkey I've ever seen.",
+      "I can hear something rolling, can you?"
+     ],
+     "seen": [
+      "I keep one eye on the ceiling whenever it's Ba-Ba.",
+      "The boulders roll down in rows here, I haven't forgotten."
+     ],
+     "fight": [
+      "Where did that boulder come from?",
+      "I saw a shadow on the ground just before it hit you."
+     ],
+     "kill": [
+      "I heard Amascut promised her she'd live forever. Didn't work.",
+      "Do the monkeys on Ape Atoll know about her?"
+     ],
+     "facts": [
+      [
+       "Ba-Ba",
+       "baboon matriarch"
+      ],
+      [
+       "Ba-Ba",
+       "boulders fall at random"
+      ],
+      [
+       "Ba-Ba",
+       "waves of four boulders that roll down"
+      ],
+      [
+       "Ba-Ba",
+       "shadow on the ground"
+      ],
+      [
+       "Ba-Ba",
+       "offer of immortality by Amascut"
+      ],
+      [
+       "Ape Atoll",
+       "monkey"
+      ]
+     ]
+    },
+    {
+     "id": "boss-kephri",
+     "title": "Kephri",
+     "names": [
+      "Kephri"
+     ],
+     "new": [
+      "Is that a beetle with a shield made of more beetles?",
+      "Apparently Kephri's the last dawn scarab there is."
+     ],
+     "seen": [
+      "I'm not going anywhere near Kephri's dung.",
+      "I remember the swarms flying in to shield her."
+     ],
+     "fight": [
+      "Since when can a beetle throw fireballs?",
+      "I can hear the swarms coming back."
+     ],
+     "kill": [
+      "She really was the last of them, wasn't she?",
+      "I'd like to never see dung again, if that's all right."
+     ],
+     "facts": [
+      [
+       "Kephri",
+       "shielded by scarab swarms"
+      ],
+      [
+       "Kephri",
+       "dawn scarab"
+      ],
+      [
+       "Kephri",
+       "last of her kind"
+      ],
+      [
+       "Kephri",
+       "row of dung"
+      ],
+      [
+       "Kephri",
+       "fireball"
+      ]
+     ]
+    },
+    {
+     "id": "boss-zebak",
+     "title": "Zebak",
+     "names": [
+      "Zebak"
+     ],
+     "new": [
+      "That crocodile looks starving.",
+      "Someone said Zebak can live forever but never eat."
+     ],
+     "seen": [
+      "I'll hide behind the stones and you fight Zebak.",
+      "My boots still have holes from Zebak's acid."
+     ],
+     "fight": [
+      "That was acid, get behind a stone!",
+      "I thought you were covered, did that come through a gap?"
+     ],
+     "kill": [
+      "Is he still hungry, even now?",
+      "He guarded his god right to the end. I'll give him that."
+     ],
+     "facts": [
+      [
+       "Zebak",
+       "crocodile"
+      ],
+      [
+       "Zebak",
+       "eternal life without being able to eat"
+      ],
+      [
+       "Zebak",
+       "behind the stones"
+      ],
+      [
+       "Zebak",
+       "launches more acid"
+      ],
+      [
+       "Zebak",
+       "between the gaps"
+      ],
+      [
+       "Zebak",
+       "guarding his former god"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "round": 2,
+ "openNotes": [
+  "\"Most of these lines feel very AI\" (clue scrolls, round 1): done. All 85 rewritten in the mixed voice you picked, Slayer included."
+ ],
+ "specs": [
+  {
+   "id": "c1",
+   "title": "Clue scrolls",
+   "rules": [
+    {
+     "id": "clue-done",
+     "title": "Finishing a beginner, easy or medium clue",
+     "when": "Each time you open the casket at the end of one.",
+     "priority": 60,
+     "regex": "You have completed [\\d,]+ (beginner|easy|medium) Treasure Trail",
+     "say": [
+      "The ground always looks so ordinary just before you dig.",
+      "It's a strange sort of person who buries things for strangers to find.",
+      "Let's get something to eat before you read me another one of those.",
+      "A man in Ardougne found ranger boots in his. He cried.",
+      "I know a woman who had to blow raspberries at monkeys for hers.",
+      "The man dancing by himself near Draynor isn't mad, he's doing a clue.",
+      "I was sure it'd be by the windmill. I'm always sure it's by the windmill.",
+      "Do you ever wonder if whoever hid it was watching us?",
+      "Flared trousers. People walk the whole of Misthalin for flared trousers.",
+      "I'll miss it now, wandering about with a bit of paper."
+     ]
+    },
+    {
+     "id": "clue-done-hard",
+     "title": "Finishing a hard or elite clue",
+     "when": "Each time you open the casket at the end of one.",
+     "priority": 61,
+     "regex": "You have completed [\\d,]+ (hard|elite) Treasure Trail",
+     "say": [
+      "I don't mind the riddles, it's the wizards jumping out I mind.",
+      "Next time one says Wilderness, I vote we pretend we can't read.",
+      "I wouldn't have found that in a hundred years. I think I stood on it.",
+      "Nobody I've asked has ever seen Uri arrive. He's just suddenly there.",
+      "Sit down a minute, I'm still getting over that last dig.",
+      "A woman in Catherby did all that and came home with purple sweets.",
+      "You never looked lost, even when the map was upside down."
+     ]
+    },
+    {
+     "id": "clue-done-master",
+     "title": "Finishing a master clue",
+     "when": "Each time you open the casket at the end of one.",
+     "priority": 62,
+     "regex": "You have completed [\\d,]+ master Treasure Trail",
+     "say": [
+      "Watson must be lonely in that house, handing those to people like us.",
+      "I've heard of people giving up halfway and going to Port Sarim to fish.",
+      "Nobody at home would believe half of where that one took us.",
+      "It's odd, holding nothing but a spade after all that reading.",
+      "A man in Falador told me a cabbage wizard jumped him on one of these.",
+      "My legs have stopped asking where we're going."
+     ]
+    },
+    {
+     "id": "clue-first",
+     "title": "Your first clue of a tier",
+     "when": "The first easy, the first hard and so on, so up to six times in all.",
+     "priority": 64,
+     "regex": "You have completed 1 \\w+ Treasure Trail",
+     "say": [
+      "You'll remember that one long after you've sold what was in it.",
+      "I'd only ever heard about those from drunks in the Blue Moon Inn.",
+      "So that's what's in one of those."
+     ]
+    },
+    {
+     "id": "clue-round",
+     "title": "A round number of clues",
+     "when": "The 50th, 100th, 250th, 500th and 1,000th of a tier.",
+     "priority": 65,
+     "regex": "You have completed (50|100|250|500|1,000) \\w+ Treasure Trail",
+     "say": [
+      "There are gardeners in Falador who've dug fewer holes than you.",
+      "I've stopped wondering what's in them, I just like the walk.",
+      "Do the people who write these know about you? I think they'd like you.",
+      "I don't recall us filling any of those holes in.",
+      "What did we do all day before the spade?"
+     ]
+    },
+    {
+     "id": "clue-casket",
+     "title": "An unopened casket in your bag",
+     "when": "Now and then while you carry one, at most once an hour.",
+     "priority": 30,
+     "items": [
+      23245,
+      20546,
+      20545,
+      20544,
+      20543,
+      19836
+     ],
+     "say": [
+      "Go on, open it, I've been thinking about it since you picked it up.",
+      "Isn't that casket getting heavy?",
+      "You do know that casket opens, don't you?",
+      "Sorry, I keep looking at your bag. It's the casket.",
+      "If that casket's full of trousers I promise I'll look pleased.",
+      "A thief in Ardougne would've had that casket open an hour ago.",
+      "It could still be anything in there. I can see why you'd wait.",
+      "There's a banker in Varrock who never opens his, and he's miserable.",
+      "Give the casket a shake, at least."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Slayer",
+   "rules": [
+    {
+     "id": "slayer-task-done",
+     "title": "Finishing a Slayer task",
+     "when": "On the last kill of any task.",
+     "priority": 60,
+     "regex": "You've completed( at least)?(<[^>]*>|\\s)*[\\d,]+ (Wilderness )?tasks?\\b",
+     "say": [
+      "I was starting to feel sorry for them by the end.",
+      "Funny how quickly a place goes back to being only a place.",
+      "I asked Vannaka once who decides the number. He just stared at me.",
+      "They'll have you back out tomorrow after something with more legs.",
+      "Can we go somewhere with a chair now?",
+      "Somebody has to count them. Funny it's always somebody indoors.",
+      "I thought it'd smell better once they were gone."
+     ]
+    },
+    {
+     "id": "slayer-task-done-wild",
+     "title": "Finishing a Wilderness task",
+     "when": "Instead of the ordinary line, on a Wilderness task.",
+     "priority": 61,
+     "regex": "You've completed( at least)?(<[^>]*>|\\s)*[\\d,]+ Wilderness tasks?\\b",
+     "say": [
+      "I saw about one of those. I was watching for skulls the whole time.",
+      "Can we walk quickly and not talk until we see the ditch?",
+      "Nobody's shouted at us yet. I don't trust it.",
+      "A man at the Edgeville bank warned me about people like you."
+     ]
+    },
+    {
+     "id": "slayer-streak",
+     "title": "A round number of tasks",
+     "when": "Task 50, 100, 250, 500 and 1,000 in a row.",
+     "priority": 65,
+     "regex": "You've completed(<[^>]*>|\\s)*(50|100|250|500|1,000) (Wilderness )?tasks\\b",
+     "say": [
+      "Do you ever dream about them? I do, and I was only watching.",
+      "I told them in Canifis how many you've done. They won't serve me now.",
+      "They keep asking, and you just pick up your things and go.",
+      "I think the hellhounds under Taverley know your footsteps by now.",
+      "Most people have a trade and a hobby. Which one's this, do you think?",
+      "When I was told I'd be following an adventurer I pictured more picnics.",
+      "Somebody must be running out of things to send you after."
+     ]
+    },
+    {
+     "id": "slayer-superior",
+     "title": "A superior monster appears",
+     "when": "Right after the game says a superior foe has appeared.",
+     "priority": 140,
+     "regex": "^(<[^>]*>)?A superior foe has appeared",
+     "say": [
+      "Stay in front of me, would you, this one's enormous.",
+      "Every herd has one the others walk around, and here it comes.",
+      "Was that one here before?",
+      "Oh, I don't like that one at all.",
+      "Not that one, the big one. Oh, it's seen us.",
+      "I think that's what the others were hiding from.",
+      "Please tell me you've eaten.",
+      "Look at the way it's standing. The others don't stand like that.",
+      "If that gets past you I'm going to scream. I'm just telling you now.",
+      "I saw that one first and I said nothing, I'm sorry."
+     ]
+    }
+   ]
+  }
+ ],
+ "samples": [
+  [
+   "<col=3300ff>You have completed 2,823 medium Treasure Trails</col>",
+   "clue-done"
+  ],
+  [
+   "<col=3300ff>You have completed 12 beginner Treasure Trails</col>",
+   "clue-done"
+  ],
+  [
+   "<col=3300ff>You have completed 7 easy Treasure Trails</col>",
+   "clue-done"
+  ],
+  [
+   "<col=3300ff>You have completed 31 hard Treasure Trails</col>",
+   "clue-done-hard"
+  ],
+  [
+   "<col=3300ff>You have completed 8 elite Treasure Trails</col>",
+   "clue-done-hard"
+  ],
+  [
+   "<col=3300ff>You have completed 3 master Treasure Trails</col>",
+   "clue-done-master"
+  ],
+  [
+   "<col=3300ff>You have completed 1 easy Treasure Trail</col>",
+   "clue-first"
+  ],
+  [
+   "<col=3300ff>You have completed 1,000 hard Treasure Trails</col>",
+   "clue-round"
+  ],
+  [
+   "<col=3300ff>You have completed 100 master Treasure Trails</col>",
+   "clue-round"
+  ],
+  [
+   "<col=ef1020>You've completed </col>1 task<col=ef1020> and will need</col> 4 more <col=ef1020>before you start receiving Slayer points; return to a Slayer master.</col>",
+   "slayer-task-done"
+  ],
+  [
+   "<col=ef1020>You've completed </col>3 tasks<col=ef1020> and will need </col>2 more<col=ef1020> before you start receiving Slayer points; return to a Slayer master.",
+   "slayer-task-done"
+  ],
+  [
+   "<col=ef1020>You've completed </col>9 tasks <col=ef1020>and received </col>10 points<col=ef1020>, giving you a total of </col>18,000<col=ef1020>; return to a Slayer master.",
+   "slayer-task-done"
+  ],
+  [
+   "<col=ef1020>You've completed at least </col>16,000 tasks <col=ef1020>and received </col>15 points<col=ef1020>, giving you a total of </col>131,071<col=ef1020>; return to a Slayer master.",
+   "slayer-task-done"
+  ],
+  [
+   "<col=ef1020>You've completed </col>9 Wilderness tasks <col=ef1020>and received </col>10 points<col=ef1020>, giving you a total of </col>18,000<col=ef1020>; return to a Slayer master.",
+   "slayer-task-done-wild"
+  ],
+  [
+   "<col=ef1020>You've completed </col>100 tasks <col=ef1020>and received </col>150 points<col=ef1020>, giving you a total of </col>900<col=ef1020>; return to a Slayer master.",
+   "slayer-streak"
+  ],
+  [
+   "A superior foe has appeared...",
+   "slayer-superior"
+  ],
+  [
+   "Congratulations, you've completed an easy combat task: @ach_comp@Into the Den of Giants</col>.",
+   null
+  ],
+  [
+   "Your task has been cancelled.",
+   null
+  ]
+ ],
+ "status": "approved 2026-12-12 and in the rules; replace with the next set"
+}

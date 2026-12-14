@@ -1,0 +1,634 @@
+{
+  "round": 1,
+  "intro": "New place lines (C5), round 1: nine places in Varlamore and six minigames that had nothing to say. Each plays on arrival, at most once every 30 minutes, like the 79 places already in. Keep, change or drop each line; only what you keep or rewrite goes in. Choices save as you tap.",
+  "openNotes": [
+    "\"These lines feel too AI\" (boss lines): done, the same voice check runs here: the shape is printed in the self-check below.",
+    "Lines too wide to show overhead: done, every line checked against 80 characters and 480 px.",
+    "Jokes about Slayer masters: done, none here.",
+    "Not done yet: whether the instanced places (Hallowed Sepulchre, Soul Wars, the Last Man Standing islands, Giants' Foundry) are heard inside the instance. That needs one visit in game before they ship; marked beside each.",
+    "My defaults, not asked (D34): Auburnvale also takes region 5684, Aldarin and the Tlati Rainforest keep one region each, and Mahogany Homes speaks when any of its four contractors appears."
+  ],
+  "samples": [],
+  "specs": [
+    {
+      "id": "c5-varlamore",
+      "title": "Varlamore",
+      "rules": [
+        {
+          "id": "area-civitas-illa-fortis",
+          "title": "Civitas illa Fortis",
+          "want": 6,
+          "when": "When you arrive in Civitas illa Fortis.",
+          "regions": [
+            6448,
+            6449,
+            6704,
+            6705,
+            6960,
+            6961
+          ],
+          "say": [
+            "Civitas is nine hundred years old and they still sweep the steps.",
+            "I owe Primio a drink for bringing us all the way from Varrock.",
+            "Do you think their Grand Museum beats the one back in Varrock?",
+            "Everyone here just says Fortis, and I've started doing it too.",
+            "I'd like a look at the Sunrise Palace, even if it's from the gate.",
+            "I want to see the Colosseum before we leave, even just from the seats."
+          ],
+          "facts": [
+            [
+              "Civitas illa Fortis",
+              "900 years ago"
+            ],
+            [
+              "Civitas illa Fortis",
+              "Primio, located east of the Varrock east bank"
+            ],
+            [
+              "Civitas illa Fortis",
+              "Similar to the museum in Varrock"
+            ],
+            [
+              "Civitas illa Fortis",
+              "Commonly referred to as Fortis by its inhabitants"
+            ],
+            [
+              "Civitas illa Fortis",
+              "Sunrise Palace"
+            ],
+            [
+              "Civitas illa Fortis",
+              "Fortis Colosseum is a large stadium"
+            ]
+          ]
+        },
+        {
+          "id": "area-cam-torum",
+          "title": "Cam Torum",
+          "want": 6,
+          "when": "When you arrive in Cam Torum.",
+          "regions": [
+            5525,
+            5780,
+            5781,
+            6037
+          ],
+          "say": [
+            "Attala let us in, and I'd have bet on being turned away at the door.",
+            "A whole city under a mountain. How do they know when it's morning?",
+            "Somebody said their people came from Lovakengj, running from Xeric.",
+            "I try not to think about the Moons locked up somewhere under us.",
+            "I'm told they call themselves the Dwarves of Cam Torum, not Imcando.",
+            "I'd love to know how Teumo lost the right to let people in."
+          ],
+          "facts": [
+            [
+              "Cam Torum",
+              "Attala turning the player away"
+            ],
+            [
+              "Cam Torum",
+              "underground city beneath Ralos' Rise"
+            ],
+            [
+              "Cam Torum",
+              "Lovakengj refugees who fled Xeric"
+            ],
+            [
+              "Cam Torum",
+              "Moons of Peril that are imprisoned under the city"
+            ],
+            [
+              "Cam Torum",
+              "Dwarves of Cam Torum"
+            ],
+            [
+              "Cam Torum",
+              "Teumo, was also able to allow humans into the city, but he was revoked"
+            ]
+          ]
+        },
+        {
+          "id": "area-aldarin",
+          "title": "Aldarin",
+          "want": 5,
+          "when": "When you arrive in Aldarin.",
+          "regions": [
+            5421
+          ],
+          "say": [
+            "Aldarin. I count three villas already and not one of them is ours.",
+            "I hear the Moonrise Brewery is the oldest in Varlamore.",
+            "Someone said the south coast is all dwarves and bandits.",
+            "I'd love a look at whatever the Alchemical Society is brewing.",
+            "Do you think the people in these villas ever cook their own dinner?"
+          ],
+          "facts": [
+            [
+              "Aldarin",
+              "wealthy citizens who live in villas"
+            ],
+            [
+              "Aldarin",
+              "Moonrise Brewery and Winery, the oldest producer of alcohol in Varlamore"
+            ],
+            [
+              "Aldarin",
+              "south and west coasts are inhabited by dwarves and bandits"
+            ],
+            [
+              "Aldarin",
+              "main facility of the Alchemical Society"
+            ]
+          ]
+        },
+        {
+          "id": "area-auburnvale",
+          "title": "Auburnvale",
+          "want": 5,
+          "when": "When you arrive in Auburnvale.",
+          "regions": [
+            5428,
+            5684
+          ],
+          "say": [
+            "Auburnvale. Half the trees here are new, and some of them walk.",
+            "The whole valley was wrecked in the War of Betrayal, they say.",
+            "I keep seeing animals that aren't quite there. Spirits, someone told me.",
+            "Do the Ents mind us cutting wood here, do you think?",
+            "Redwoods this big make me feel about two feet tall."
+          ],
+          "facts": [
+            [
+              "Auburnvale",
+              "Ents who are regrowing the forest"
+            ],
+            [
+              "Auburnvale",
+              "devastated in the War of Betrayal"
+            ],
+            [
+              "Auburnvale",
+              "animal spirits"
+            ],
+            [
+              "Auburnvale",
+              "redwood forest"
+            ]
+          ]
+        },
+        {
+          "id": "area-tlati-rainforest",
+          "title": "Tlati Rainforest",
+          "want": 5,
+          "when": "When you arrive in the Tlati Rainforest.",
+          "regions": [
+            5168
+          ],
+          "say": [
+            "The Talkasti walked here from Kourend, someone said, and in this heat.",
+            "Is it always this wet, or did we pick a bad week?",
+            "Somebody said the whole of Tal Teklan is built round one temple.",
+            "I'd take that rowboat to Kastori over another mile of this mud.",
+            "Every leaf in this place is bigger than my head."
+          ],
+          "facts": [
+            [
+              "Tlati Rainforest",
+              "Talkasti people after they migrated from Kourend"
+            ],
+            [
+              "Tlati Rainforest",
+              "Tal Teklan is a small city built around a temple"
+            ],
+            [
+              "Tlati Rainforest",
+              "rowboat connects Tal Teklan, Kastori"
+            ]
+          ]
+        },
+        {
+          "id": "area-ralos-rise",
+          "title": "Ralos' Rise",
+          "want": 5,
+          "when": "When you arrive on Ralos' Rise.",
+          "regions": [
+            5424,
+            5425,
+            5679,
+            5680,
+            5681,
+            5682
+          ],
+          "say": [
+            "They say Ralos showed himself on this mountain once. Only the once.",
+            "The Church of Ralos and the Sect of Ranul share the summit, somehow.",
+            "I'm out of breath and we're not even halfway up.",
+            "People bless bones in a bowl up at the summit, and I'd like to watch.",
+            "Did you know Cam Torum's right under this mountain?"
+          ],
+          "facts": [
+            [
+              "Ralos' Rise",
+              "Ralos made his first and only appearance"
+            ],
+            [
+              "Ralos' Rise",
+              "Teomat, home to both the Church of Ralos and the Sect of Ranul"
+            ],
+            [
+              "Ralos' Rise",
+              "bless bones and jugs of wines for Prayer training at the libation bowl"
+            ],
+            [
+              "Ralos' Rise",
+              "southern face of the mountain lies the entrance"
+            ]
+          ]
+        },
+        {
+          "id": "area-hunter-guild",
+          "title": "Hunter Guild",
+          "want": 5,
+          "when": "When you arrive at the Hunter Guild.",
+          "regions": [
+            6191,
+            6291
+          ],
+          "say": [
+            "Apatura runs the guild now. What would it take to get her job?",
+            "It was Cor Venationis once, someone told me, the Heart of the Hunt.",
+            "Who do you think starts all the rumours down in the Burrow?",
+            "Pellem's Fur Store is in here somewhere. I'm not sure I want to look.",
+            "I'd quite like a quetzal whistle, and it's only ten rumours away."
+          ],
+          "facts": [
+            [
+              "Hunter Guild",
+              "currently led by Guildmaster Apatura"
+            ],
+            [
+              "Hunter Guild",
+              "originally called Cor Venationis"
+            ],
+            [
+              "Hunter Guild",
+              "Guild Hunters in the Burrow, players are tasked to investigate a rumour"
+            ],
+            [
+              "Hunter Guild",
+              "Pellem's Fur Store"
+            ],
+            [
+              "Hunter Guild",
+              "Quetzal whistles can be unlocked after completing 10 rumours"
+            ]
+          ]
+        },
+        {
+          "id": "area-fortis-colosseum",
+          "title": "Fortis Colosseum",
+          "want": 5,
+          "when": "When you arrive at the Fortis Colosseum or the lobby under it.",
+          "regions": [
+            7216,
+            7316
+          ],
+          "say": [
+            "Twelve waves and then Sol Heredit. I'll be up in the seats, cheering.",
+            "They killed convicts for Ralos on this cliff once, someone said.",
+            "Does Minimus ever fight, do you think, or just watch?",
+            "I'd love to see our names on that scoreboard just once.",
+            "They say Tullus built this so the blood would count for Ralos."
+          ],
+          "facts": [
+            [
+              "Fortis Colosseum",
+              "twelve waves of opponents, culminating with the final wave against Sol Heredit"
+            ],
+            [
+              "Fortis Colosseum",
+              "convicts were taken to be sacrificed upon an altar in the name of Ralos"
+            ],
+            [
+              "Fortis Colosseum",
+              "Minimus, the Colosseum Master"
+            ],
+            [
+              "Fortis Colosseum",
+              "Colosseum scoreboard"
+            ],
+            [
+              "Fortis Colosseum",
+              "blood spilled in battle symbolising an offering to Ralos"
+            ]
+          ]
+        },
+        {
+          "id": "area-stranglewood",
+          "title": "The Stranglewood",
+          "want": 5,
+          "when": "When you arrive in the Stranglewood.",
+          "regions": [
+            4403,
+            4404,
+            4659,
+            4660,
+            4661,
+            4916
+          ],
+          "say": [
+            "Everything in this wood has the Strangler in it, the trees and all.",
+            "Somebody said the Old Ones made this by accident, playing with souls.",
+            "Vardorvis is out at the ritual site. I'd rather we went round.",
+            "Does my arm look strange to you? Be honest.",
+            "I keep checking my hands for vines."
+          ],
+          "facts": [
+            [
+              "The Stranglewood",
+              "fauna and flora have been infected by a parasitic organism known as The Strangler"
+            ],
+            [
+              "The Stranglewood",
+              "unintentionally created by the Old Ones when they attempted to learn soul transference"
+            ],
+            [
+              "The Stranglewood",
+              "ritual site is home to Vardorvis"
+            ],
+            [
+              "The Stranglewood",
+              "susceptible to infection"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c5-minigames",
+      "title": "Minigames",
+      "rules": [
+        {
+          "id": "area-tithe-farm",
+          "title": "Tithe Farm",
+          "want": 5,
+          "when": "When you arrive at the Tithe Farm.",
+          "regions": [
+            7222
+          ],
+          "say": [
+            "Golovanova, Bologano, Logavano. Who names these seeds?",
+            "How many watering cans did we bring? I lost count at six.",
+            "The leprechaun only holds one watering can. I asked.",
+            "I never get tired of the sound of a full sack landing.",
+            "My back aches just watching you plant all these."
+          ],
+          "facts": [
+            [
+              "Tithe Farm",
+              "Golovanova"
+            ],
+            [
+              "Tithe Farm",
+              "6 to 8 to avoid needing to refill"
+            ],
+            [
+              "Tithe Farm",
+              "leprechaun can only store one watering can"
+            ],
+            [
+              "Tithe Farm",
+              "depositing the produce into sacks"
+            ]
+          ]
+        },
+        {
+          "id": "area-soul-wars",
+          "title": "Soul Wars",
+          "want": 5,
+          "when": "When you arrive on the Isle of Souls. Inside a game: anyLoadedRegion, not yet tried in game.",
+          "regions": [
+            8493,
+            8748,
+            8749,
+            9005
+          ],
+          "anyLoadedRegion": true,
+          "say": [
+            "Red or blue today? I only care which side has the shorter walk.",
+            "Is Nomad a name or a job, do you think?",
+            "Fifteen minutes to knock their Avatar down more than they knock ours.",
+            "What does a soul fragment feel like, I wonder?",
+            "The Isle of Souls. Even the name makes my neck prickle."
+          ],
+          "facts": [
+            [
+              "Soul Wars",
+              "red team's Avatar"
+            ],
+            [
+              "Soul Wars",
+              "Nomad's camp"
+            ],
+            [
+              "Soul Wars",
+              "defeat the opposing team's Avatar more times than they defeat yours in 15 minutes"
+            ],
+            [
+              "Soul Wars",
+              "soul fragments"
+            ],
+            [
+              "Soul Wars",
+              "Isle of Souls"
+            ]
+          ]
+        },
+        {
+          "id": "area-giants-foundry",
+          "title": "Giants' Foundry",
+          "want": 5,
+          "when": "When you arrive in the Giants' Foundry. Inside: anyLoadedRegion, not yet tried in game.",
+          "regions": [
+            13491
+          ],
+          "anyLoadedRegion": true,
+          "say": [
+            "I'd love to see a giant swing one of Kovac's swords.",
+            "It's hot enough in here to bake bread on the walls.",
+            "A Narrow Spiked sword. Who comes up with these names?",
+            "Mixing your metals makes a better sword, or so I'm told.",
+            "I'd hate to drop one of those moulds on my foot."
+          ],
+          "facts": [
+            [
+              "Giants' Foundry",
+              "create swords for other giants"
+            ],
+            [
+              "Giants' Foundry",
+              "Ice gloves to pick up moulded weapons"
+            ],
+            [
+              "Giants' Foundry",
+              "Narrow Spiked sword"
+            ],
+            [
+              "Giants' Foundry",
+              "optimal alloy will generally yield a higher quality sword"
+            ],
+            [
+              "Giants' Foundry",
+              "mould jig"
+            ]
+          ]
+        },
+        {
+          "id": "area-hallowed-sepulchre",
+          "title": "Hallowed Sepulchre",
+          "want": 5,
+          "when": "When you go down into the Hallowed Sepulchre. Inside: anyLoadedRegion, not yet tried in game.",
+          "regions": [
+            8797,
+            9051,
+            9052,
+            9053,
+            9054,
+            9309,
+            9563,
+            9565,
+            9821,
+            10074,
+            10075,
+            10077
+          ],
+          "anyLoadedRegion": true,
+          "say": [
+            "I'm keeping my voice down with half of Hallowvale buried here.",
+            "Someone said no vampyre has ever got past the traps down here.",
+            "Every coffin you open, I say sorry to whoever's in it.",
+            "Five floors of this. How far down do you want to go today?",
+            "Darkmeyer's right above us. I can't decide which is worse."
+          ],
+          "facts": [
+            [
+              "Hallowed Sepulchre",
+              "Saradominist burial ground of the city Hallowvale"
+            ],
+            [
+              "Hallowed Sepulchre",
+              "no vampyres have been able to access the Sepulchre"
+            ],
+            [
+              "Hallowed Sepulchre",
+              "coffins must be looted"
+            ],
+            [
+              "Hallowed Sepulchre",
+              "five floors"
+            ],
+            [
+              "Hallowed Sepulchre",
+              "beneath Darkmeyer"
+            ]
+          ]
+        },
+        {
+          "id": "area-last-man-standing",
+          "title": "Last Man Standing",
+          "want": 5,
+          "when": "When you arrive on a Last Man Standing island. Inside the game: anyLoadedRegion, not yet tried in game.",
+          "regions": [
+            13658,
+            13659,
+            13660,
+            13914,
+            13915,
+            13916,
+            13918,
+            13919,
+            13920,
+            14174,
+            14175,
+            14176,
+            14430,
+            14431,
+            14432
+          ],
+          "anyLoadedRegion": true,
+          "say": [
+            "They take all your things before the island. I'd want a receipt.",
+            "Desert Island or Wild Varrock, which do you reckon?",
+            "Twenty-odd people, one island, one left standing. I like your odds.",
+            "The fog comes in after a minute, and I'll be heading for the middle.",
+            "Have you found a bloody key yet?"
+          ],
+          "facts": [
+            [
+              "Last Man Standing",
+              "speaking to Lisa"
+            ],
+            [
+              "Last Man Standing",
+              "temporarily taken away"
+            ],
+            [
+              "Last Man Standing",
+              "Desert Island and Wild Varrock"
+            ],
+            [
+              "Last Man Standing",
+              "After a minute, the game will broadcast that lethal fog"
+            ],
+            [
+              "Last Man Standing",
+              "bloody key"
+            ]
+          ]
+        },
+        {
+          "id": "area-mahogany-homes",
+          "title": "Mahogany Homes",
+          "want": 5,
+          "names": [
+            "Amy",
+            "Marlo",
+            "Ellie",
+            "Angelo"
+          ],
+          "when": "When Amy, Marlo, Ellie or Angelo, the Mahogany Homes contractors, comes into view.",
+          "say": [
+            "I wonder whose house Mahogany Homes is fixing up today.",
+            "I never know which jobs want a steel bar as well as the planks.",
+            "Is it strange that I like seeing inside other people's houses?",
+            "Somebody in this town has a wobbly table and it's our problem now.",
+            "Amy's got contractors in four different towns now."
+          ],
+          "facts": [
+            [
+              "Mahogany Homes",
+              "repairing/replacing items within the home"
+            ],
+            [
+              "Mahogany Homes",
+              "occasionally one steel bar"
+            ],
+            [
+              "Mahogany Homes",
+              "travelling to the home of the NPC"
+            ],
+            [
+              "Mahogany Homes",
+              "Falador, Varrock, East Ardougne, and Hosidius"
+            ],
+            [
+              "Mahogany Homes",
+              "head of the company, Amy"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

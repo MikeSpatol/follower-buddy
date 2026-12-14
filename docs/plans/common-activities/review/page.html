@@ -1,0 +1,147 @@
+<title>Follower line review</title>
+<meta name="claude:search" content="A review page for draft lines a game companion will say. Each line sits under the moment that sets it off, with Keep, Change and Drop buttons and room to rewrite it. Dark moss green page with yellow overhead-style text. Also called a script review or dialogue approval list.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@600&display=swap">
+<style>
+/* VOICE everyday working tool
+   IDEA each line shown the way the game shows it, yellow over the follower's head
+   PICTURE the list of lines itself
+   COLOUR moss ground, yellow speech, green / amber / coral verdicts
+   TYPE Pixelify Sans title, Atkinson Hyperlegible text
+   LAYOUT one column of moments; verdict buttons right of the line, under it on a phone */
+:root{color-scheme:dark;--bg:#1d2519;--panel:#28321f;--edge:#48563a;--ink:#f1f3e6;--soft:#b9c2a6;--say:#ffec5e;--keep:#93d67c;--change:#ffbd5c;--drop:#ff947f}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto;padding-block:24px 110px}
+h1{font:600 clamp(32px,6vw,44px)/1.05 "Pixelify Sans",monospace;margin:0 0 10px;color:var(--say);text-shadow:2px 2px 0 #000}
+p{margin:0 0 8px;max-width:66ch}
+.facts{color:var(--soft);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--edge);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--say);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.tabs button{flex:1 1 180px;text-align:left}
+.tabs button[aria-selected=true]{background:var(--panel);border-color:var(--say)}
+.tabs b{display:block}
+.tabs span{font-size:14px;color:var(--soft)}
+section{margin-top:26px;background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:16px}
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.head>div{flex:1 1 260px}
+h2{font-size:20px;line-height:1.25;margin:0}
+.when{color:var(--soft);font-size:15px;margin:2px 0 0}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--edge)}
+.say{color:var(--say);font-weight:700;font-size:18px;line-height:1.35;text-shadow:1px 1px 0 #000;margin:0}
+.say+.say{margin-top:6px}
+.ask{color:var(--soft);font-size:14px;margin:0 0 4px}
+.line[data-v=drop] .say{text-decoration:line-through;opacity:.65}
+.pick{display:flex;gap:6px}
+.pick button{padding:8px 12px;font-size:15px}
+.pick [data-v=keep][aria-pressed=true]{background:var(--keep);border-color:var(--keep);color:#10200a;font-weight:700}
+.pick [data-v=change][aria-pressed=true]{background:var(--change);border-color:var(--change);color:#2a1800;font-weight:700}
+.pick [data-v=drop][aria-pressed=true]{background:var(--drop);border-color:var(--drop);color:#330b03;font-weight:700}
+.edit{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:10px;min-height:76px;resize:vertical}
+.count{font-size:14px;color:var(--soft);margin:4px 0 0}
+.count.over{color:var(--drop);font-weight:700}
+.bar{position:fixed;inset:auto 0 0 0;background:#141a11;border-top:1px solid var(--edge);padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+.bar>div{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar b{display:block}
+.bar span{font-size:14px;color:var(--soft)}
+.bar span.bad{color:var(--drop);font-weight:700}
+@media(max-width:640px){.line{grid-template-columns:minmax(0,1fr)}.pick button{flex:1}.head button{width:100%}}
+</style>
+<div class="wrap">
+<h1>Follower line review</h1>
+<p>__INTRO__</p>
+<p class="facts">__NOTES__</p>
+<p class="facts">__SELFCHECK__</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="list"></div>
+<section><label for="overall" id="overallLabel">Anything about this set as a whole</label><textarea id="overall"></textarea></section>
+</div>
+<div class="bar"><div><p style="margin:0"><b id="done"></b><span id="state" role="status">Connecting...</span></p><button id="next">Next one to review</button></div></div>
+<script>
+{
+const SPECS=__DATA__,ROUND=__ROUND__,MAX=__MAX__;
+const $=id=>document.getElementById(id);
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const lines=new Map(),rows=new Map(),timers=new Map(),chains=new Map();
+for(const sp of SPECS)for(const r of sp.rules)for(const say of r.say)lines.set(r.id+"-"+hash(say),{spec:sp.id,rule:r.id,line:say,verdict:"",change:""});
+const notes=Object.fromEntries(SPECS.map(s=>[s.id,""]));
+let col=null,tab=SPECS[0].id,pending=0,failed=false;
+const status=(t,bad)=>{$("state").textContent=t;$("state").className=bad?"bad":""};
+const ofSpec=id=>[...lines].filter(([,l])=>l.spec===id);
+const left=id=>ofSpec(id).filter(([,l])=>!l.verdict);
+function save(id,body){
+  if(!col)return;
+  pending++;status("Saving...");
+  const run=(chains.get(id)||Promise.resolve()).then(()=>col.doc(id).set(body)).then(()=>{failed=false},()=>{failed=true}).then(()=>{
+    pending--;if(failed)status("Not saved. Check your connection and tap it again.",true);else if(!pending)status("Saved")});
+  chains.set(id,run);
+}
+const body=l=>({kind:"line",spec:l.spec,rule:l.rule,line:l.line,verdict:l.verdict,change:l.change,at:new Date().toISOString()});
+const later=(id,make)=>{clearTimeout(timers.get(id));status("Saving...");timers.set(id,setTimeout(()=>{timers.delete(id);save(id,make())},700))};
+function totals(){
+  for(const sp of SPECS){const all=ofSpec(sp.id).length,l=left(sp.id).length;$("tab-"+sp.id).querySelector("span").textContent=l?(all-l)+" of "+all+" reviewed":"All "+all+" reviewed"}
+  const all=ofSpec(tab).length,l=left(tab).length;
+  $("done").textContent=(all-l)+" of "+all+" reviewed";$("next").disabled=!l;
+}
+function paint(id){
+  const l=lines.get(id),row=rows.get(id);if(!row)return;
+  row.dataset.v=l.verdict;
+  for(const b of row.querySelectorAll(".pick button"))b.setAttribute("aria-pressed",String(b.dataset.v===l.verdict));
+  const edit=row.querySelector(".edit"),ta=edit.querySelector("textarea");
+  edit.hidden=l.verdict!=="change";
+  if(document.activeElement!==ta&&ta.value!==l.change)ta.value=l.change;
+  const n=Math.max(...ta.value.split("\n").map(s=>s.length)),c=edit.querySelector(".count");
+  c.textContent="Longest line "+n+" of "+MAX+" characters"+(n>MAX?". Too long to fit, please shorten it.":"");c.classList.toggle("over",n>MAX);
+}
+function choose(id,v){
+  const l=lines.get(id);l.verdict=l.verdict===v?"":v;
+  if(l.verdict==="change"&&!l.change)l.change=l.line;
+  clearTimeout(timers.get(id));timers.delete(id);paint(id);totals();save(id,body(l));
+}
+function draw(){
+  rows.clear();const list=$("list");list.textContent="";
+  for(const r of SPECS.find(s=>s.id===tab).rules){
+    const sec=el("section"),head=el("div","head"),words=el("div"),rest=el("button","","Keep the rest");
+    words.append(el("h2","",r.title),el("p","when",r.when));head.append(words,rest);sec.append(head);
+    const ids=r.say.map(s=>r.id+"-"+hash(s));
+    rest.onclick=()=>ids.forEach(id=>{if(!lines.get(id).verdict)choose(id,"keep")});
+    for(const id of ids){
+      const row=el("div","line"),pick=el("div","pick"),edit=el("div","edit"),ta=el("textarea"),lab=el("label","","Rewrite it, or say what's wrong");
+      const text=el("div"),ask=r.ask&&r.ask[ids.indexOf(id)];if(ask)text.append(el("p","ask","You ask: "+ask));for(const s of lines.get(id).line.split("\n"))text.append(el("p","say",s));
+      row.append(text,pick,edit);
+      for(const [v,t] of [["keep","Keep"],["change","Change"],["drop","Drop"]]){const b=el("button","",t);b.dataset.v=v;b.onclick=()=>choose(id,v);pick.append(b)}
+      ta.id="t-"+id;lab.htmlFor=ta.id;ta.oninput=()=>{const l=lines.get(id);l.change=ta.value;paint(id);later(id,()=>body(l))};
+      edit.append(lab,ta,el("p","count"));rows.set(id,row);sec.append(row);paint(id);
+    }
+    list.append(sec);
+  }
+  $("overall").value=notes[tab];
+  for(const s of SPECS)$("tab-"+s.id).setAttribute("aria-selected",String(s.id===tab));
+  totals();
+}
+for(const s of SPECS){const b=el("button");b.id="tab-"+s.id;b.setAttribute("role","tab");b.append(el("b","",s.title),el("span"));b.onclick=()=>{tab=s.id;draw();scrollTo(0,0)};$("tabs").append(b)}
+$("overall").oninput=()=>{const t=tab;notes[t]=$("overall").value;later("note-"+t+"-r"+ROUND,()=>({kind:"note",round:ROUND,spec:t,note:notes[t],at:new Date().toISOString()}))};
+$("next").onclick=()=>{const f=left(tab)[0];if(f){const row=rows.get(f[0]);row.scrollIntoView({block:"center"});row.querySelector("button").focus({preventScroll:true})}};
+draw();
+(async()=>{
+  const slow=setTimeout(()=>status("Can't reach saving yet. Choices won't be kept until this says Saved.",true),10000);
+  const db=window.claude&&claude.use?await claude.use("db"):null;
+  if(!db){clearTimeout(slow);status("Saving isn't available. Open this page signed in to claude.ai.",true);return}
+  db.collection("feedback").onSnapshot(snap=>{
+    clearTimeout(slow);const first=!col;col=db.collection("feedback");
+    for(const d of snap.docs){
+      if(timers.has(d.id))continue;const v=d.data(),l=lines.get(d.id);
+      if(l){l.verdict=v.verdict||"";l.change=v.change||"";paint(d.id)}
+      else if(v.kind==="note"&&v.round===ROUND&&v.spec in notes){notes[v.spec]=v.note||"";if(v.spec===tab&&document.activeElement!==$("overall"))$("overall").value=notes[tab]}
+    }
+    totals();if(first)status("Ready. Choices save as you tap.");
+  },()=>{clearTimeout(slow);status("Can't save right now. Reload the page.",true)});
+})();
+}
+</script>
