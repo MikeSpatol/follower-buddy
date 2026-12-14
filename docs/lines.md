@@ -1,6 +1,6 @@
 # The line book
 
-Every line the follower can say, organised for review against [voice.md](voice.md). **Generated** by `tools/lines.py` from the shipped rule file - do not edit here; edit the rules and re-run. 825 rules, 3114 spoken lines, 3 dialog trees.
+Every line the follower can say, organised for review against [voice.md](voice.md). **Generated** by `tools/lines.py` from the shipped rule file - do not edit here; edit the rules and re-run. 840 rules, 3191 spoken lines, 3 dialog trees.
 
 Each entry: **when** it fires (plain English of the condition tree), **does** (anything beyond speaking), **pacing** (priority, cooldown, delay, output), then the lines. `{x}` in a line is filled at say-time.
 
@@ -12,7 +12,7 @@ Each entry: **when** it fires (plain English of the condition tree), **does** (a
 - [combat](#combat) - The fight from the sidelines, and its ends (12 rules, 115 lines)
 - [health](#health) - Hitpoints, prayer, poison, the warnings that must land (8 rules, 74 lines)
 - [memory](#memory) - Deaths, incidents, comforts, the things it keeps bringing up (27 rules, 117 lines)
-- [area](#area) - Places: named lines, tastes, earned verdicts, the defences (79 rules, 249 lines)
+- [area](#area) - Places: named lines, tastes, earned verdicts, the defences (94 rules, 326 lines)
 - [errand](#errand) - Its little trips: bank, altar, fire, cat, studies, explores (44 rules, 155 lines)
 - [souvenir](#souvenir) - Wishes, gifts, the pocket, and what it carries (17 rules, 84 lines)
 - [bet](#bet) - Its predictions about drops (6 rules, 38 lines)
@@ -3573,6 +3573,203 @@ Each entry: **when** it fires (plain English of the condition tree), **does** (a
 - Prifddinas. A city grown from crystal. Listen, it sings.
 - The elves waited a very long time for this place to stand again.
 - Sung into being, every wall of it. Try not to chip anything.
+
+### `area-civitas-illa-fortis`
+
+> Civitas illa Fortis, the capital of Varlamore.
+
+- **when:** in region 6448, 6449, 6704, 6705, 6960, 6961
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Civitas is nine hundred years old and they still sweep the steps.
+- I owe Primio a drink for bringing us all the way from Varrock.
+- Do you think their Grand Museum beats the one back in Varrock?
+- Everyone here just says Fortis, and I've started doing it too.
+- I'd like a look at the Sunrise Palace, even if it's from the gate.
+- I want to see the Colosseum before we leave, even just from the seats.
+
+### `area-cam-torum`
+
+> Cam Torum, the dwarf city under Ralos' Rise.
+
+- **when:** in region 5525, 5780, 5781, 6037
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Attala let us in, and I'd have bet on being turned away at the door.
+- A whole city under a mountain. How do they know when it's morning?
+- Somebody said their people came from Lovakengj, running from Xeric.
+- I try not to think about the Moons locked up somewhere under us.
+- I'm told they call themselves the Dwarves of Cam Torum, not Imcando.
+- I'd love to know how Teumo lost the right to let people in.
+
+### `area-aldarin`
+
+> Aldarin, the island off south-west Varlamore.
+
+- **when:** in region 5421
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Aldarin. I count three villas already and not one of them is ours.
+- I hear the Moonrise Brewery is the oldest in Varlamore.
+- Someone said the south coast is all dwarves and bandits.
+- I'd love a look at whatever the Alchemical Society is brewing.
+- Do you think the people in these villas ever cook their own dinner?
+
+### `area-auburnvale`
+
+> Auburnvale, in the Auburn Valley, Varlamore.
+
+- **when:** in region 5428, 5684
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Auburnvale. Half the trees here are new, and some of them walk.
+- The whole valley was wrecked in the War of Betrayal, they say.
+- I keep seeing animals that aren't quite there. Spirits, someone told me.
+- Do the Ents mind us cutting wood here, do you think?
+- Redwoods this big make me feel about two feet tall.
+
+### `area-tlati-rainforest`
+
+> Tlati Rainforest, Varlamore.
+
+- **when:** in region 5168
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- The Talkasti walked here from Kourend, someone said, and in this heat.
+- Is it always this wet, or did we pick a bad week?
+- Somebody said the whole of Tal Teklan is built round one temple.
+- I'd take that rowboat to Kastori over another mile of this mud.
+- Every leaf in this place is bigger than my head.
+
+### `area-ralos-rise`
+
+> Ralos' Rise, the mountain west of Civitas illa Fortis.
+
+- **when:** in region 5424, 5425, 5679, 5680, 5681, 5682
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- They say Ralos showed himself on this mountain once. Only the once.
+- The Church of Ralos and the Sect of Ranul share the summit, somehow.
+- I'm out of breath and we're not even halfway up.
+- People bless bones in a bowl up at the summit, and I'd like to watch.
+- Did you know Cam Torum's right under this mountain?
+
+### `area-hunter-guild`
+
+> Hunter Guild, Avium Savannah.
+
+- **when:** in region 6191, 6291
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Apatura runs the guild now. What would it take to get her job?
+- It was Cor Venationis once, someone told me, the Heart of the Hunt.
+- Who do you think starts all the rumours down in the Burrow?
+- Pellem's Fur Store is in here somewhere. I'm not sure I want to look.
+- I'd quite like a quetzal whistle, and it's only ten rumours away.
+
+### `area-fortis-colosseum`
+
+> Fortis Colosseum, east of Civitas illa Fortis.
+
+- **when:** in region 7216, 7316
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Twelve waves and then Sol Heredit. I'll be up in the seats, cheering.
+- They killed convicts for Ralos on this cliff once, someone said.
+- Does Minimus ever fight, do you think, or just watch?
+- I'd love to see our names on that scoreboard just once.
+- They say Tullus built this so the blood would count for Ralos.
+
+### `area-stranglewood`
+
+> The Stranglewood, south of Mount Quidamortem.
+
+- **when:** in region 4403, 4404, 4659, 4660, 4661, 4916
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Everything in this wood has the Strangler in it, the trees and all.
+- Somebody said the Old Ones made this by accident, playing with souls.
+- Vardorvis is out at the ritual site. I'd rather we went round.
+- Does my arm look strange to you? Be honest.
+- I keep checking my hands for vines.
+
+### `area-tithe-farm`
+
+> Tithe Farm, Hosidius.
+
+- **when:** in region 7222
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Golovanova, Bologano, Logavano. Who names these seeds?
+- How many watering cans did we bring? I lost count at six.
+- The leprechaun only holds one watering can. I asked.
+- I never get tired of the sound of a full sack landing.
+- My back aches just watching you plant all these.
+
+### `area-soul-wars`
+
+> Soul Wars, on the Isle of Souls. Reads the loaded map regions so it is heard inside the instance; no other place is near enough to be loaded with it.
+
+- **when:** in region 8493, 8748, 8749, 9005
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Red or blue today? I only care which side has the shorter walk.
+- Is Nomad a name or a job, do you think?
+- Fifteen minutes to knock their Avatar down more than they knock ours.
+- What does a soul fragment feel like, I wonder?
+- The Isle of Souls. Even the name makes my neck prickle.
+
+### `area-giants-foundry`
+
+> Giants' Foundry, under the Giants' Plateau. Reads the loaded map regions so it is heard inside the instance; no other place is near enough to be loaded with it.
+
+- **when:** in region 13491
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- I'd love to see a giant swing one of Kovac's swords.
+- It's hot enough in here to bake bread on the walls.
+- A Narrow Spiked sword. Who comes up with these names?
+- Mixing your metals makes a better sword, or so I'm told.
+- I'd hate to drop one of those moulds on my foot.
+
+### `area-hallowed-sepulchre`
+
+> Hallowed Sepulchre, beneath Darkmeyer. Reads the loaded map regions so it is heard inside the instance; no other place is near enough to be loaded with it.
+
+- **when:** in region 8797, 9051, 9052, 9053, 9054, 9309, 9563, 9565, 9821, 10074, 10075, 10077
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- I'm keeping my voice down with half of Hallowvale buried here.
+- Someone said no vampyre has ever got past the traps down here.
+- Every coffin you open, I say sorry to whoever's in it.
+- Five floors of this. How far down do you want to go today?
+- Darkmeyer's right above us. I can't decide which is worse.
+
+### `area-last-man-standing`
+
+> Last Man Standing, on its islands. Reads the loaded map regions so it is heard inside the instance; no other place is near enough to be loaded with it.
+
+- **when:** in region 13658, 13659, 13660, 13914, 13915, 13916, 13918, 13919, 13920, 14174, 14175, 14176, 14430, 14431, 14432
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- They take all your things before the island. I'd want a receipt.
+- Desert Island or Wild Varrock, which do you reckon?
+- Twenty-odd people, one island, one left standing. I like your odds.
+- The fog comes in after a minute, and I'll be heading for the middle.
+- Have you found a bloody key yet?
+
+### `area-mahogany-homes`
+
+> Mahogany Homes: one of its four contractors (Amy, Marlo, Ellie, Angelo) comes into view.
+
+- **when:** Amy, Marlo, Ellie, Angelo appearing
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- I wonder whose house Mahogany Homes is fixing up today.
+- I never know which jobs want a steel bar as well as the planks.
+- Is it strange that I like seeing inside other people's houses?
+- Somebody in this town has a wobbly table and it's our problem now.
+- Amy's got contractors in four different towns now.
 
 ### `return-visit`
 
