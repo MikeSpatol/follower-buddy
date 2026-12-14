@@ -157,3 +157,24 @@
   `feat/common-activities` and stay out of the public build (Mike: "Yes, keep
   private"). That branch descends from `feat/quiet-and-mute`, so both plans
   belong on it. The public manifest's exclude list now names both paths.
+- D40 2026-12-14: C4 recount after C5, my reading, not asked. "Main area rules"
+  are the 70 `area-` ids; the other 24 in the group (quest moments, likes and
+  dislikes, return visits, the Wilderness crossing) stay out, as the spec says.
+  50 are under 5 lines (23 with 2, 25 with 3, 2 with 4), so 121 new lines: the
+  spec's numbers still hold, since every C5 place shipped with 5 or more.
+- D41 2026-12-14: C4 round 1 drafted, my defaults, not asked: 121 lines in
+  `docs/plans/common-activities/review/places-c4.json`, on the review page
+  (version 11). Each place gets exactly enough to reach 5; triggers, cooldowns
+  and current lines unchanged. check.py now takes `adds` rules: the id must
+  already ship, the total must reach 5, and the page shows the current lines.
+  The Warriors' Guild line names no door guard (Ghommal is replaced after While
+  Guthix Sleeps), and the God Wars lines leave out the dying knight, who dies
+  once you take his notes.
+- D42 2026-12-14: Mike accepted all 121 C4 lines ("all of those lines look
+  good"). They go in as drafted in `places-c4.json`, added after each place's
+  current lines, with a lint that keeps every `area-` place rule at 5 or more.
+- D43 2026-12-14: C4 is skipped for this release (Mike: "lets skip deeper lines
+  for this release"). The approved lines, the 5-line lint, the line book and
+  README counts are parked on branch `feat/area-depth`, cut from
+  `feat/common-activities`; the release branch keeps only the draft, this log
+  and the check.py change, so the plugin ships without C4.

@@ -7,7 +7,7 @@ data = json.load(open(sys.argv[3] if len(sys.argv) > 3 else os.path.join(here, "
 shipped = json.load(open(sys.argv[1], encoding="utf-8"))["rules"]
 norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower()).strip()
 used = {norm(s): r["id"] for r in shipped for s in r.get("say") or []}
-ids = {r["id"] for r in shipped}
+ids = {r["id"]: r for r in shipped}
 named = {n for r in shipped if r.get("when", {}).get("type") == "npcSpawn" for n in r["when"].get("names", [])}
 def regions_of(w):  # every region an area rule listens on, however deep in all/any
     if w.get("type") in ("inRegion", "regionEnter"): yield from w.get("regions", [])
@@ -50,7 +50,13 @@ px = lambda s: sum(ADV[ord(ch) & 0xFF] for ch in s)
 bad, seen, total = [], {}, 0
 for spec in data["specs"]:
     for rule in spec["rules"]:
-        if rule["id"] in ids: bad.append("id already used: " + rule["id"])
+        if rule.get("adds"):  # C4: more lines for a shipped rule, which must reach 5; the page shows what it says now
+            old = ids.get(rule["id"])
+            if not old: bad.append("adds to a rule that isn't shipped: " + rule["id"])
+            else:
+                if len(old["say"]) + len(rule["say"]) < 5: bad.append("%s: %d lines after this" % (rule["id"], len(old["say"]) + len(rule["say"])))
+                rule["when"] += " It says now: " + " / ".join(old["say"])
+        elif rule["id"] in ids: bad.append("id already used: " + rule["id"])
         for n in rule.get("names", []):
             if n in named: bad.append("%s: %s already has a rule" % (rule["id"], n))
         shared = len(rule.get("names", [])) > 1

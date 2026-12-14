@@ -1,0 +1,1195 @@
+{
+ "round": 1,
+ "intro": "Deeper place lines (C4), round 1. These 50 places had only 2 to 4 lines each, so the same one came round often. Each now gets enough new lines to reach 5. Nothing else changes: each place still speaks on arrival, at most once every 30 minutes. Its current lines are shown under its name for context; review only the new ones. Keep, change or drop each line; only what you keep or rewrite goes in. Choices save as you tap.",
+ "openNotes": [
+  "\"These lines feel too AI\" (boss lines): done, the same voice check runs here: the shape is printed in the self-check below.",
+  "Lines too wide to show overhead: done, every line checked against 80 characters and 480 px.",
+  "Jokes about Slayer masters: done, none here.",
+  "Not done yet (from C5): Soul Wars, the Hallowed Sepulchre and the Last Man Standing islands still need one visit in game before they ship.",
+  "My defaults, not asked (D40): the recount after C5 still gives 50 places and 121 new lines, as the plan said. The Warriors' Guild line names no door guard, since Ghommal is replaced after While Guthix Sleeps."
+ ],
+ "samples": [],
+ "specs": [
+  {
+   "id": "c4-asgarnia",
+   "title": "Misthalin and Asgarnia",
+   "rules": [
+    {
+     "id": "area-draynor",
+     "title": "Draynor Village",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Draynor Village.",
+     "say": [
+      "Ned turns four balls of wool into rope and talks the whole time.",
+      "Do the master farmers ever notice what's gone from their pockets?"
+     ],
+     "facts": [
+      [
+       "Ned",
+       "four balls of wool"
+      ],
+      [
+       "Draynor Village",
+       "master farmers"
+      ]
+     ]
+    },
+    {
+     "id": "area-port-sarim",
+     "title": "Port Sarim",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Port Sarim.",
+     "say": [
+      "Redbeard Frank talks treasure to anyone who stands still. I stood still.",
+      "I'd rather not know who's betting on the rat pits here."
+     ],
+     "facts": [
+      [
+       "Port Sarim",
+       "Redbeard Frank\\}\\}, a pirate who starts the \\[\\[Pirate's Treasure"
+      ],
+      [
+       "Port Sarim",
+       "Rat Pits"
+      ]
+     ]
+    },
+    {
+     "id": "area-rimmington",
+     "title": "Rimmington",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Rimmington.",
+     "say": [
+      "Phials charges to un-note bones. I'd love to know what he spends it on.",
+      "I keep my rat tails well hidden whenever we pass Hetty's house.",
+      "Is the Crafting Guild worth the walk up the hill, do you think?"
+     ],
+     "facts": [
+      [
+       "Rimmington",
+       "bones with Phials"
+      ],
+      [
+       "Rimmington",
+       "Hetty's house"
+      ],
+      [
+       "Rimmington",
+       "Crafting Guild north of the village"
+      ]
+     ]
+    },
+    {
+     "id": "area-taverley",
+     "title": "Taverley",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Taverley.",
+     "say": [
+      "I've never once said Kaqemeex right, and he's too polite to correct me.",
+      "I always forget there's no bank here until my arms are full."
+     ],
+     "facts": [
+      [
+       "Taverley",
+       "Kaqemeex"
+      ],
+      [
+       "Taverley",
+       "has no bank"
+      ]
+     ]
+    },
+    {
+     "id": "area-taverley-dungeon",
+     "title": "Taverley Dungeon",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Taverley Dungeon.",
+     "say": [
+      "Did we bring antipoison? Half of what lives down here bites with it.",
+      "It's all single combat down here, which I find oddly polite.",
+      "Even the baby blue dragons down here look like they mean it."
+     ],
+     "facts": [
+      [
+       "Taverley Dungeon",
+       "poisonous monsters, so bringing antipoison"
+      ],
+      [
+       "Taverley Dungeon",
+       "entirely single combat"
+      ],
+      [
+       "Taverley Dungeon",
+       "Baby blue dragon"
+      ]
+     ]
+    },
+    {
+     "id": "area-burthorpe",
+     "title": "Burthorpe",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Burthorpe.",
+     "say": [
+      "Folk here reckon the White Knights take advantage of the old king.",
+      "Do the guards up at the citadel ever get a night off from the trolls?"
+     ],
+     "facts": [
+      [
+       "Burthorpe",
+       "White Knights, who many of Burthorpe's residents believe are taking advantage of Asgarnia's King"
+      ],
+      [
+       "Burthorpe",
+       "defend the citadel standing between Burthorpe and Trollheim against trolls"
+      ]
+     ]
+    },
+    {
+     "id": "area-warriors-guild",
+     "title": "Warriors' Guild",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Warriors' Guild.",
+     "say": [
+      "My Attack and Strength would never get me past the door here.",
+      "I could happily watch the shot put all day, for no reason at all.",
+      "Are we here for the cyclopes? Everyone says they drop defenders."
+     ],
+     "facts": [
+      [
+       "Warriors' Guild",
+       "combined Attack and Strength level of at least 130"
+      ],
+      [
+       "Warriors' Guild",
+       "Shot put room"
+      ],
+      [
+       "Warriors' Guild",
+       "kill cyclopes for defenders"
+      ]
+     ]
+    },
+    {
+     "id": "area-barbarian-village",
+     "title": "Barbarian Village",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Barbarian Village.",
+     "say": [
+      "Who buys the small helmets at Peksa's, in a village full of barbarians?",
+      "I've never seen a barbarian here wait his turn in a fight."
+     ],
+     "facts": [
+      [
+       "Barbarian Village",
+       "Peksa's Helmet Shop"
+      ],
+      [
+       "Barbarian Village",
+       "multicombat area containing many aggressive barbarians"
+      ]
+     ]
+    },
+    {
+     "id": "area-mining-guild",
+     "title": "Mining Guild",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Mining Guild.",
+     "say": [
+      "How many capes has Gadrin actually sold, do you think?",
+      "Folk stand here all day with three iron rocks in reach of one spot.",
+      "I'd love to see the amethyst down here before we go."
+     ],
+     "facts": [
+      [
+       "Mining Guild",
+       "guildmaster, Gadrin, also sells the Mining cape"
+      ],
+      [
+       "Mining Guild",
+       "three iron rocks can be mined without moving"
+      ],
+      [
+       "Mining Guild",
+       "Amethyst rock"
+      ]
+     ]
+    },
+    {
+     "id": "area-motherlode-mine",
+     "title": "Motherlode Mine",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Motherlode Mine.",
+     "say": [
+      "I'd love a look at the upper level, if we've got the nuggets for it.",
+      "I always hope someone else gets to mend the struts on the wheels.",
+      "Every rockfall down here looks like it came down a minute ago."
+     ],
+     "facts": [
+      [
+       "Motherlode Mine",
+       "upper level requiring level 57 Mining .{0,40}payment of 100 golden nuggets"
+      ],
+      [
+       "Motherlode Mine",
+       "struts that support the two large"
+      ],
+      [
+       "Motherlode Mine",
+       "rockfalls that can block passageways"
+      ]
+     ]
+    },
+    {
+     "id": "area-entrana",
+     "title": "Entrana",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Entrana.",
+     "say": [
+      "They say Saradomin first set foot right here. I'm watching where I step.",
+      "The monks still talk about the barbarians who smashed their law altar."
+     ],
+     "facts": [
+      [
+       "Entrana",
+       "Saradomin first stepped foot on Gielinor"
+      ],
+      [
+       "Entrana",
+       "barbarians invaded Entrana and destroyed the law altar"
+      ]
+     ]
+    },
+    {
+     "id": "area-god-wars",
+     "title": "God Wars Dungeon",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in the God Wars Dungeon.",
+     "say": [
+      "Someone said it was the Temple of Lost Ancients first. Bit grand, that.",
+      "I heard the Temple Knights sent their best down here, and it went badly."
+     ],
+     "facts": [
+      [
+       "God Wars Dungeon",
+       "originally known as the Temple of Lost Ancients"
+      ],
+      [
+       "God Wars Dungeon",
+       "sent a contingent of their strongest warriors to investigate"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4-kandarin",
+   "title": "Kandarin",
+   "rules": [
+    {
+     "id": "area-catherby",
+     "title": "Catherby",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Catherby.",
+     "say": [
+      "I'm told the mayor's a fish, elected to keep Councillor Catherine out.",
+      "Whoever crosses White Wolf Mountain to get here is braver than me."
+     ],
+     "facts": [
+      [
+       "Catherby",
+       "Mayor of Catherby, a fish, which was elected solely to prevent Councillor Catherine"
+      ],
+      [
+       "Catherby",
+       "White Wolf Mountain"
+      ]
+     ]
+    },
+    {
+     "id": "area-seers-camelot",
+     "title": "Seers' Village and Camelot",
+     "adds": true,
+     "want": 1,
+     "when": "When you arrive in Seers' Village or at Camelot.",
+     "say": [
+      "Is the courthouse ever busy, or do the seers just know who did it?"
+     ],
+     "facts": [
+      [
+       "Seers' Village",
+       "courthouse"
+      ]
+     ]
+    },
+    {
+     "id": "area-east-ardougne",
+     "title": "East Ardougne",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in East Ardougne.",
+     "say": [
+      "Is the zoo here sweet or sad? The penguins seem happy enough.",
+      "Somebody said Hazeel ran this place once. Don't tell the Carnilleans."
+     ],
+     "facts": [
+      [
+       "Ardougne Zoo",
+       "penguin"
+      ],
+      [
+       "East Ardougne",
+       "originally ruled by the Mahjarrat warlock Hazeel"
+      ]
+     ]
+    },
+    {
+     "id": "area-west-ardougne",
+     "title": "West Ardougne",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in West Ardougne.",
+     "say": [
+      "Folk here blame King Tyras, who isn't even around to argue.",
+      "I'd give a lot for a look under one of those Mourner masks."
+     ],
+     "facts": [
+      [
+       "West Ardougne",
+       "convinced West Ardougne's citizens to blame Tyras"
+      ],
+      [
+       "West Ardougne",
+       "Mourner"
+      ]
+     ]
+    },
+    {
+     "id": "area-yanille",
+     "title": "Yanille",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Yanille.",
+     "say": [
+      "Who pays Nightmare Zone to have bad dreams on purpose?",
+      "Is it ya-NEEL or YAN-ill? I've heard both from folk who live here."
+     ],
+     "facts": [
+      [
+       "Yanille",
+       "Nightmare Zone, just outside the eastern entrance"
+      ],
+      [
+       "Yanille",
+       "ya-NEEL"
+      ]
+     ]
+    },
+    {
+     "id": "area-castle-wars",
+     "title": "Castle Wars",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in the Castle Wars lobby.",
+     "say": [
+      "Does Lanthus ever play, or does he just swap the tickets?",
+      "Do we pick a side, or take the green portal and see where we land?"
+     ],
+     "facts": [
+      [
+       "Castle Wars",
+       "Lanthus, the manager of the minigame"
+      ],
+      [
+       "Castle Wars",
+       "green portal \\(for Guthix\\)"
+      ]
+     ]
+    },
+    {
+     "id": "area-gnome-stronghold",
+     "title": "Tree Gnome Stronghold",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in the Tree Gnome Stronghold.",
+     "say": [
+      "The gnomes call this Ta Quir Priw. I can't get my mouth round it.",
+      "Do you ever play gnomeball, or just watch them flatten each other?"
+     ],
+     "facts": [
+      [
+       "Tree Gnome Stronghold",
+       "also called Ta Quir Priw in Gnomish"
+      ],
+      [
+       "Tree Gnome Stronghold",
+       "Gnome Ball field"
+      ]
+     ]
+    },
+    {
+     "id": "area-fishing-guild",
+     "title": "Fishing Guild",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in the Fishing Guild.",
+     "say": [
+      "I'd want the Master Fisher's cape signed, at ninety-nine thousand coins.",
+      "I'm sure everyone fishes a bit better once they're inside.",
+      "Fancy the minnow platform? I like watching the little ones flick about."
+     ],
+     "facts": [
+      [
+       "Fishing Guild",
+       "Fishing cape for 99,000 coins"
+      ],
+      [
+       "Fishing Guild",
+       "inside the guild, players will receive an invisible \\+7 level"
+      ],
+      [
+       "Fishing Guild",
+       "Minnow platform"
+      ]
+     ]
+    },
+    {
+     "id": "area-barbarian-assault",
+     "title": "Barbarian Assault",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Barbarian Assault.",
+     "say": [
+      "Five of us, ten waves and the Penance Queen at the end of it.",
+      "I never expected all of this under the Barbarian Outpost.",
+      "Which role are you taking? I'd make a dreadful healer."
+     ],
+     "facts": [
+      [
+       "Barbarian Assault",
+       "team of five players must work together in different roles to battle ten waves of monsters before finally defeating the Penance Queen"
+      ],
+      [
+       "Barbarian Assault",
+       "basement of the Barbarian Outpost"
+      ],
+      [
+       "Barbarian Assault",
+       "attacker, defender, healer, and collector"
+      ]
+     ]
+    },
+    {
+     "id": "area-prifddinas",
+     "title": "Prifddinas",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Prifddinas.",
+     "say": [
+      "Eight clans, eight districts, and each one sure it matters most.",
+      "I'd love to know what the Tower of Voices says when nobody's listening."
+     ],
+     "facts": [
+      [
+       "Prifddinas",
+       "Hefin district"
+      ],
+      [
+       "Prifddinas",
+       "Tower of Voices"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4-islands",
+   "title": "Karamja and the islands",
+   "rules": [
+    {
+     "id": "area-rellekka",
+     "title": "Rellekka",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Rellekka.",
+     "say": [
+      "I've heard enough about Waterbirth to stay on the dock, thanks.",
+      "Brundt the Chieftain looks like he's never lost an argument in his life."
+     ],
+     "facts": [
+      [
+       "Rellekka",
+       "Waterbirth Island, next to a boat leading to the Rellekka docks"
+      ],
+      [
+       "Rellekka",
+       "Brundt the Chieftain"
+      ]
+     ]
+    },
+    {
+     "id": "area-miscellania",
+     "title": "Miscellania",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Miscellania.",
+     "say": [
+      "I heard Miscellania and Etceteria were at war, bridge and all.",
+      "Someone said they split from the Fremenniks long ago, and you can tell.",
+      "I like a kingdom you can walk round before lunch."
+     ],
+     "facts": [
+      [
+       "Miscellania",
+       "two kingdoms had been at war"
+      ],
+      [
+       "Miscellania",
+       "split off from the Fremennik people"
+      ]
+     ]
+    },
+    {
+     "id": "area-lunar-isle",
+     "title": "Lunar Isle",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Lunar Isle.",
+     "say": [
+      "Have you got the seal on? Nobody here will talk to us without it.",
+      "I like Birds-Eye Jack, who talks to anyone, seal or no seal."
+     ],
+     "facts": [
+      [
+       "Lunar Isle",
+       "Seal of Passage is required to interact"
+      ],
+      [
+       "Lunar Isle",
+       "except 'Birds-Eye' Jack"
+      ]
+     ]
+    },
+    {
+     "id": "area-brimhaven",
+     "title": "Brimhaven",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Brimhaven.",
+     "say": [
+      "I've never heard anyone call Scarface Pete that to his face.",
+      "Both Varrock gangs came all this way just to keep a hideout here.",
+      "I like the Shrimp and Parrot. I just don't trust the parrot."
+     ],
+     "facts": [
+      [
+       "Brimhaven",
+       "led by the wealthy Scarface Pete"
+      ],
+      [
+       "Brimhaven",
+       "outposts of two Varrockian crime gangs"
+      ],
+      [
+       "Brimhaven",
+       "The Shrimp and Parrot restaurant"
+      ]
+     ]
+    },
+    {
+     "id": "area-musa-point",
+     "title": "Musa Point",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Musa Point.",
+     "say": [
+      "I hope the bananas here are worth thirty coins from Port Sarim.",
+      "Nobody here seems to mind living right under a volcano."
+     ],
+     "facts": [
+      [
+       "Musa Point",
+       "costs 30 coins"
+      ],
+      [
+       "Musa Point",
+       "Karamja Volcano"
+      ]
+     ]
+    },
+    {
+     "id": "area-shilo-village",
+     "title": "Shilo Village",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Shilo Village.",
+     "say": [
+      "Twenty coins a go on Yohnus's furnace seems cheap in this heat.",
+      "I heard Rashiliyia went from house to house here, near the temple.",
+      "Is it the cart to Brimhaven or the long walk? My feet vote cart."
+     ],
+     "facts": [
+      [
+       "Shilo Village (location)",
+       "Yohnus charges 20 coins for each use"
+      ],
+      [
+       "Shilo Village (location)",
+       "houses of those near the temple were entered by the witch queen Rashiliyia"
+      ],
+      [
+       "Shilo Village (location)",
+       "cart system brings players between Shilo Village and Brimhaven"
+      ]
+     ]
+    },
+    {
+     "id": "area-crandor",
+     "title": "Crandor",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Crandor.",
+     "say": [
+      "Klarense said his was the last boat that could get through the reefs.",
+      "I heard folk from here made it into the Champions' Guild.",
+      "The ground's still warm in places. I try not to think about why."
+     ],
+     "facts": [
+      [
+       "Crandor",
+       "last remaining ship that can handle Crandor's reefs from Klarense"
+      ],
+      [
+       "Crandor",
+       "earning their place in the Champions' Guild"
+      ],
+      [
+       "Crandor",
+       "small volcanic island"
+      ]
+     ]
+    },
+    {
+     "id": "area-mor-ul-rek",
+     "title": "Mor Ul Rek",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Mor Ul Rek.",
+     "say": [
+      "I keep reaching for coins, and everything here wants Tokkul.",
+      "Someone told me the name means old, ring, young. I like that."
+     ],
+     "facts": [
+      [
+       "Mor Ul Rek",
+       "uses the currency of Tokkul"
+      ],
+      [
+       "Mor Ul Rek",
+       "mor, ul, and rek are translated as old/retired, circle/ring and young/youth"
+      ]
+     ]
+    },
+    {
+     "id": "area-ape-atoll",
+     "title": "Ape Atoll",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Ape Atoll.",
+     "say": [
+      "King Awowogei sits in that palace and lets the guards do the shouting.",
+      "I'd rather not see the inside of the prison in Marim.",
+      "Have we got a greegree, or are we doing this the hard way?"
+     ],
+     "facts": [
+      [
+       "Ape Atoll",
+       "under the rule of King Awowogei"
+      ],
+      [
+       "Ape Atoll",
+       "sent to the prison in Marim"
+      ],
+      [
+       "Ape Atoll",
+       "form of a monkey using a greegree"
+      ]
+     ]
+    },
+    {
+     "id": "area-pest-control",
+     "title": "Void Knights' Outpost",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in the Void Knights' Outpost.",
+     "say": [
+      "I'd prefer coins to commendation points, honestly.",
+      "Novice, Intermediate or Veteran? I'd pick the quietest boat."
+     ],
+     "facts": [
+      [
+       "Pest Control",
+       "commendation points"
+      ],
+      [
+       "Pest Control",
+       "Novice, Intermediate and Veteran"
+      ]
+     ]
+    },
+    {
+     "id": "area-fossil-island",
+     "title": "Fossil Island",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Fossil Island.",
+     "say": [
+      "I still don't know what a numulite is, and everything here costs them.",
+      "The House on the Hill gives me the shivers every time I look up.",
+      "I'd like to know what they feed mushrooms to get them this tall."
+     ],
+     "facts": [
+      [
+       "Fossil Island",
+       "currency called Numulite"
+      ],
+      [
+       "Fossil Island",
+       "House on the Hill"
+      ],
+      [
+       "Fossil Island",
+       "Mushroom Forest"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4-east",
+   "title": "Desert, Morytania and below",
+   "rules": [
+    {
+     "id": "area-al-kharid",
+     "title": "Al Kharid",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Al Kharid.",
+     "say": [
+      "Ellis tans hides all day in this heat. I'd be a puddle by noon.",
+      "Have you ever once seen the Emir at his own arena?"
+     ],
+     "facts": [
+      [
+       "Al Kharid",
+       "tanner, Ellis"
+      ],
+      [
+       "Al Kharid",
+       "Emir's Arena"
+      ]
+     ]
+    },
+    {
+     "id": "area-sophanem",
+     "title": "Sophanem",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Sophanem.",
+     "say": [
+      "I heard Simon Templeton robs these tombs. He'd call it collecting.",
+      "Menaphos is right next door and still shut, which feels like a tease.",
+      "Icthlarin looks after the dead here. I hope he isn't counting us yet."
+     ],
+     "facts": [
+      [
+       "Sophanem",
+       "graverobbers such as Simon Templeton"
+      ],
+      [
+       "Sophanem",
+       "connected to the capital Menaphos, although it cannot currently be entered"
+      ],
+      [
+       "Sophanem",
+       "worshipping Icthlarin"
+      ]
+     ]
+    },
+    {
+     "id": "area-canifis",
+     "title": "Canifis",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Canifis.",
+     "say": [
+      "Who names a pub the Hair of the Dog in a town of werewolves?",
+      "Somebody here is always whispering about the Myreque. I don't ask."
+     ],
+     "facts": [
+      [
+       "Canifis",
+       "Hair of the Dog pub"
+      ],
+      [
+       "Canifis",
+       "Myreque storyline"
+      ]
+     ]
+    },
+    {
+     "id": "area-barrows",
+     "title": "Barrows",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in the Barrows.",
+     "say": [
+      "Which mound first? I always hope it's not Dharok's.",
+      "Living out here, I'd keep my doors shut like the folk in Mort'ton."
+     ],
+     "facts": [
+      [
+       "Barrows",
+       "Dharok the Wretched"
+      ],
+      [
+       "Barrows",
+       "six burial mounds east of Mort'ton"
+      ]
+     ]
+    },
+    {
+     "id": "area-port-phasmatys",
+     "title": "Port Phasmatys",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Port Phasmatys.",
+     "say": [
+      "The ghosts won't talk about the vampyres who emptied this town.",
+      "I can't understand a word anyone says here without that amulet."
+     ],
+     "facts": [
+      [
+       "Port Phasmatys",
+       "decimated by vampyres"
+      ],
+      [
+       "Port Phasmatys",
+       "ghostspeak amulet"
+      ]
+     ]
+    },
+    {
+     "id": "area-zanaris",
+     "title": "Zanaris",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in Zanaris.",
+     "say": [
+      "The way in is a shed in Lumbridge Swamp. I still can't get over that.",
+      "Who buys a dragon longsword at a fairy market? Apart from you, maybe."
+     ],
+     "facts": [
+      [
+       "Zanaris",
+       "shed in Lumbridge Swamp"
+      ],
+      [
+       "Zanaris",
+       "marketplace to buy a dragon longsword"
+      ]
+     ]
+    },
+    {
+     "id": "area-keldagrim",
+     "title": "Keldagrim",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Keldagrim.",
+     "say": [
+      "Rich west or poor east today? The river decides everything here.",
+      "I can feel the Blast Furnace in my teeth from here.",
+      "I want to ride the train to Dorgesh-Kaan one day and see a goblin city."
+     ],
+     "facts": [
+      [
+       "Keldagrim",
+       "rich Keldagrim-West and the poorer Keldagrim-East"
+      ],
+      [
+       "Keldagrim",
+       "home of the Blast Furnace"
+      ],
+      [
+       "Keldagrim",
+       "Dorgesh-Kaan.Keldagrim train system"
+      ]
+     ]
+    },
+    {
+     "id": "area-ferox-enclave",
+     "title": "Ferox Enclave",
+     "adds": true,
+     "want": 1,
+     "when": "When you arrive in Ferox Enclave.",
+     "say": [
+      "Someone said Ferox was a Zamorakian once, before all this peace."
+     ],
+     "facts": [
+      [
+       "Ferox Enclave",
+       "Ferox, a former Zamorakian acolyte"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4-kourend",
+   "title": "Great Kourend",
+   "rules": [
+    {
+     "id": "area-arceuus",
+     "title": "Arceuus",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Arceuus.",
+     "say": [
+      "Folk here leave their bodies to live forever, apparently. I'll keep mine.",
+      "Does Lord Trobin ever blink, do you think?",
+      "My arms ache just looking at the dense runestone mine."
+     ],
+     "facts": [
+      [
+       "Arceuus",
+       "achieve immortality by moving their soul from their mortal body"
+      ],
+      [
+       "Arceuus",
+       "Led by Lord Trobin Arceuus"
+      ],
+      [
+       "Arceuus",
+       "Dense runestone mine"
+      ]
+     ]
+    },
+    {
+     "id": "area-hosidius",
+     "title": "Hosidius",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Hosidius.",
+     "say": [
+      "Lord Pandur feeds the whole Shayzien Army from these fields, I heard.",
+      "Most folk here pray to Saradomin. Zamorakians get a funny look.",
+      "I'd happily take a job tasting at the Mess."
+     ],
+     "facts": [
+      [
+       "Hosidius",
+       "Lord Pandur Hosidius.{0,300}soldiers of the Shayzien Army"
+      ],
+      [
+       "Hosidius",
+       "Most people in Hosidius worship Saradomin, though a few also worship Zamorak, although as with most other human settlements, they are looked down upon"
+      ],
+      [
+       "Hosidius",
+       "===Mess==="
+      ]
+     ]
+    },
+    {
+     "id": "area-shayzien",
+     "title": "Shayzien",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Shayzien.",
+     "say": [
+      "I'd hate to be late for anything with Lord Shiro in charge.",
+      "Camorra Shayzien founded this place two thousand years ago, they say.",
+      "I like to read the names in the Graveyard of Heroes when we pass."
+     ],
+     "facts": [
+      [
+       "Shayzien",
+       "Led by Lord Shiro Shayzien"
+      ],
+      [
+       "Shayzien",
+       "founded by the legendary heroine Camorra Shayzien during the Dragonkin Conflicts 2,000 years ago"
+      ],
+      [
+       "Shayzien",
+       "Graveyard of Heroes"
+      ]
+     ]
+    },
+    {
+     "id": "area-lovakengj",
+     "title": "Lovakengj",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Lovakengj.",
+     "say": [
+      "Lady Vulcana keeps the whole Shayzien Army in armour.",
+      "They blast the rock with dynamite here. I'd rather stand behind you.",
+      "Only dwarves live here, someone told me. I've never felt so tall."
+     ],
+     "facts": [
+      [
+       "Lovakengj",
+       "Lady Vulcana Lovakengj.{0,200}providing military equipment for the Shayzien Army"
+      ],
+      [
+       "Lovakengj",
+       "blasting rocks with dynamite"
+      ],
+      [
+       "Lovakengj",
+       "exclusively inhabited by dwarves"
+      ]
+     ]
+    },
+    {
+     "id": "area-piscarilius",
+     "title": "Port Piscarilius",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in Port Piscarilius.",
+     "say": [
+      "Lady Shauna's guards look the other way here, or so I hear.",
+      "Everyone says Captain Khaled steals from the houses up the hill.",
+      "Do they let visitors have a go on the fishing cranes?"
+     ],
+     "facts": [
+      [
+       "Port Piscarilius",
+       "political corruption within the Piscarilius authorities"
+      ],
+      [
+       "Port Piscarilius",
+       "Captain Khaled to steal artefacts from houses in the residential district"
+      ],
+      [
+       "Port Piscarilius",
+       "Fishing Cranes"
+      ]
+     ]
+    },
+    {
+     "id": "area-catacombs",
+     "title": "Catacombs of Kourend",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in the Catacombs of Kourend.",
+     "say": [
+      "Skotizo dug all of this, I heard. Imagine being one of his helpers.",
+      "I'd never have looked under King Rada's statue for the way in.",
+      "Where do all these vines come up? I've lost my bearings already."
+     ],
+     "facts": [
+      [
+       "Catacombs of Kourend",
+       "Catacombs of Kourend were created by Skotizo"
+      ],
+      [
+       "Catacombs of Kourend",
+       "investigating the statue of King Rada I"
+      ],
+      [
+       "Catacombs of Kourend",
+       "climbing up the vines"
+      ]
+     ]
+    },
+    {
+     "id": "area-wintertodt",
+     "title": "Wintertodt camp",
+     "adds": true,
+     "want": 2,
+     "when": "When you arrive in the Wintertodt camp.",
+     "say": [
+      "The Doors of Dinh are all that's holding it back. I'd like them thicker.",
+      "Did you pack warm clothes? I've only got this coat and some hope."
+     ],
+     "facts": [
+      [
+       "Wintertodt",
+       "imprisoned behind the Doors of Dinh"
+      ],
+      [
+       "Wintertodt",
+       "Warm clothing"
+      ]
+     ]
+    },
+    {
+     "id": "area-woodcutting-guild",
+     "title": "Woodcutting Guild",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in the Woodcutting Guild.",
+     "say": [
+      "The ents in the cavern give me the creeps. Trees shouldn't walk.",
+      "Has Perry ever chopped anything, or does he just sell the axes?",
+      "There's a sawmill right here, and nobody's made me a chair yet."
+     ],
+     "facts": [
+      [
+       "Woodcutting Guild",
+       "Ent cavern"
+      ],
+      [
+       "Woodcutting Guild",
+       "Perry's Chop-chop Shop"
+      ],
+      [
+       "Woodcutting Guild",
+       "===Sawmill==="
+      ]
+     ]
+    },
+    {
+     "id": "area-farming-guild",
+     "title": "Farming Guild",
+     "adds": true,
+     "want": 3,
+     "when": "When you arrive in the Farming Guild.",
+     "say": [
+      "Jane started this with a few Hosidius farmers, I heard. It shows.",
+      "Is the Hespori growing yet? I don't trust a plant that fights back.",
+      "It's as warm as a kitchen under all this glass."
+     ],
+     "facts": [
+      [
+       "Farming Guild",
+       "founded by Jane, the guildmaster, along with other fellow Hosidius farmers"
+      ],
+      [
+       "Farming Guild",
+       "Hespori"
+      ],
+      [
+       "Farming Guild",
+       "large greenhouse"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

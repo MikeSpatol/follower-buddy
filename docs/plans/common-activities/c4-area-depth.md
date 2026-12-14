@@ -1,5 +1,8 @@
 # C4 Deeper area lines
 
+**Status:** parked for a later release (D43). Lines approved (D42) and built on
+branch `feat/area-depth`; not in this release.
+
 **Now:** 55 main area rules hold 156 lines. 48 of them have only 2 or 3 lines
 and can come back every 30 minutes. (The busy towns already have 4 to 6.)
 
