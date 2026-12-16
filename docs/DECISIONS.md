@@ -213,3 +213,7 @@
   `ShadowedRulesTest.aBossFightHasOneCheerNotTwo` now holds 90 s between
   cheers. The wear shrink itself is unchanged and can do the same to other
   busy rules.
+- D49 2026-12-15: Release sessions accepted as they are (Mike: "Good enough,
+  move on"): combat baseline at the 45 s cheer, idle away from the keys, no
+  clean step 5 pass and no at-the-keys idle session. Next: the 1.5.5 version
+  bump, release notes and Hub PR text.
