@@ -499,3 +499,25 @@ area 1%. Idle-chatter dealt 23 variants over 31 firings, mean repeat distance
 on the same seeds, so the new lines don't reach this driver: it never meets a
 named boss or walks into a new place. They need real play to measure. The drop
 from 250 an hour at 508 rules came earlier and is not explained here.
+
+## Transcript baselines before 1.5.5, 2026-12-15
+
+Two sessions on the full build at Minimal chattiness (45 s gap), read with
+`tools/transcript.py`. These replace the 2026-08-10 table as the baseline to
+beat.
+
+| | Combat, 16:20 to 17:48 (89 min) | Idle, player away, 18:25 to 18:41 (16 min) |
+|---|---|---|
+| Lines said | 110 (74 an hour) | 2 (7.5 an hour) |
+| Held back | 118: gap 77, busy 18, relax 15 | 14, all unattended |
+| Lines repeated within a dozen | 24 (23 of them `combat-cheer-boss`) | 0 |
+| Speech by group | combat 54%, health 28%, idle 5% | souvenir 1, idle 1 |
+
+The combat session is mostly one boss fight in region 6556, 16:35 to 17:11,
+with the boss cheer still at a 45 s cooldown. Only 7 of its 12 lines were in
+play, the other 5 standing aside as worn (D48). The cooldown is now 90 s, which
+a probe on the real picker puts at about 3 repeats for the same fight instead
+of 14. `low-prayer` was said 29 times in it. The idle session is the player
+away from the keys with the follower parked: after `gone-away` everything was
+held as unattended, which is the damper working. An idle session at the keys
+was not recorded.
