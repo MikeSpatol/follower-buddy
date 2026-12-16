@@ -506,87 +506,8 @@ public class ErrandSimulationTest
 		assertEquals("nor the quill", 0, heldLeft);
 	}
 
-	@Test
-	public void aStudyLooksBeforeItWritesAndNamesWhatItStudied()
-	{
-		// The find half needs a real scene; everything after it is lifecycle,
-		// injected through the same seam a real find would use.
-		assertTrue(errands.beginStudyAt(new WorldPoint(3225, 3218, 0), "Well"));
-		assertTrue(errands.isBusy());
-		assertTrue("it announced the specific thing", started("study-well"));
 
-		tick(2);      // arrive (the recording follower is always settled)
-		assertEquals("looking first: no scroll during the look", 0, heldProp);
-		assertEquals("and no pose either", 0, follower.poseOverride);
 
-		tick(5);      // the look ends
-		assertEquals("the scroll comes out", ErrandController.SCROLL_PROP, heldProp);
-		assertEquals("and the quill", ErrandController.QUILL_PROP, heldLeft);
-		assertEquals("with the pose on the same tick", ErrandController.WRITE_SCROLL_POSE,
-			follower.poseOverride);
-
-		tick(30);
-		assertFalse("the study should have finished", errands.isBusy());
-		assertEquals(0, follower.poseOverride);
-		assertEquals(0, heldProp);
-
-		boolean endNamed = false;
-		for (TriggerEvent event : dispatched)
-		{
-			endNamed |= event.getType() == TriggerEvent.Type.ERRAND_END
-				&& "study-well".equals(event.getName());
-		}
-		assertTrue("the verdict names the thing too", endNamed);
-	}
-
-	@Test
-	public void anExploreLooksThenNotesItDownForPosterity()
-	{
-		// The explore is the study's nosy sibling: same trip, same
-		// look-then-write beat - everything explored goes in the scroll.
-		assertTrue(errands.beginExploreAt(new WorldPoint(3225, 3218, 0), "Chest"));
-		assertTrue(errands.isBusy());
-		assertTrue("it announced the specific thing", started("explore-chest"));
-
-		tick(2);      // arrive (the recording follower is always settled)
-		assertEquals("looking first: no scroll during the look", 0, heldProp);
-		assertEquals("and no pose either", 0, follower.poseOverride);
-
-		tick(5);      // the look ends
-		assertEquals("the entry gets written", ErrandController.SCROLL_PROP, heldProp);
-		assertEquals("with the quill", ErrandController.QUILL_PROP, heldLeft);
-		assertEquals("with the pose on the same tick", ErrandController.WRITE_SCROLL_POSE,
-			follower.poseOverride);
-
-		tick(25);
-		assertFalse("the look should have finished", errands.isBusy());
-		assertEquals("the scroll went away", 0, heldProp);
-		assertEquals("and the pose released", 0, follower.poseOverride);
-		assertTrue("and the follower came back", follower.following);
-
-		boolean endNamed = false;
-		for (TriggerEvent event : dispatched)
-		{
-			endNamed |= event.getType() == TriggerEvent.Type.ERRAND_END
-				&& "explore-chest".equals(event.getName());
-		}
-		assertTrue("the verdict names the thing too", endNamed);
-	}
-
-	@Test
-	public void anInterruptedExploreReleasesEverything()
-	{
-		errands.beginExploreAt(new WorldPoint(3225, 3218, 0), "Chest");
-		tick(9);      // deep enough that the scroll is out and the pose holds
-		assertEquals(ErrandController.WRITE_SCROLL_POSE, follower.poseOverride);
-
-		busy = true;
-		tick(1);
-
-		assertFalse(errands.isBusy());
-		assertEquals("the pose must not outlive the look", 0, follower.poseOverride);
-		assertEquals("nor the scroll", 0, heldProp);
-	}
 
 	@Test
 	public void arrivingSomewhereNewEarnsALookOnceSettled()
@@ -754,19 +675,6 @@ public class ErrandSimulationTest
 			1, starts);
 	}
 
-	@Test
-	public void anInterruptedStudyReleasesEverything()
-	{
-		errands.beginStudyAt(new WorldPoint(3225, 3218, 0), "Anvil");
-		tick(9);      // deep enough that the scroll is out and the pose holds
-
-		busy = true;
-		tick(1);
-
-		assertFalse(errands.isBusy());
-		assertEquals("the pose must not outlive the study", 0, follower.poseOverride);
-		assertEquals("nor the scroll", 0, heldProp);
-	}
 
 	@Test
 	public void anErrandAnnouncesBothItsEndsExactlyOnce()

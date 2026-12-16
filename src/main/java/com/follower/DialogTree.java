@@ -90,7 +90,7 @@ class DialogTree
 		List<String> found = new ArrayList<>();
 		if (id == null || id.trim().isEmpty())
 		{
-			found.add("a tree with no id");
+			found.add(Resources.text("dialogTreeATreeWith"));
 			return found;
 		}
 		if (nodes == null || nodes.isEmpty())

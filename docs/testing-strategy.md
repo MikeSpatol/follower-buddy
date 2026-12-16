@@ -154,9 +154,13 @@ a force-path, so none of it waits on luck:
    scroll out, verdict line, return.
 4. `::follower errand study` and one of bank/altar/fire: trip out and back,
    nothing left posed or held.
-5. Right-click Stay, walk out of sight, come back: the post is acknowledged
-   and the reunion noticed. Relog while it stays: it comes back parked,
-   since Stay is saved. Follow releases it.
+5. Right-click Stay, walk 15 to 30 tiles away, come back: the post is
+   acknowledged and the reunion noticed. Not out of sight: past 40 tiles the
+   stay leash snaps it back to you by design, and a long draw distance keeps
+   it in view past that. Give Stay and the return a quiet minute each: both
+   lines have one chance and the pause after any line drops them (45 s at
+   Minimal chattiness, the login greeting included). Relog while it stays: it
+   comes back parked, since Stay is saved. Follow releases it.
 6. Open a bank, close it, linger: the breather is possible (chance-gated -
    absence is not failure, but a line here is a pass).
 7. Side panel, Memory...: the window reads true against the session; the

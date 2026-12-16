@@ -117,117 +117,6 @@ public interface FollowerConfig extends Config
 	 * ::follower gfx <id> set keeps one straight away.
 	 */
 
-	@ConfigItem(
-		keyName = "spectateShieldAnimation",
-		name = "Shield summon animation",
-		description = "Animation as the shield goes up. 0 for none.",
-		section = shieldSection,
-		position = 5
-	)
-	default int spectateShieldAnimation()
-	{
-		return 1162;
-	}
-
-	@ConfigItem(
-		keyName = "spectateShieldGraphic",
-		name = "Shield summon graphic",
-		description = "Graphic laid over the summon. 0 for none.",
-		section = shieldSection,
-		position = 6
-	)
-	default int spectateShieldGraphic()
-	{
-		// The dragon harpoon special's swirl, captured with ::follower watch.
-		return 246;
-	}
-
-	@ConfigItem(
-		keyName = "spectateShieldChannelStart",
-		name = "Channel start animation",
-		description = "Played once as the follower settles into the channel. 0 for none.",
-		section = shieldSection,
-		position = 7
-	)
-	default int spectateShieldChannelStart()
-	{
-		// None, deliberately. HUMAN_PRAY (645) was here and produced a visible
-		// kneel, stand, kneel: it is a one-shot that ends upright, so the
-		// looping pose then had to kneel all over again.
-		//
-		// The loop does not need help. HUMAN_PRAY_LOOP carries frameStep 5,
-		// meaning frames 0-4 play once and only 5-8 repeat - the descent is
-		// built into it. Set an id here only for a pose that lacks its own.
-		return 0;
-	}
-
-	@ConfigItem(
-		keyName = "spectateShieldChannelEnd",
-		name = "Channel end animation",
-		description = "Played as the channel ends, before the finishing cast. 0 for none.",
-		section = shieldSection,
-		position = 10
-	)
-	default int spectateShieldChannelEnd()
-	{
-		// AnimationID.HUMAN_GETUP, 0.40s - back on its feet.
-		return 534;
-	}
-
-	@ConfigItem(
-		keyName = "spectateShieldChannelAnimation",
-		name = "Shield channel animation",
-		description = "Looping pose held after the summon while the fight lasts. Pick one that reads as effort. 0 for none.",
-		section = shieldSection,
-		position = 8
-	)
-	default int spectateShieldChannelAnimation()
-	{
-		// AnimationID.HUMAN_PRAY_LOOP, and it genuinely loops: frameStep 5,
-		// meaning the cache says it wraps back to frame 5 rather than ending.
-		// That is the distinction worth having for a channel - the previous
-		// choice, SITTING_READY, carried frameStep -1 and was never authored to
-		// repeat at all.
-		return 179;
-	}
-
-	@ConfigItem(
-		keyName = "spectateShieldChannelGraphic",
-		name = "Shield channel graphic",
-		description = "Renewed every second or so while channelling, as a loop shows no particles. 0 for none.",
-		section = shieldSection,
-		position = 9
-	)
-	default int spectateShieldChannelGraphic()
-	{
-		return 246;
-	}
-
-	@ConfigItem(
-		keyName = "spectateShieldEndAnimation",
-		name = "Shield finish animation",
-		description = "Played as the fight ends; the follower waits for it before walking back. 0 for none.",
-		section = shieldSection,
-		position = 11
-	)
-	default int spectateShieldEndAnimation()
-	{
-		// The same cast as the summon, for now: the spell is released the way
-		// it was raised.
-		return 1162;
-	}
-
-	@ConfigItem(
-		keyName = "spectateShieldEndGraphic",
-		name = "Shield finish graphic",
-		description = "Graphic as the spell is completed. 0 for none.",
-		section = shieldSection,
-		position = 12
-	)
-	default int spectateShieldEndGraphic()
-	{
-		return 246;
-	}
 
 
 	@RequiredArgsConstructor
@@ -247,7 +136,6 @@ public interface FollowerConfig extends Config
 		/** Ticks between errands at this pace, before the schedule's 60%..140%. */
 		final int ticks;
 
-		@Override
 		public String toString()
 		{
 			return label;
@@ -326,41 +214,6 @@ public interface FollowerConfig extends Config
 		return 15;
 	}
 
-	@ConfigItem(
-		keyName = "spawnAnimation",
-		name = "Arrival animation",
-		description = "Animation as it arrives. Default 715, the teleport arrival. Comma-separate to chain clips; 0 for none.",
-		section = shieldSection,
-		position = 1
-	)
-	default String spawnAnimation()
-	{
-		return "715";
-	}
-
-	@ConfigItem(
-		keyName = "spawnGraphic",
-		name = "Arrival graphic",
-		description = "Effect drawn as it arrives. Default 1299 goes with animation 715. Blank or 0 for none.",
-		section = shieldSection,
-		position = 2
-	)
-	default String spawnGraphic()
-	{
-		return "1299";
-	}
-
-	@ConfigItem(
-		keyName = "spawnGraphicHeight",
-		name = "Arrival graphic height",
-		description = "How high up the follower the arrival effect is drawn. 92 wraps the body; 0 draws it at the feet.",
-		section = shieldSection,
-		position = 3
-	)
-	default int spawnGraphicHeight()
-	{
-		return 92;
-	}
 
 	@ConfigItem(
 		keyName = "hideInPvp",
@@ -964,25 +817,6 @@ public interface FollowerConfig extends Config
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "restAnimation",
-		name = "Rest pose",
-		description = "Animation held while it sits; 0 and it never sits. Default 10061 is the game's sit emote.",
-		section = shieldSection,
-		position = 0
-	)
-	default int restAnimation()
-	{
-		// The game's own sit emote, captured off a player performing it with
-		// ::follower scan rather than guessed from the constant list. It is
-		// rigged for a player by construction, which is the one thing the cache
-		// can never tell you - and what sank WINTERTODT_RESTING (headless) and
-		// HUMAN_SITTING_CHAIR (turned on the spot) before it.
-		//
-		// frameStep 8: frames 0-7 are the sit-down, 8-16 the held loop, so one
-		// id covers settling AND holding. Same shape as the prayer channel.
-		return 10061;
-	}
 
 	// Which outfit profile the follower is wearing; managed by the panel
 	@ConfigItem(
@@ -1123,27 +957,16 @@ public interface FollowerConfig extends Config
 		return "";
 	}
 
+	// The sentences the player muted, one template per line; managed by the plugin
 	@ConfigItem(
-		keyName = "reachAnimation",
-		name = "Reaching for something",
-		description = "Animation as it takes out one thing, like a borrowed tool. Default 827; 0 for none.",
-		section = shieldSection,
-		position = 13
+		keyName = "mutedLines",
+		name = "Muted lines",
+		description = "Sentences the follower will not say again",
+		hidden = true
 	)
-	default String reachAnimation()
-	{
-		return "827";
-	}
-
-	@ConfigItem(
-		keyName = "disabledGroups",
-		name = "Silence groups or rule ids by name",
-		description = "Comma-separated group names (shown in brackets on the toggles) or rule ids to silence.",
-		section = groupsSection,
-		position = 13
-	)
-	default String disabledGroups()
+	default String mutedLines()
 	{
 		return "";
 	}
+
 }

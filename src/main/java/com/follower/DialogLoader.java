@@ -57,7 +57,6 @@ class DialogLoader extends MergingLoader<DialogLoader.DialogFile>
 	 * goes unless the player had already changed it, and a node they have
 	 * rewritten is theirs.
 	 */
-	@Override
 	void merge(JsonObject bundled, JsonObject ours, JsonObject base) throws IOException
 	{
 		var mine = byId(array(ours, "trees"));
@@ -85,7 +84,6 @@ class DialogLoader extends MergingLoader<DialogLoader.DialogFile>
 	}
 
 	/** For a file that never merged, the trees 1.4.0 wrote; null only if even that cannot be read. */
-	@Override
 	JsonObject unrecordedBase(JsonObject ours)
 	{
 		return Files.exists(baseFile) ? null : resource(UNRECORDED_BASE);
@@ -197,20 +195,17 @@ class DialogLoader extends MergingLoader<DialogLoader.DialogFile>
 		return new ArrayList<>(trees.values());
 	}
 
-	@Override
 	int size()
 	{
 		return trees.size();
 	}
 
-	@Override
 	void unreadable(List<String> problems)
 	{
 		errors = problems;
 		status = "read error";
 	}
 
-	@Override
 	void load(DialogFile parsed, List<String> problems)
 	{
 		if (parsed.version != SUPPORTED_VERSION)

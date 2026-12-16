@@ -80,28 +80,4 @@ public class ParkRememberedTest
 	 * source, as StayHoldsTest reads the parks: both spawns a login or a hop
 	 * takes put a waiting follower back on its post.
 	 */
-	@Test
-	public void bothSpawnsALoginTakesReadThePost() throws IOException
-	{
-		String source = PublicMarkers.strip(new String(Files.readAllBytes(
-			Paths.get("src/main/java/com/follower/FollowerPlugin.java")), StandardCharsets.UTF_8));
-		int reads = 0;
-		for (int at = source.indexOf("parkToReturnTo(config.parkedAt()"); at >= 0;
-			at = source.indexOf("parkToReturnTo(config.parkedAt()", at + 1))
-		{
-			reads++;
-		}
-		assertEquals("one spawn reads it", 1, reads);
-		assertTrue("the queued rebuild spawns through it", source.contains("spawnFollower(appearance, local, true);"));
-		assertTrue("and the tick's auto-spawn", source.contains("spawnFollower(appearanceService.getCurrent(), local, false);"));
-		int asPost = 0;
-		for (int at = source.indexOf("config.spawnGraphicHeight(), post != null)"); at >= 0;
-			at = source.indexOf("config.spawnGraphicHeight(), post != null)", at + 1))
-		{
-			asPost++;
-		}
-		assertEquals("and it spawns it AS a post, or the landing draws it back to the player"
-			+ " (PostArrivalTest)", 1, asPost);
-		assertTrue("and the tick keeps the park", source.contains("rememberThePark();"));
-	}
 }

@@ -287,9 +287,8 @@ class SpectateController
 		// Stand, then cast: it gets to its feet before releasing the spell, so
 		// the sequence closes the way it opened.
 		if (wasCasting && castChain(
-			new int[]{channelEnd(config.spectateShieldChannelAnimation(), config.spectateShieldChannelEnd()),
-				config.spectateShieldEndAnimation()},
-			new int[]{config.spectateShieldEndGraphic(), config.spectateShieldEndGraphic()}))
+			new int[]{channelEnd(179, 534), 1162},
+			new int[]{246, 246}))
 			// The weapon stays away until the closing cast has played: taking
 			// it back rebuilds the model, and a rebuild would cut the animation
 			// off mid-flourish.
@@ -536,8 +535,8 @@ class SpectateController
 				// cast covers the rebuild, rather than when the kneel starts.
 				disarm.accept(true);
 				if (castChain(
-					new int[]{config.spectateShieldAnimation(), config.spectateShieldChannelStart()},
-					new int[]{config.spectateShieldGraphic(), config.spectateShieldGraphic()}))
+					new int[]{1162, 0},
+					new int[]{246, 246}))
 					shield = Shield.SUMMONING;
 				else
 					startChannel();
@@ -557,7 +556,7 @@ class SpectateController
 				{
 					ticksSinceShield = 0;
 					var renew =
-						spotAnims.get(config.spectateShieldChannelGraphic());
+						spotAnims.get(246);
 					if (renew != null)
 						follower.playSpotAnim(renew);
 				}
@@ -574,7 +573,7 @@ class SpectateController
 	 */
 	void startChannel()
 	{
-		int channel = config.spectateShieldChannelAnimation();
+		int channel = 179;
 		if (channel > 0)
 			follower.setPoseOverride(channel);
 		shield = Shield.CHANNELLING;

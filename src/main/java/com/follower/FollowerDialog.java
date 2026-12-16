@@ -117,48 +117,11 @@ class FollowerDialog extends Overlay
 		 * inside these runnables, so the only honest way to enumerate them is
 		 * to run them against a recording consumer.
 		 */
-		void runFinish()
-		{
-			if (onFinish != null)
-				onFinish.run();
-		}
 
-		/** The pages this node speaks, and the labels of any choices it offers. */
-		List<String> getLines()
-		{
-			List<String> lines = new ArrayList<>(
-				Arrays.asList(pages));
-			lines.addAll(Arrays.asList(optionText));
-			return lines;
-		}
 
-		/** Every node id this one can lead to, by continuing or by choice. */
-		List<String> getTargets()
-		{
-			List<String> found = new ArrayList<>(
-				Arrays.asList(optionNext));
-			if (next != null)
-				found.add(next);
-			return found;
-		}
 
-		/** The choice labels, in the order they are offered. */
-		List<String> getOptionLabels()
-		{
-			return Arrays.asList(optionText);
-		}
 
-		/** Where each choice leads, parallel to {@link #getOptionLabels()}. */
-		List<String> getOptionTargets()
-		{
-			return Arrays.asList(optionNext);
-		}
 
-		/** The pages only, without the choice labels. */
-		List<String> getPages()
-		{
-			return Arrays.asList(dynamicPages != null ? dynamicPages.get() : pages);
-		}
 
 		/** Offer choices once the pages are done; pairs of label and target id. */
 		Node choices(String... labelThenTarget)
@@ -513,7 +476,6 @@ class FollowerDialog extends Overlay
 
 	final MouseAdapter clickAdapter = new MouseAdapter()
 	{
-		@Override
 		public MouseEvent mousePressed(MouseEvent event)
 		{
 			// Left button only: a right-click opens a menu without committing to
@@ -573,7 +535,6 @@ class FollowerDialog extends Overlay
 		/** Whether the key just pressed was ours, so the character it types is too. */
 		boolean swallowTyped;
 
-		@Override
 		public void keyTyped(KeyEvent e)
 		{
 			if (swallowTyped)
@@ -583,12 +544,10 @@ class FollowerDialog extends Overlay
 			}
 		}
 
-		@Override
 		public void keyReleased(KeyEvent e)
 		{
 		}
 
-		@Override
 		public void keyPressed(KeyEvent e)
 		{
 			swallowTyped = false;
@@ -697,36 +656,10 @@ class FollowerDialog extends Overlay
 	 * moment the answer is delivered at. These touch the same fields and the
 	 * same {@link #latch} and {@link #close} the real path does.
 	 */
-	void openForTest(Map<String, Node> conversation)
-	{
-		script = conversation;
-		open = true;
-		pendingFinish = null;
-	}
 
-	void reachForTest(String nodeId)
-	{
-		latch(script.get(nodeId));
-	}
 
-	/** Shows a node's first page, as goTo does without the facing and the chathead. */
-	void showForTest(String nodeId)
-	{
-		node = script.get(nodeId);
-		pages = node.pages;
-		page = 0;
-	}
 
-	int pageForTest()
-	{
-		return page;
-	}
 
-	/** The option whose tick is in flight, or -1. */
-	int optionInFlightForTest()
-	{
-		return pendingAction == null ? -1 : pendingOptionIndex;
-	}
 
 	void close()
 	{
@@ -1020,7 +953,7 @@ class FollowerDialog extends Overlay
 
 		int[] pose = {talkFrame, headTurn(), headPitch, headZoom, headWidth(), headHeight(), originY()};
 		if (lastFace != null && lastFaceBase == chatheadBase && lastFaceAnimation == talkAnimation
-			&& Arrays.equals(pose, lastFacePose))
+			&& java.util.Arrays.equals(pose, lastFacePose))
 			return lastFace;
 		var posed = client.applyTransformations(
 			chatheadBase, talkAnimation, talkFrame, null, 0);
@@ -1039,7 +972,6 @@ class FollowerDialog extends Overlay
 		return local == null || local.getName() == null ? "You" : local.getName();
 	}
 
-	@Override
 	public Dimension render(Graphics2D graphics)
 	{
 		if (!open || node == null)

@@ -182,8 +182,8 @@ class SkillingController
 	/** Out of runes: a think, and not again for half a minute. */
 	static final int RUNES_COOLDOWN_TICKS = 50;
 
-	static final String TASK_DONE_MESSAGE = "return to a slayer master";
-	static final String[] NEW_TASK_MESSAGES = {"new task is to kill", "now assigned to"};
+	static final String TASK_DONE_MESSAGE = Resources.text("skillingControllerReturnToA");
+	static final String[] NEW_TASK_MESSAGES = {Resources.text("skillingControllerNewTaskIs"), "now assigned to"};
 
 	/** The skills worked with nothing in the world to click; a drop opens them. */
 	static final Set<Skill> STANDING_SKILLS = new HashSet<>(Arrays.asList(

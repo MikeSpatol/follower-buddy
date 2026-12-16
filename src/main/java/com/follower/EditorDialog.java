@@ -62,7 +62,6 @@ abstract class EditorDialog extends JDialog
 		setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
 		addWindowListener(new java.awt.event.WindowAdapter()
 		{
-			@Override
 			public void windowClosing(java.awt.event.WindowEvent e)
 			{
 				if (confirmDirty())
@@ -71,7 +70,7 @@ abstract class EditorDialog extends JDialog
 		});
 
 		var reload = new JButton("Reload");
-		reload.setToolTipText("Discard unsaved edits and reload from disk");
+		reload.setToolTipText(Resources.text("editorDialogDiscardUnsavedEdits"));
 		reload.addActionListener(e -> refresh());
 		buttons.add(reload);
 		var save = new JButton("Save");

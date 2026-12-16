@@ -28,7 +28,6 @@ class ModelRepository
 		final int id;
 		final String name;
 
-		@Override
 		public String toString()
 		{
 			return name;

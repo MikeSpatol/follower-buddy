@@ -235,6 +235,57 @@ class SpeechEngine
 	boolean sceneQuiet;
 
 	/**
+	 * The sentences the player muted, as templates (see {@link MutedLines}).
+	 * Set by the plugin from the config; never cleared by forgetting.
+	 */
+	volatile Set<String> mutedLines = Collections.emptySet();
+
+	boolean isMuted(String template)
+	{
+		return template != null && mutedLines.contains(template.trim());
+	}
+
+	/** The last line that reached the player, as filled and as the rule wrote it. */
+	volatile String lastHeardText,
+		lastHeardTemplate;
+
+	/** How long after a line leaves the screen "Don't say that" is still offered. */
+	static final long MUTE_GRACE_MS = 5000;
+
+	volatile String mutableTemplate;
+	volatile long mutableUntilMs;
+
+	/**
+	 * A line has gone overhead for {@code showForMs}: its sentence can be muted
+	 * until then and a few seconds after. Null text clears it.
+	 */
+	void noteOnScreen(String heardText, long showForMs)
+	{
+		mutableTemplate = templateOf(heardText);
+		mutableUntilMs = now() + showForMs + MUTE_GRACE_MS;
+	}
+
+	/** The template of the line on screen or just gone, or null once that window has passed. */
+	String mutableLine()
+	{
+		return now() < mutableUntilMs ? mutableTemplate : null;
+	}
+
+	/** The rule's template for a line the follower just said, or null if this is not one it said. */
+	String templateOf(String heardText)
+	{
+		return heardText != null && heardText.equals(lastHeardText) ? lastHeardTemplate : null;
+	}
+
+	/**
+	 * The player is busy with something that wants no chatter over it: typing
+	 * in the chatbox, the bank PIN pad, the Grand Exchange item search, the
+	 * world map. Set by the plugin each tick. Held like an NPC dialogue:
+	 * a line that waits its turn is said once it is over.
+	 */
+	boolean quietMoment;
+
+	/**
 	 * The cutscene itself, without the quiet after it: what can move a
 	 * quest's step on under a line kept waiting (see the moved-on check).
 	 */
@@ -584,7 +635,8 @@ class SpeechEngine
 	static boolean waitsOutTheScene(SpeechRule rule, String held, int waited)
 	{
 		return rule.waitsItsTurn() && waited < SCENE_WAIT_TICKS
-			&& ("scene".equals(held) || "dialogue".equals(held) || "unattended".equals(held)
+			&& ("scene".equals(held) || "dialogue".equals(held) || "busy".equals(held)
+				|| "unattended".equals(held)
 				|| (waited > 0 && ("gap".equals(held) || "hush".equals(held))));
 	}
 
@@ -736,7 +788,8 @@ class SpeechEngine
 	{
 		if (!rule.hasSpeech())
 			return null;
-		String quiet = muted ? "muted" : sceneQuiet ? "scene" : heldForTheBox() ? "dialogue" : null;
+		String quiet = muted ? "muted" : sceneQuiet ? "scene" : heldForTheBox() ? "dialogue"
+			: quietMoment ? "busy" : null;
 		if (quiet != null || (rule == hushOwner && now < hushUntilMs))
 			return quiet;
 		// Before the gap, because when both apply the director is the honest
@@ -1155,7 +1208,7 @@ class SpeechEngine
 	 */
 	void remark(String text)
 	{
-		if (!muted && !sceneQuiet && now() >= hushUntilMs)
+		if (!muted && !sceneQuiet && !quietMoment && now() >= hushUntilMs)
 			say(text, null);
 	}
 
@@ -1197,7 +1250,7 @@ class SpeechEngine
 	void speak(SpeechRule rule, TriggerEvent event, long now)
 	{
 		String drawn = rule.pickPhrase(recentLineSet,
-			line -> getContext().lineWear(line));
+			line -> getContext().lineWear(line), this::isMuted);
 		String filled = spokenText(drawn, event);
 		// Filled too long to fit over the head, a line gives way to the
 		// rule's first that fits: a place's memory has one way of being
@@ -1209,7 +1262,7 @@ class SpeechEngine
 			for (String other : rule.say)
 			{
 				String fits = spokenText(other, event);
-				if (fitsOverhead(fits))
+				if (fitsOverhead(fits) && !isMuted(other))
 				{
 					drawn = other;
 					filled = fits;
@@ -1304,7 +1357,11 @@ class SpeechEngine
 			// The wear ledger counts what was HEARD, not what was queued -
 			// a line the queue dropped has not worn out its welcome.
 			if (!text.isEmpty())
+			{
+				lastHeardTemplate = template;
+				lastHeardText = text;
 				getContext().noteLineSaid(template);
+			}
 			if (leaves.contains("asking"))
 				getContext().noteQuestion(rule.asks);
 			if (leaves.contains("wanting"))
@@ -1429,6 +1486,10 @@ class SpeechEngine
 		// yet, nor brought up unprompted twice in a day.
 		if (tellsTheIncident(rule) && (memoryPhrases().isEmpty() || getContext().isIncidentFresh(now())
 			|| (isIdleRemark(rule) && getContext().wasIncidentRecalledToday(now()))))
+			return false;
+		// Every line muted and nothing else to do: as good as switched off.
+		if (rule.allLinesMuted(this::isMuted) && rule.animation == null && !rule.hasAnimationChain()
+			&& !Boolean.TRUE.equals(rule.mirrorAnimation) && !Boolean.TRUE.equals(rule.mirrorPose))
 			return false;
 		String group = rule.group == null ? "misc" : rule.group.toLowerCase(Locale.ROOT);
 		return !disabledGroups.contains(group)

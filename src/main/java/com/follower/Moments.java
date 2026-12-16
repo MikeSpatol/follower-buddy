@@ -401,7 +401,7 @@ class Moments implements Noticing.Looker
 		{
 			gestures.spent(Gesture.WALK_OVER);
 			gestures.spent(Gesture.NOTES);
-			return "the walk over to write it up";
+			return Resources.text("momentsTheWalkOver");
 		}
 		String wrote = tier != Tier.SMALL ? writeUpInPlace(facing) : null;
 		if (wrote != null)
@@ -437,7 +437,7 @@ class Moments implements Noticing.Looker
 		{
 			follower.glanceAt(facing, NOTES_TICKS * 600);
 			lookUpAt = now + NOTES_TICKS - 1;
-			return "the notes out where it stands";
+			return Resources.text("momentsTheNotesOut");
 		}
 		skilling.gesture(new int[]{NOD}, FollowerEntity.playerTile(client));
 		return "a nod";
@@ -472,7 +472,6 @@ class Moments implements Noticing.Looker
 	 *
 	 * @return whether it set off; false leaves nothing changed
 	 */
-	@Override
 	public boolean goAndLook(WorldPoint at, int steps, boolean writes, int holdTicks)
 	{
 		var from = follower.getWorldLocation();
@@ -486,7 +485,6 @@ class Moments implements Noticing.Looker
 	}
 
 	/** Whether the follower is off looking at something, or writing it up. */
-	@Override
 	public boolean isLooking()
 	{
 		return doing == LOOK;

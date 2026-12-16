@@ -930,33 +930,6 @@ class StanceLibrary
 	 *
 	 * @param attack 0 to leave the learned attack alone
 	 */
-	void setManual(int weaponItemId, int idle, int walk, int run, int attack)
-	{
-		int id = key(weaponItemId);
-		var stance = learned.get(id);
-		if (stance == null || !stance.isComplete())
-		{
-			// Keep any turns and side-steps the shipped stance knows, and any
-			// swing already learned.
-			Stance shipped = bundled.get(id),
-				poses = shipped != null ? shipped.posesOnly() : new Stance();
-			if (stance != null)
-			{
-				poses.attack = stance.attack;
-				poses.attackByStyle = stance.attackByStyle;
-			}
-			stance = poses;
-			learned.put(id, stance);
-		}
-		stance.idle = idle;
-		stance.walk = walk;
-		stance.run = run;
-		// Directional poses are optional; the selector falls back to walk,
-		// which is the client's own behaviour for a stance that lacks them.
-		if (attack > 0)
-			stance.attack = attack;
-		dirty = true;
-	}
 
 	/** The library's key for a wielded item id: nothing wielded (0 or -1) is {@link #UNARMED}. */
 	static int key(int weaponItemId)

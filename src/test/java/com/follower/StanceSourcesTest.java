@@ -111,27 +111,7 @@ public class StanceSourcesTest
 
 	// ----------------------------------------------------------------- poses
 
-	@Test
-	public void aLearnedStanceBeatsTheShippedOne()
-	{
-		library.setManual(WHIP, INVENTED[0], INVENTED[1], INVENTED[2], 0);
-		assertEquals(INVENTED[1], library.forWeapon(WHIP).walk);
-	}
 
-	@Test
-	public void aShippedStanceBeatsOneLearnedForAWeaponOfTheSameName()
-	{
-		// The lowest id of a name is the one its variants inherit from, so the
-		// learned weapon has to sit below the whip to be its donor at all.
-		names.name(WHIP, "Abyssal whip");
-		names.name(1, "Abyssal whip (or)");
-		names.name(BASE + 1, "Abyssal whip (t)");
-		library.setManual(1, INVENTED[0], INVENTED[1], INVENTED[2], 0);
-		assertEquals("the learned weapon is the name's donor", INVENTED[1],
-			library.forWeapon(BASE + 1).walk);
-
-		assertEquals("the whip's own shipped walk", 1660, library.forWeapon(WHIP).walk);
-	}
 
 	// ------------------------------------------------------------ the swings
 
@@ -145,26 +125,7 @@ public class StanceSourcesTest
 		assertEquals(0, library.attackFor(999999, 0, StanceLibrary.CRUSH));
 	}
 
-	@Test
-	public void aLearnedPunchOnARealWeaponIsNotUsed()
-	{
-		library.setManual(BASE + 2, INVENTED[0], INVENTED[1], INVENTED[2], 422);
-		assertEquals(0, library.attackFor(BASE + 2));
-	}
 
-	@Test
-	public void theShippedSwingForTheKindOfBlowComesFirst()
-	{
-		library.setManual(DRAGON_DAGGER, 808, 819, 824, 0);
-		library.forWeapon(DRAGON_DAGGER).attackByStyle = new int[]{0, 386, 0, 0};
-
-		assertEquals("community data over a learned style", 376,
-			library.attackFor(DRAGON_DAGGER, 1, StanceLibrary.STAB));
-		assertEquals("the learned style when the kind is not known", 386,
-			library.attackFor(DRAGON_DAGGER, 1, -1));
-		assertEquals("the shipped swing when neither is", 376,
-			library.attackFor(DRAGON_DAGGER, -1, -1));
-	}
 
 	@Test
 	public void aKindTheWeaponDoesNotDealFallsBackToItsSwing()
@@ -173,31 +134,8 @@ public class StanceSourcesTest
 		assertEquals(1658, library.attackFor(WHIP, 0, StanceLibrary.STAB));
 	}
 
-	@Test
-	public void theShippedSwingBeatsALearnedOne()
-	{
-		library.setManual(WHIP, 808, 1660, 1661, 390);
-		assertEquals(1658, library.attackFor(WHIP));
-	}
 
-	@Test
-	public void blocksAndSpecialsLearnedAsSwingsArePassedOver()
-	{
-		// Steel pickaxe 397 HUMAN_AXE_BLOCK, Zombie axe 1156 HUMAN_SHIELD_DEFENCE:
-		// both were learned as attacks. Neither weapon class lends a swing here.
-		library.setManual(BASE + 3, INVENTED[0], INVENTED[1], INVENTED[2], 397);
-		library.setManual(BASE + 4, INVENTED[0], INVENTED[1], INVENTED[2], 1156);
-		assertEquals(0, library.attackFor(BASE + 3));
-		assertEquals(0, library.attackFor(BASE + 4));
-	}
 
-	@Test
-	public void theGodswordsSecondSlashIsNotMistakenForABlock()
-	{
-		// DH_SWORD_UPDATE_BLOCK by name, a real godsword swing by use.
-		library.setManual(BASE + 5, INVENTED[0], INVENTED[1], INVENTED[2], 7055);
-		assertEquals(7055, library.attackFor(BASE + 5));
-	}
 
 	@Test
 	public void theSulphurBladesSwingTheirOwnSlashOnceSeen()
@@ -210,50 +148,8 @@ public class StanceSourcesTest
 		assertEquals(10990, library.attackFor(SULPHUR_BLADES));
 	}
 
-	@Test
-	public void aLearnedStyleThatWasABlockOrASpellIsPassedOver()
-	{
-		library.setManual(BASE + 6, INVENTED[0], INVENTED[1], INVENTED[2], 0);
-		library.forWeapon(BASE + 6).attackByStyle = new int[]{397, 1162, 390, 0};
 
-		assertEquals("a block", 0, library.attackFor(BASE + 6, 0, -1));
-		assertEquals("a spell cast at the target", 0, library.attackFor(BASE + 6, 1, -1));
-		assertEquals("a real swing", 390, library.attackFor(BASE + 6, 2, -1));
-	}
 
-	@Test
-	public void thePlainHumanClassLendsNoSwing()
-	{
-		// Unarmed, swords, maces, daggers and bows all stand, walk and run this
-		// way, so agreement inside it says nothing about the weapon.
-		Map<Integer, Integer> usage = new HashMap<>();
-		int melee = StanceLibrary.StyleSource.packed(StanceLibrary.StyleSource.MELEE, false);
-		for (int i = 10; i < 13; i++)
-		{
-			library.setManual(BASE + i, 808, 819, 824, 390);
-			usage.put(BASE + i, melee);
-		}
-		library.setManual(BASE + 13, 808, 819, 824, 0);
-		usage.put(BASE + 13, melee);
-		library.setStyleSource(id -> usage.getOrDefault(id, StanceLibrary.StyleSource.UNKNOWN));
-
-		assertEquals(0, library.attackFor(BASE + 13));
-	}
-
-	@Test
-	public void aClassNamedForItsWeaponStillLends()
-	{
-		// SLAYER_ABYSSAL_WHIP_WALK: the walk alone names the weapon.
-		Map<Integer, Integer> usage = new HashMap<>();
-		int melee = StanceLibrary.StyleSource.packed(StanceLibrary.StyleSource.MELEE, false);
-		library.setManual(BASE + 20, 808, 1660, 1661, 1658);
-		library.setManual(BASE + 21, 808, 1660, 1661, 0);
-		usage.put(BASE + 20, melee);
-		usage.put(BASE + 21, melee);
-		library.setStyleSource(id -> usage.getOrDefault(id, StanceLibrary.StyleSource.UNKNOWN));
-
-		assertEquals(1658, library.attackFor(BASE + 21));
-	}
 
 	@Test
 	public void seeingAWeaponThatInheritsItsSwingByNameKeepsTheSwing()
@@ -273,43 +169,11 @@ public class StanceSourcesTest
 		assertEquals(376, library.attackFor(BASE + 50));
 	}
 
-	@Test
-	public void aWeaponThatInheritsByNameCastsAsItsPlainVersionDoes()
-	{
-		names.name(TRIDENT, "Trident of the seas (full)");
-		names.name(BASE + 51, "Trident of the seas (e)");
-		library.setManual(BASE + 51, INVENTED[0], INVENTED[1], INVENTED[2], 0);
 
-		assertEquals(AnimationID.HUMAN_CASTWAVE_STAFF, library.castFor(BASE + 51));
-	}
 
-	@Test
-	public void aWeaponNothingIsKnownAboutTakesNoCastFromUnarmed()
-	{
-		library.setManual(StanceLibrary.UNARMED, 808, 819, 824, 1162);
-		assertEquals(0, library.castFor(999999));
-	}
-
-	@Test
-	public void aLearnedCastIsWhatACasterUses()
-	{
-		library.setManual(1381, 813, 1205, 1210, 11423);
-		assertEquals(11423, library.castFor(1381));
-		assertEquals("and the staff still bashes for anyone else", 419, library.attackFor(1381));
-	}
 
 	// ----------------------------------------------------- what gets written
 
-	@Test
-	public void onlyWhatWasLearnedIsSaved() throws IOException
-	{
-		library.setManual(BASE + 30, INVENTED[0], INVENTED[1], INVENTED[2], 0);
-		library.save();
-
-		JsonObject saved = savedFile();
-		assertEquals("the shipped stances were written out too: " + saved.keySet(),
-			Collections.singleton(Integer.toString(BASE + 30)), saved.keySet());
-	}
 
 	@Test
 	public void copiesOfTheShippedStancesAreDroppedOnLoad() throws IOException

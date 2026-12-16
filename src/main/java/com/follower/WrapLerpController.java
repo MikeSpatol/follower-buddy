@@ -62,7 +62,6 @@ class WrapLerpController extends AnimationController
 		this.client = client;
 	}
 
-	@Override
 	public void tick(int ticks)
 	{
 		int before = getFrame();
@@ -78,7 +77,6 @@ class WrapLerpController extends AnimationController
 			elapsedInFrame += ticks;
 	}
 
-	@Override
 	public Model animate(Model model, AnimationController other)
 	{
 		var animation = getAnimation();

@@ -63,7 +63,6 @@ class FollowerOverlay extends Overlay
 		message = null;
 	}
 
-	@Override
 	public Dimension render(Graphics2D graphics)
 	{
 		if (message == null || !follower.isSpawned())

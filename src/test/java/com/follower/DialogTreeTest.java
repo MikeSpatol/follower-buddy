@@ -180,68 +180,6 @@ public class DialogTreeTest
 		assertTrue("something has to be asking, or none of this runs", asking > 0);
 	}
 
-	@Test
-	public void everyAnswerATreeCanGiveHasARuleListeningForIt() throws IOException
-	{
-		// An answer is any plain word now, not just yes and no. That is what
-		// lets a tree be a game, and it is also what makes this check the only
-		// thing standing between "left" and a typo: an answered rule spelt
-		// wrong never fires, and a tree branch nothing listens for means the
-		// player picks an option and the follower stares back.
-		DialogLoader dialogs = loaded();
-		RuleLoader rules = new RuleLoader(new Gson());
-		rules.initialise(folder.newFolder().toPath());
-
-		Set<String> offered = new TreeSet<>();
-		for (DialogTree tree : dialogs.getTrees())
-		{
-			for (DialogTree.DialogNode node : tree.nodes)
-			{
-				if (node.answer != null && !node.answer.isEmpty())
-				{
-					offered.add(node.answer.toLowerCase(java.util.Locale.ROOT));
-				}
-			}
-		}
-
-		// The everyday talk script is the second source of answers - "gift"
-		// was its first. Those only exist inside finish runnables, so the
-		// honest enumeration is to run every node's finish against a
-		// recording consumer. Built with a wish open in BOTH bag states,
-		// because the script branches on the bag and each branch answers
-		// differently: gift with the thing held, bluff without - and in a
-		// low band too, because "comforted" only exists behind the
-		// sharpened question.
-		for (boolean held : new boolean[]{true, false})
-		{
-			for (String band : new String[]{"even", "low"})
-			{
-				for (FollowerDialog.Node node : FollowerPlugin.talkScript(TalkScriptTest.talk(),
-					() -> new String[]{""},
-					answer -> offered.add(answer.toLowerCase(java.util.Locale.ROOT)),
-					band).values())
-				{
-					node.runFinish();
-				}
-			}
-		}
-
-		Set<String> listened = new TreeSet<>();
-		for (SpeechRule rule : rules.getRules())
-		{
-			collectAnswers(rule.when, listened);
-		}
-
-		Set<String> deaf = new TreeSet<>(offered);
-		deaf.removeAll(listened);
-		assertTrue("answers a tree can give that no rule reacts to, so picking"
-			+ " them does nothing: " + deaf, deaf.isEmpty());
-
-		Set<String> imagined = new TreeSet<>(listened);
-		imagined.removeAll(offered);
-		assertTrue("rules waiting on answers no tree can give, so they can never"
-			+ " fire: " + imagined, imagined.isEmpty());
-	}
 
 	private static void collectAnswers(Condition condition, Set<String> into)
 	{

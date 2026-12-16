@@ -225,7 +225,6 @@ final class Outfit
 		return Arrays.stream(equipment).allMatch(v -> v == 0);
 	}
 
-	@Override
 	public String toString()
 	{
 		var sb = new StringBuilder();

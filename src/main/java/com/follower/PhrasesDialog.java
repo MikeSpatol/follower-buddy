@@ -77,6 +77,15 @@ class PhrasesDialog extends EditorDialog
 	/** Where "Use my current location" gets its region id; may be null. */
 	final IntSupplier currentRegion;
 
+	/** The muted sentences and the way to unmute one; set by the plugin. */
+	MutedLinesDialog mutedLines;
+
+	void setMutedLines(java.util.function.Supplier<Set<String>> muted,
+		java.util.function.Consumer<String> unmute)
+	{
+		mutedLines = new MutedLinesDialog(muted, unmute);
+	}
+
 	Category category;
 
 	/** What every category has in common; each category adds one line of its own. */
@@ -156,12 +165,20 @@ class PhrasesDialog extends EditorDialog
 		top.add(pickerRow, BorderLayout.NORTH);
 		top.add(hint, BorderLayout.CENTER);
 
-		addLocation.setToolTipText("A new place for the follower to comment on");
+		addLocation.setToolTipText(Resources.text("phrasesDialogANewPlace"));
 		addLocation.addActionListener(e -> addBlankRow());
 		// Only the structural category can add rules; showCategory() keeps the
 		// button's visibility in step with the picked category.
 		addLocation.setVisible(category.structural);
 		buttons.add(addLocation);
+		var muted = new JButton(Resources.text("mutedLinesButton"));
+		muted.setToolTipText(Resources.text("mutedLinesTip"));
+		muted.addActionListener(e ->
+		{
+			if (mutedLines != null)
+				mutedLines.open();
+		});
+		buttons.add(muted);
 		addReloadAndSave();
 
 		layOut(top, 620, 640);
@@ -176,7 +193,6 @@ class PhrasesDialog extends EditorDialog
 	 */
 	JsonObject loaded;
 
-	@Override
 	void refresh()
 	{
 		try
@@ -299,7 +315,7 @@ class PhrasesDialog extends EditorDialog
 		if (category.structural)
 		{
 			var delete = new JButton("Delete");
-			delete.setToolTipText("Remove this rule entirely on Save");
+			delete.setToolTipText(Resources.text("phrasesDialogRemoveThisRule"));
 			delete.addActionListener(e ->
 			{
 				deleted.add(id);
@@ -382,7 +398,7 @@ class PhrasesDialog extends EditorDialog
 			// had them carry the id back by hand. The plugin knows where you
 			// are standing; the button just asks it.
 			var here = new JButton("Use my current location");
-			here.setToolTipText("Fill in the region you are standing in right now");
+			here.setToolTipText(Resources.text("phrasesDialogFillInThe"));
 			here.addActionListener(e ->
 			{
 				int region = currentRegion.getAsInt();
@@ -428,7 +444,6 @@ class PhrasesDialog extends EditorDialog
 	 *
 	 * @return whether the file was written
 	 */
-	@Override
 	boolean save()
 	{
 		try
@@ -489,7 +504,7 @@ class PhrasesDialog extends EditorDialog
 			writeAtomically(gson.toJson(parsed) + "\n");
 
 			if (warnings.isEmpty())
-				setStatus("Saved - the follower picks it up within a second", false);
+				setStatus(Resources.text("phrasesDialogSavedTheFollower"), false);
 			else if (warnings.size() == 1)
 				setStatus("Saved with a warning: " + warnings.get(0), true);
 			else
@@ -611,7 +626,6 @@ class PhrasesDialog extends EditorDialog
 		// two rows pulled each one's title, controls and lines far apart.
 		JPanel row = Ui.column(new JPanel()
 		{
-			@Override
 			public Dimension getMaximumSize()
 			{
 				return new Dimension(Integer.MAX_VALUE, getPreferredSize().height);

@@ -90,19 +90,16 @@ class Ui
 	{
 		return new DocumentListener()
 		{
-			@Override
 			public void insertUpdate(DocumentEvent e)
 			{
 				action.run();
 			}
 
-			@Override
 			public void removeUpdate(DocumentEvent e)
 			{
 				action.run();
 			}
 
-			@Override
 			public void changedUpdate(DocumentEvent e)
 			{
 				action.run();
@@ -118,31 +115,26 @@ class Ui
 	 */
 	static class WidthTrackingPanel extends JPanel implements Scrollable
 	{
-		@Override
 		public Dimension getPreferredScrollableViewportSize()
 		{
 			return getPreferredSize();
 		}
 
-		@Override
 		public int getScrollableUnitIncrement(Rectangle visible, int orientation, int direction)
 		{
 			return 16;
 		}
 
-		@Override
 		public int getScrollableBlockIncrement(Rectangle visible, int orientation, int direction)
 		{
 			return orientation == SwingConstants.VERTICAL ? visible.height : visible.width;
 		}
 
-		@Override
 		public boolean getScrollableTracksViewportWidth()
 		{
 			return true;
 		}
 
-		@Override
 		public boolean getScrollableTracksViewportHeight()
 		{
 			return false;

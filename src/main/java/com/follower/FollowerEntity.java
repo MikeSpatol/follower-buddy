@@ -1695,7 +1695,6 @@ class FollowerEntity implements CrossingWatch.Listener
 		return crossings.size();
 	}
 
-	@Override
 	public void expectCrossing(WorldPoint start)
 	{
 		if (!spawned || tile == null || thrallNpc != null || start == null)
@@ -1714,7 +1713,6 @@ class FollowerEntity implements CrossingWatch.Listener
 	 * crossing already being played is too late to copy in order, and is let
 	 * go rather than walked back for.
 	 */
-	@Override
 	public void queueCrossing(Crossing crossing)
 	{
 		if (!spawned || tile == null || thrallNpc != null || crossing == null)
@@ -1739,7 +1737,6 @@ class FollowerEntity implements CrossingWatch.Listener
 		patienceRenewed = true;
 	}
 
-	@Override
 	public void cancelExpectedCrossing()
 	{
 		awaitedCrossing = null;
@@ -1749,7 +1746,6 @@ class FollowerEntity implements CrossingWatch.Listener
 	}
 
 	/** Lets go of what is waiting, and of the wait. One under way is finished: nobody stops halfway along a log. */
-	@Override
 	public void clearCrossings()
 	{
 		crossings.clear();
@@ -2317,7 +2313,7 @@ class FollowerEntity implements CrossingWatch.Listener
 		if (srcLocal == null || destLocal == null)
 			return null;
 
-		final int size = Perspective.SCENE_SIZE;
+		int size = Perspective.SCENE_SIZE;
 		int[] dirMap = new int[size * size],
 			distMap = new int[size * size];
 		Arrays.fill(distMap, 99999999);
@@ -2346,8 +2342,8 @@ class FollowerEntity implements CrossingWatch.Listener
 		// records which of these steps reached it (index + 1, 0 = unvisited),
 		// where the client records the direction bits back toward the source
 		// (W=2 E=8 S=1 N=4 SW=3 SE=9 NW=6 NE=12); both backtrack the same route.
-		final int[] stepX = {-1, 1, 0, 0, -1, 1, -1, 1};
-		final int[] stepZ = {0, 0, -1, 1, -1, -1, 1, 1};
+		int[] stepX = {-1, 1, 0, 0, -1, 1, -1, 1};
+		int[] stepZ = {0, 0, -1, 1, -1, -1, 1, 1};
 
 		boolean arrived = false;
 		int x = srcX,

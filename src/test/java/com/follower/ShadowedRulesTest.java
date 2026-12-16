@@ -119,7 +119,7 @@ public class ShadowedRulesTest
 		assertTrue("the boss cheer has it", cheers.size() > 1);
 		for (int i = 1; i < cheers.size(); i++)
 		{
-			assertTrue("45 s between boss cheers", cheers.get(i) - cheers.get(i - 1) >= 45_000L);
+			assertTrue("90 s between boss cheers", cheers.get(i) - cheers.get(i - 1) >= 90_000L);
 		}
 
 		Harness goblin = harness();

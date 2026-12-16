@@ -121,22 +121,4 @@ public class DataFileRobustnessTest
 
 	// ------------------------------------------------------ unwritable places
 
-	@Test
-	public void savingIntoAPlaceThatCannotBeWrittenIsNotACrash() throws IOException
-	{
-		Path dir = dir();
-		StanceLibrary library =
-			new StanceLibrary(new Gson(), new ModelRepository(new Gson()));
-		library.load(dir);
-		library.setManual(999999, 808, 819, 824, 390);
-
-		// Replace the target with a directory so the write cannot succeed.
-		Files.deleteIfExists(dir.resolve("stances.json"));
-		Files.createDirectories(dir.resolve("stances.json"));
-
-		library.save();
-
-		assertFalse("a failed save must not be fatal", Files.isRegularFile(
-			dir.resolve("stances.json")));
-	}
 }

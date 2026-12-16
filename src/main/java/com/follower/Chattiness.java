@@ -34,7 +34,6 @@ public enum Chattiness
 	@Getter
 	final long gapMs;
 
-	@Override
 	public String toString()
 	{
 		return label;

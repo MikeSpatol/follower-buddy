@@ -44,6 +44,7 @@ import net.runelite.api.Point;
 import net.runelite.api.Tile;
 import net.runelite.api.gameval.AnimationID;
 import net.runelite.api.gameval.InterfaceID;
+import net.runelite.api.gameval.VarClientID;
 import net.runelite.api.widgets.Widget;
 import net.runelite.client.game.*;
 import net.runelite.client.input.MouseAdapter;
@@ -135,7 +136,6 @@ public class FollowerPlugin extends Plugin
 			setLayer(net.runelite.client.ui.overlay.OverlayLayer.ABOVE_SCENE);
 		}
 
-		@Override
 		public java.awt.Dimension render(java.awt.Graphics2D graphics)
 		{
 			long elapsed = currentTimeMillis() - crossStartMs;
@@ -174,7 +174,6 @@ public class FollowerPlugin extends Plugin
 	final MouseAdapter shiftClickAdapter =
 		new MouseAdapter()
 	{
-		@Override
 		public MouseEvent mousePressed(MouseEvent event)
 		{
 			if (!SwingUtilities.isLeftMouseButton(event)
@@ -373,7 +372,6 @@ public class FollowerPlugin extends Plugin
 		return configManager.getConfig(FollowerConfig.class);
 	}
 
-	@Override
 	protected void startUp() throws Exception
 	{
 		// The controllers (errands, skilling, moments, gaze, ...) are built
@@ -421,7 +419,6 @@ public class FollowerPlugin extends Plugin
 		// rule-level flourish and the minutes-taking; all on the client thread.
 		hands = new ErrandController.Hands()
 			{
-				@Override
 				public void hold(int itemId)
 				{
 					var slot = handSlot(itemId);
@@ -436,7 +433,6 @@ public class FollowerPlugin extends Plugin
 					takeOut(true);
 				}
 
-				@Override
 				public void hold(int leftItemId, int rightItemId)
 				{
 					// Dressed as the film dresses a pose: the left hand's thing
@@ -465,7 +461,7 @@ public class FollowerPlugin extends Plugin
 				 */
 				void takeOut(boolean reach)
 				{
-					int[] clip = reach ? parseAnimationIds(config.reachAnimation()) : new int[0];
+					int[] clip = reach ? parseAnimationIds("827") : new int[0];
 					if (clip.length == 0 || follower.isEmotePlaying())
 					{
 						propBehindReach = false;
@@ -484,7 +480,6 @@ public class FollowerPlugin extends Plugin
 					});
 				}
 
-				@Override
 				public void release()
 				{
 					// Idempotent: the reset and abort paths call this with
@@ -513,13 +508,11 @@ public class FollowerPlugin extends Plugin
 						rebuildFollower();
 				}
 
-				@Override
 				public boolean isHolding()
 				{
 					return propSlot != null || propHands != null;
 				}
 
-				@Override
 				public void wear(int itemId)
 				{
 					// The second prop is anything but the hand, so a hat can be
@@ -533,7 +526,6 @@ public class FollowerPlugin extends Plugin
 					rebuildFollower();
 				}
 
-				@Override
 				public void takeOff()
 				{
 					if (wornSlot == null)
@@ -545,7 +537,6 @@ public class FollowerPlugin extends Plugin
 						rebuildFollower();
 				}
 
-				@Override
 				public boolean isWearing()
 				{
 					return wornSlot != null;
@@ -577,7 +568,7 @@ public class FollowerPlugin extends Plugin
 		// And in return no errand of the follower's own starts mid-session,
 		// or in a scene or the quiet after one.
 		errands.setSession(() -> skilling.isWorking() || sceneQuiet());
-		errands.setOnForcedMiss(key -> sendStatus("That errand can't start here." /* ERRAND_MISSED */));
+		errands.setOnForcedMiss(key -> sendStatus(ERRAND_MISSED));
 		moments = new Moments(client, follower, skilling,
 			this::momentFeetTaken,
 			() -> context().isInCombat(),
@@ -668,7 +659,6 @@ public class FollowerPlugin extends Plugin
 		started = true;
 	}
 
-	@Override
 	protected void shutDown() throws Exception
 	{
 		// First, so work already queued for the client thread finds it gone.
@@ -1010,7 +1000,6 @@ public class FollowerPlugin extends Plugin
 			// A long dialog must not sit the minute-taker down mid-sentence.
 			|| minutesState != 0;
 		boolean wantRest = config.restWhenIdle()
-			&& config.restAnimation() > 0
 			&& !busy
 			&& follower.isSpawned()
 			&& follower.isSettled()
@@ -1018,7 +1007,7 @@ public class FollowerPlugin extends Plugin
 		if (wantRest == resting)
 			return;
 		resting = wantRest;
-		sitOrStand(wantRest, config.restAnimation());
+		sitOrStand(wantRest, 10061);
 	}
 
 	/**
@@ -1144,6 +1133,27 @@ public class FollowerPlugin extends Plugin
 	boolean sceneQuiet()
 	{
 		return inCutscene() || client.getTickCount() < quietUntilTick;
+	}
+
+	/**
+	 * The player is typing in the chatbox, at the bank PIN pad, in the Grand
+	 * Exchange item search, or has the world map up: nothing is said over it.
+	 * Chat text is varc 335 (VarClientID.CHATINPUT); the pad and the map are
+	 * interfaces 213 and 595; the item search is the chatbox results list
+	 * (Chatbox.MES_LAYER_SCROLLCONTENTS) while a chatbox input mode is set.
+	 */
+	boolean quietMoment()
+	{
+		String typed = client.getVarcStrValue(VarClientID.CHATINPUT);
+		if (!Strings.isNullOrEmpty(typed))
+			return true;
+		if (client.getWidget(InterfaceID.BANKPIN_KEYPAD, 0) != null
+			|| client.getWidget(InterfaceID.WORLDMAP, 0) != null)
+			return true;
+		var search = client.getWidget(
+			InterfaceID.Chatbox.MES_LAYER_SCROLLCONTENTS);
+		return search != null && !search.isHidden()
+			&& client.getVarcIntValue(VarClientID.MESLAYERMODE) != 0;
 	}
 
 	/** Whether the scene keeps the follower: not the player's park or thrall work. */
@@ -2253,11 +2263,15 @@ public class FollowerPlugin extends Plugin
 		SwingUtilities.invokeLater(() ->
 		{
 			if (messagesDialog == null)
+			{
 				messagesDialog = new PhrasesDialog(gson, ruleLoader.getFile(),
 					PhrasesDialog.categories(),
 					// The tick loop keeps lastRegionId current; reading a
 					// slightly stale int from the EDT is harmless.
 					() -> lastRegionId);
+				messagesDialog.setMutedLines(
+					() -> MutedLines.decode(config.mutedLines()), this::unmute);
+			}
 			messagesDialog.open();
 		});
 	}
@@ -2323,7 +2337,7 @@ public class FollowerPlugin extends Plugin
 			sessionMinutes = 0;
 			sessionRecordSaid = false;
 			knownLevels.clear();
-			sendStatus("Forgotten. All of it. Clean page.");
+			sendStatus(Resources.text("followerPluginForgottenAllOf"));
 
 			var rows = memoryRows();
 			SwingUtilities.invokeLater(() ->
@@ -2690,7 +2704,7 @@ public class FollowerPlugin extends Plugin
 		if (local == null)
 			return;
 		persistOutfit(Outfit.from(local.getPlayerComposition()));
-		sendStatus("Copied your gear onto the follower.");
+		sendStatus(Resources.text("followerPluginCopiedYourGear"));
 	}
 
 	/** Writes the outfit to config and rebuilds. */
@@ -2717,7 +2731,7 @@ public class FollowerPlugin extends Plugin
 	 */
 	SpotAnimRepository.Entry spawnGraphic()
 	{
-		int[] ids = parseAnimationIds(config.spawnGraphic());
+		int[] ids = parseAnimationIds("1299");
 		if (ids.length == 0)
 			return null;
 		var fx = spotAnimRepository.get(ids[0]);
@@ -3438,6 +3452,7 @@ public class FollowerPlugin extends Plugin
 		speechEngine.setGlobalCooldownMs(config.chattiness().getGapMs());
 		speechEngine.setMuted(config.muted());
 		speechEngine.setDisabledGroups(collectDisabledGroups());
+		speechEngine.setMutedLines(MutedLines.decode(config.mutedLines()));
 	}
 
 	Set<String> collectDisabledGroups()
@@ -3470,12 +3485,6 @@ public class FollowerPlugin extends Plugin
 		// 'You slip', would make that two remarks about one fall.
 		if (config.copiesAgility())
 			disabled.add("fail-slip");
-		for (String token : config.disabledGroups().split(","))
-		{
-			String trimmed = token.trim().toLowerCase(Locale.ROOT);
-			if (!trimmed.isEmpty())
-				disabled.add(trimmed);
-		}
 		return disabled;
 	}
 
@@ -3547,7 +3556,7 @@ public class FollowerPlugin extends Plugin
 					follower.spawn(appearance, at != null ? at : local.getWorldLocation(), null, 0);
 					return;
 				}
-				follower.setSpawnAnimation(parseAnimationIds(config.spawnAnimation()));
+				follower.setSpawnAnimation(parseAnimationIds("715"));
 				spawnFollower(appearance, local, true);
 			}
 		});
@@ -3566,7 +3575,7 @@ public class FollowerPlugin extends Plugin
 			: parkToReturnTo(config.parkedAt(), local.getWorldLocation());
 		var free = post != null ? post : behind ? follower.restingTileBehind(local, 2) : null;
 		follower.spawn(appearance, free != null ? free : local.getWorldLocation(),
-			spawnGraphic(), config.spawnGraphicHeight(), post != null);
+			spawnGraphic(), 92, post != null);
 
 		// The very first spawn ever is the one moment naming is cheap and
 		// natural, and both spawns can be it: the queued rebuild a login
@@ -3975,7 +3984,6 @@ public class FollowerPlugin extends Plugin
 	final RenderCallback thrallHider =
 		new RenderCallback()
 		{
-			@Override
 			public boolean addEntity(net.runelite.api.Renderable renderable, boolean drawingUi)
 			{
 				return renderable != thrallNpc;
@@ -4129,8 +4137,8 @@ public class FollowerPlugin extends Plugin
 			return;
 		setConfig("thrallHintShown", true);
 		sendStatus(config.thrallOnly()
-			? "Untick Thrall only and Replace thralls in settings to keep your own."
-			: "Untick Replace thralls in settings to keep your own.");
+			? Resources.text("followerPluginUntickThrallOnly")
+			: Resources.text("followerPluginUntickReplaceThralls"));
 	}
 
 	/**
@@ -4650,7 +4658,7 @@ public class FollowerPlugin extends Plugin
 		{
 			client.addChatMessage(
 				net.runelite.api.ChatMessageType.NPC_EXAMINE, "",
-				"A travelling scribe. Always writing something down.", null);
+				Resources.text("followerPluginATravellingScribe"), null);
 			// Being looked up is worth noticing. The examine text is the
 			// game's line about the follower; a rule gets to give the
 			// follower's line about being looked up.
@@ -4659,6 +4667,8 @@ public class FollowerPlugin extends Plugin
 
 		addFollowerMenuEntry("Dance", () -> follower.playAnimation(866));
 		addFollowerMenuEntry("Wave", () -> follower.playAnimation(863));
+		if (speechEngine.mutableLine() != null)
+			addFollowerMenuEntry(Resources.text("dontSayThat"), this::muteLastLine);
 		addFollowerMenuEntry("Step-in-front", () ->
 		{
 			var local = client.getLocalPlayer();
@@ -4758,7 +4768,7 @@ public class FollowerPlugin extends Plugin
 		// about before going on.
 		boolean sent = will.send(target);
 		if (!sent)
-			speak("I can't get to that spot from here.",
+			speak(Resources.text("followerPluginICanT"),
 				SpeechOutput.OVERHEAD, null, -1, null);
 		else
 			// Where the Send ends, not where it pauses: let go by something
@@ -5217,6 +5227,7 @@ public class FollowerPlugin extends Plugin
 		// An NPC dialogue up, or gone for under three ticks: the same reading
 		// the minutes take, so a page flip does not count as the box closing.
 		context().setDialogueOpen(npcDialogOpen() || dialogGoneTicks <= 2);
+		speechEngine.setQuietMoment(quietMoment());
 		// And who is in it, so a line about them held through the talk is
 		// still said once the player walks on from them. Not a cutscene's
 		// speakers: nobody the player walked up to.
@@ -5611,8 +5622,7 @@ public class FollowerPlugin extends Plugin
 		if (event.getType() == ChatMessageType.CONSOLE)
 			return;
 		// Nor the game's word for a death there: the death rule listens for it.
-		// DEATH_MESSAGE: What the game says at a death, which the death rule answers.
-		if (!(context().isSafeDeathHere() && event.getMessage().startsWith("Oh dear, you are dead" /* DEATH_MESSAGE */)))
+		if (!(context().isSafeDeathHere() && event.getMessage().startsWith(DEATH_MESSAGE)))
 			dispatch(TriggerEvent.chat(
 				event.getMessage(), event.getType().getType(), event.getName()));
 
@@ -5631,14 +5641,14 @@ public class FollowerPlugin extends Plugin
 		if (event.getType() == ChatMessageType.GAMEMESSAGE)
 		{
 			String parsed = parseTailAfter(event.getMessage(),
-				"You have unlocked a new music track:");
+				Resources.text("followerPluginYouHaveUnlocked"));
 			if (parsed != null)
 			{
 				context().tally("music");
 				dispatch(TriggerEvent.musicUnlock(parsed));
 			}
 			parsed = parseTailAfter(event.getMessage(),
-				"New item added to your collection log:");
+				Resources.text("followerPluginNewItemAdded"));
 			if (parsed != null)
 			{
 				context().tally("collections");
@@ -5659,7 +5669,7 @@ public class FollowerPlugin extends Plugin
 	 * which is what lets it say "your forty-first" on the day they met.
 	 */
 	static final Pattern KILL_COUNT = Pattern.compile(
-		"^Your (?:completed |subdued )?(.+?)(?: kill| chest| completion| success)? count is:? ?([\\d,]+)");
+		Resources.text("followerPluginYourCompletedSubdued"));
 
 	/** The boss and the number out of a kill-count message, or null for any other message. */
 	static Entry<String, Integer> parseKillCount(String message)
@@ -6217,6 +6227,9 @@ public class FollowerPlugin extends Plugin
 		damagedByPlayer.values().removeIf(tick -> tick < cutoff);
 	}
 
+	/** What the game says at a death, which the death rule answers. */
+	static final String DEATH_MESSAGE = Resources.text("followerPluginOhDearYou");
+
 	@Subscribe
 	void onActorDeath(net.runelite.api.events.ActorDeath event)
 	{
@@ -6387,7 +6400,8 @@ public class FollowerPlugin extends Plugin
 	 * moment" honest: errands are off, or the one asked for could not start
 	 * where the follower is. Wording awaits approval (fx/chat-text.json).
 	 */
-	static final String ERRANDS_OFF = Resources.text("errandsOff");
+	static final String ERRANDS_OFF = Resources.text("errandsOff"),
+		ERRAND_MISSED = Resources.text("followerPluginThatErrandCan");
 
 	/**
 	 * The everyday commands as (command, description) pairs, from
@@ -6408,7 +6422,7 @@ public class FollowerPlugin extends Plugin
 	List<String> commandLines()
 	{
 		List<String> lines = new ArrayList<>();
-		lines.add("Type ::follower and one of:");
+		lines.add(Resources.text("followerPluginTypeFollowerAnd"));
 		for (var entry : EVERYDAY_COMMANDS)
 			lines.add(entry.getKey() + " - " + entry.getValue());
 		return lines;
@@ -6432,7 +6446,7 @@ public class FollowerPlugin extends Plugin
 			if (local != null && appearanceService.getCurrent() != null)
 			{
 				follower.spawn(appearanceService.getCurrent(), local.getWorldLocation(),
-					spawnGraphic(), config.spawnGraphicHeight());
+					spawnGraphic(), 92);
 				sendStatus("Here I am.");
 			}
 			else
@@ -6448,7 +6462,7 @@ public class FollowerPlugin extends Plugin
 			appearanceService.invalidate();
 			follower.despawn();
 			rebuildFollower();
-			sendStatus("Rebuilt from the current outfit.");
+			sendStatus(Resources.text("followerPluginRebuiltFromThe"));
 		});
 	}
 
@@ -6461,7 +6475,7 @@ public class FollowerPlugin extends Plugin
 		clientThread.invoke(() ->
 		{
 			follower.markNeedsReattach();
-			sendStatus("Re-attached the follower to the scene.");
+			sendStatus(Resources.text("followerPluginReAttachedThe"));
 		});
 	}
 
@@ -6790,7 +6804,7 @@ public class FollowerPlugin extends Plugin
 						setConfig("verticalOffset", offset);
 						clientThread.invoke(() -> follower.setVerticalOffset(offset));
 						sendStatus("Height offset " + offset
-							+ (asked > offset ? ", the most it goes" : asked < offset ? ", the least it goes" : "")
+							+ (asked > offset ? Resources.text("followerPluginTheMostIt") : asked < offset ? Resources.text("followerPluginTheLeastIt") : "")
 							+ " (positive lifts).");
 					}
 					catch (NumberFormatException e)
@@ -6865,7 +6879,7 @@ public class FollowerPlugin extends Plugin
 				sendStatus("::follower commands:");
 				for (var entry : EVERYDAY_COMMANDS)
 					sendStatus("  " + entry.getKey() + " - " + entry.getValue());
-				sendStatus("More in the Follower Buddy side panel.");
+				sendStatus(Resources.text("followerPluginMoreInThe"));
 			// ::follower interp was removed: the interpolation filter is keyed on
 			// animation id, so it could not be changed for the follower without
 			// changing it for the player too.
@@ -6905,6 +6919,32 @@ public class FollowerPlugin extends Plugin
 
 	/** When the line currently being spoken stops occupying the overhead box. */
 	long speakingUntilMs;
+
+	/** Mutes the sentence just said, for good: it is kept in the config, which Forget everything leaves alone. */
+	void muteLastLine()
+	{
+		String template = speechEngine.mutableLine();
+		if (template == null)
+			return;
+		var muted = MutedLines.decode(config.mutedLines());
+		muted.add(template.trim());
+		speechEngine.noteOnScreen(null, 0);
+		speechEngine.setMutedLines(muted);
+		setConfig("mutedLines", MutedLines.encode(muted));
+		sendStatus(Resources.text("wontSayAgain"));
+	}
+
+	/** Takes one sentence off the muted list, or all of them with null. */
+	void unmute(String template)
+	{
+		var muted = MutedLines.decode(config.mutedLines());
+		if (template == null)
+			muted.clear();
+		else
+			muted.remove(template);
+		speechEngine.setMutedLines(muted);
+		setConfig("mutedLines", MutedLines.encode(muted));
+	}
 
 	/**
 	 * How many lines may wait. Two rules firing together is the case worth
@@ -7099,6 +7139,7 @@ public class FollowerPlugin extends Plugin
 			overlay.show(text, showFor);
 			onScreen = utterance;
 			onScreenSinceMs = currentTimeMillis();
+			speechEngine.noteOnScreen(text, showFor);
 			speakingUntilMs = currentTimeMillis() + showFor + SPEECH_GAP_MS;
 		}
 
@@ -7326,8 +7367,8 @@ public class FollowerPlugin extends Plugin
 	 */
 	void offerName()
 	{
-		final boolean[] named = {false};
-		final boolean[] done = {false};
+		boolean[] named = {false};
+		boolean[] done = {false};
 		chatboxPanelManager.openTextInput(Resources.text("namePrompt"))
 			.value("")
 			.charValidator(c -> nameChar((char) c))
@@ -7464,7 +7505,7 @@ public class FollowerPlugin extends Plugin
 		setConfig("firstSpawnNoticeShown", true);
 		sendStatus("Only you can see " + followerName()
 			+ Resources.text("onlyYourScreen"));
-		sendStatus("Type ::follower in chat for commands.");
+		sendStatus(Resources.text("followerPluginTypeFollowerIn"));
 	}
 
 	/**

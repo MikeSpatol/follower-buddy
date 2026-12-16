@@ -77,9 +77,12 @@ public class ThrallOnlyTest
 		int at = source.indexOf("void maybeSendThrallHint()");
 		assertTrue("the lint has lost its place", at >= 0);
 		String body = source.substring(at, source.indexOf("\n\t}", at));
-		assertTrue(body, body.contains("config.thrallOnly()\n\t\t\t? \"Untick Thrall only and Replace thralls"
-			+ " in settings to keep your own.\""));
-		assertTrue(body, body.contains(": \"Untick Replace thralls in settings to keep your own.\""));
+		assertTrue(body, body.contains("config.thrallOnly()\n\t\t\t? Resources.text(\"followerPluginUntickThrallOnly\")"));
+		assertTrue(body, body.contains(": Resources.text(\"followerPluginUntickReplaceThralls\")"));
+		assertEquals("Untick Thrall only and Replace thralls in settings to keep your own.",
+			Resources.text("followerPluginUntickThrallOnly"));
+		assertEquals("Untick Replace thralls in settings to keep your own.",
+			Resources.text("followerPluginUntickReplaceThralls"));
 	}
 
 	@Test

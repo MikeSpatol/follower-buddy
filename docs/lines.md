@@ -1,6 +1,6 @@
 # The line book
 
-Every line the follower can say, organised for review against [voice.md](voice.md). **Generated** by `tools/lines.py` from the shipped rule file - do not edit here; edit the rules and re-run. 623 rules, 2499 spoken lines, 2 dialog trees.
+Every line the follower can say, organised for review against [voice.md](voice.md). **Generated** by `tools/lines.py` from the shipped rule file - do not edit here; edit the rules and re-run. 792 rules, 2940 spoken lines, 2 dialog trees.
 
 Each entry: **when** it fires (plain English of the condition tree), **does** (anything beyond speaking), **pacing** (priority, cooldown, delay, output), then the lines. `{x}` in a line is filled at say-time.
 
@@ -8,15 +8,15 @@ Each entry: **when** it fires (plain English of the condition tree), **does** (a
 
 - [misc](#misc) - Greetings, arrivals, level-ups, firsts, the everyday spine (35 rules, 144 lines)
 - [idle](#idle) - Standing still: chatter, wondering, offers, the trail-off's subjects (45 rules, 227 lines)
-- [reactions](#reactions) - Answering the world: pets, drops, examines, bags, crowds (57 rules, 333 lines)
+- [reactions](#reactions) - Answering the world: pets, drops, examines, bags, crowds (67 rules, 401 lines)
 - [combat](#combat) - The fight from the sidelines, and its ends (12 rules, 115 lines)
 - [health](#health) - Hitpoints, prayer, poison, the warnings that must land (8 rules, 74 lines)
 - [memory](#memory) - Deaths, incidents, comforts, the things it keeps bringing up (20 rules, 87 lines)
-- [area](#area) - Places: named lines, return visits, the places it remembers (73 rules, 215 lines)
+- [area](#area) - Places: named lines, return visits, the places it remembers (88 rules, 292 lines)
 - [errand](#errand) - Its little trips: bank, altar, fire, cat, studies, explores (44 rules, 155 lines)
 - [clock](#clock) - The hour and how long we have been at it (9 rules, 39 lines)
 - [gear](#gear) - What you put on (63 rules, 147 lines)
-- [boss](#boss) - Bosses sighted and fought (56 rules, 522 lines)
+- [boss](#boss) - Bosses sighted and fought (200 rules, 818 lines)
 - [quest](#quest) - Famous quest figures nearby (166 rules, 407 lines)
 - [thrall](#thrall) - When it stands in for a thrall (3 rules, 18 lines)
 - [mimic](#mimic) - Copying your emotes (32 rules, 16 lines)
@@ -1126,6 +1126,151 @@ Each entry: **when** it fires (plain English of the condition tree), **does** (a
 - THE LUCK. Write it down, nobody will believe us.
 - It looked straight at you and chose. I'm writing that down.
 
+### `clue-done`
+
+> The game's own completion line, colour tags and all. RuneLite's ScreenshotPlugin test holds the wording: <col=3300ff>You have completed 2,823 medium Treasure Trails</col>. Game message or spam: which one it is has not been seen in game yet, so both count and a player typing it does not.
+
+- **when:** (a chat message (matching /You have completed [\d,]+ (beginner|easy|medium) Treasure Trail/) OR a chat message (matching /You have completed [\d,]+ (beginner|easy|medium) Treasure Trail/))
+- **does:** occasion (never held back)
+- **pacing:** priority 60, cooldown 1s, both
+
+- The ground always looks so ordinary just before you dig.
+- It's a strange sort of person who buries things for strangers to find.
+- Let's get something to eat before you read me another one of those.
+- A man in Ardougne found ranger boots in his. He cried.
+- I know a woman who had to blow raspberries at monkeys for hers.
+- The man dancing by himself near Draynor isn't mad, he's doing a clue.
+- I was sure it'd be by the windmill. I'm always sure it's by the windmill.
+- Do you ever wonder if whoever hid it was watching us?
+- Flared trousers. People walk the whole of Misthalin for flared trousers.
+- I'll miss it now, wandering about with a bit of paper.
+
+### `clue-done-hard`
+
+- **when:** (a chat message (matching /You have completed [\d,]+ (hard|elite) Treasure Trail/) OR a chat message (matching /You have completed [\d,]+ (hard|elite) Treasure Trail/))
+- **does:** occasion (never held back)
+- **pacing:** priority 61, cooldown 1s, both
+
+- I don't mind the riddles, it's the wizards jumping out I mind.
+- Next time one says Wilderness, I vote we pretend we can't read.
+- I wouldn't have found that in a hundred years. I think I stood on it.
+- Nobody I've asked has ever seen Uri arrive. He's just suddenly there.
+- Sit down a minute, I'm still getting over that last dig.
+- A woman in Catherby did all that and came home with purple sweets.
+- You never looked lost, even when the map was upside down.
+
+### `clue-done-master`
+
+- **when:** (a chat message (matching /You have completed [\d,]+ master Treasure Trail/) OR a chat message (matching /You have completed [\d,]+ master Treasure Trail/))
+- **does:** occasion (never held back)
+- **pacing:** priority 62, cooldown 1s, both
+
+- Watson must be lonely in that house, handing those to people like us.
+- I've heard of people giving up halfway and going to Port Sarim to fish.
+- Nobody at home would believe half of where that one took us.
+- It's odd, holding nothing but a spade after all that reading.
+- A man in Falador told me a cabbage wizard jumped him on one of these.
+- My legs have stopped asking where we're going.
+
+### `clue-first`
+
+- **when:** (a chat message (matching /You have completed 1 \w+ Treasure Trail/) OR a chat message (matching /You have completed 1 \w+ Treasure Trail/))
+- **does:** occasion (never held back)
+- **pacing:** priority 64, cooldown 1s, both
+
+- You'll remember that one long after you've sold what was in it.
+- I'd only ever heard about those from drunks in the Blue Moon Inn.
+- So that's what's in one of those.
+
+### `clue-round`
+
+- **when:** (a chat message (matching /You have completed (50|100|250|500|1,000) \w+ Treasure Trail/) OR a chat message (matching /You have completed (50|100|250|500|1,000) \w+ Treasure Trail/))
+- **does:** occasion (never held back)
+- **pacing:** priority 65, cooldown 1s, both
+
+- There are gardeners in Falador who've dug fewer holes than you.
+- I've stopped wondering what's in them, I just like the walk.
+- Do the people who write these know about you? I think they'd like you.
+- I don't recall us filling any of those holes in.
+- What did we do all day before the spade?
+
+### `clue-casket`
+
+> Reward caskets, beginner to master. The chance is rolled every tick, so 1 percent is about a minute in the bag.
+
+- **when:** a 1% roll AND inventoryhas AND NOT (in a fight)
+- **pacing:** priority 30, cooldown 1h, both
+
+- Go on, open it, I've been thinking about it since you picked it up.
+- Isn't that casket getting heavy?
+- You do know that casket opens, don't you?
+- Sorry, I keep looking at your bag. It's the casket.
+- If that casket's full of trousers I promise I'll look pleased.
+- A thief in Ardougne would've had that casket open an hour ago.
+- It could still be anything in there. I can see why you'd wait.
+- There's a banker in Varrock who never opens his, and he's miserable.
+- Give the casket a shake, at least.
+
+### `slayer-task-done`
+
+> The colour tag sits between 'completed' and the number, so a plain contains never fires. Wording from RuneLite's SlayerPlugin tests at 1.8.0, all variants in CommonActivityLinesTest. A combat task message has no number there and does not match.
+
+- **when:** (a chat message (matching /You've completed( at least)?(<[^>]*>|\s)*[\d,]+ (Wilderness )?tasks?\b/) OR a chat message (matching /You've completed( at least)?(<[^>]*>|\s)*[\d,]+ (Wilderness )?tasks?\b/))
+- **does:** occasion (never held back)
+- **pacing:** priority 60, cooldown 1s, both
+
+- I was starting to feel sorry for them by the end.
+- Funny how quickly a place goes back to being only a place.
+- I asked Vannaka once who decides the number. He just stared at me.
+- They'll have you back out tomorrow after something with more legs.
+- Can we go somewhere with a chair now?
+- Somebody has to count them. Funny it's always somebody indoors.
+- I thought it'd smell better once they were gone.
+
+### `slayer-task-done-wild`
+
+- **when:** (a chat message (matching /You've completed( at least)?(<[^>]*>|\s)*[\d,]+ Wilderness tasks?\b/) OR a chat message (matching /You've completed( at least)?(<[^>]*>|\s)*[\d,]+ Wilderness tasks?\b/))
+- **does:** occasion (never held back)
+- **pacing:** priority 61, cooldown 1s, both
+
+- I saw about one of those. I was watching for skulls the whole time.
+- Can we walk quickly and not talk until we see the ditch?
+- Nobody's shouted at us yet. I don't trust it.
+- A man at the Edgeville bank warned me about people like you.
+
+### `slayer-streak`
+
+- **when:** (a chat message (matching /You've completed(<[^>]*>|\s)*(50|100|250|500|1,000) (Wilderness )?tasks\b/) OR a chat message (matching /You've completed(<[^>]*>|\s)*(50|100|250|500|1,000) (Wilderness )?tasks\b/))
+- **does:** occasion (never held back)
+- **pacing:** priority 65, cooldown 1s, both
+
+- Do you ever dream about them? I do, and I was only watching.
+- I told them in Canifis how many you've done. They won't serve me now.
+- They keep asking, and you just pick up your things and go.
+- I think the hellhounds under Taverley know your footsteps by now.
+- Most people have a trade and a hobby. Which one's this, do you think?
+- When I was told I'd be following an adventurer I pictured more picnics.
+- Somebody must be running out of things to send you after.
+
+### `slayer-superior`
+
+> Repeats only what the game has just said in the chatbox.
+
+- **when:** (a chat message (matching /^(<[^>]*>)?A superior foe has appeared/) OR a chat message (matching /^(<[^>]*>)?A superior foe has appeared/))
+- **does:** occasion (never held back)
+- **pacing:** priority 140, cooldown 5m, both
+
+- Stay in front of me, would you, this one's enormous.
+- Every herd has one the others walk around, and here it comes.
+- Was that one here before?
+- Oh, I don't like that one at all.
+- Not that one, the big one. Oh, it's seen us.
+- I think that's what the others were hiding from.
+- Please tell me you've eaten.
+- Look at the way it's standing. The others don't stand like that.
+- If that gets past you I'm going to scream. I'm just telling you now.
+- I saw that one first and I said nothing, I'm sorry.
+
 ### `level-up-new`
 
 > R16, days 0-2: congratulations from someone still being polite about it. The familiar sibling takes over from day 3.
@@ -1967,7 +2112,7 @@ Each entry: **when** it fires (plain English of the condition tree), **does** (a
 > Encouragement during a boss fight, where the ordinary cheer stands aside.
 
 - **when:** a boss fight AND a 12% roll
-- **pacing:** priority 40, cooldown 45s
+- **pacing:** priority 40, cooldown 1m
 
 - Stay sharp.
 - Mind the big one.
@@ -3170,6 +3315,203 @@ Each entry: **when** it fires (plain English of the condition tree), **does** (a
 - Prifddinas. A city grown from crystal. Listen, it sings.
 - The elves waited a very long time for this place to stand again.
 - Sung into being, every wall of it. Try not to chip anything.
+
+### `area-civitas-illa-fortis`
+
+> Civitas illa Fortis, the capital of Varlamore.
+
+- **when:** in region 6448, 6449, 6704, 6705, 6960, 6961
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Civitas is nine hundred years old and they still sweep the steps.
+- I owe Primio a drink for bringing us all the way from Varrock.
+- Do you think their Grand Museum beats the one back in Varrock?
+- Everyone here just says Fortis, and I've started doing it too.
+- I'd like a look at the Sunrise Palace, even if it's from the gate.
+- I want to see the Colosseum before we leave, even just from the seats.
+
+### `area-cam-torum`
+
+> Cam Torum, the dwarf city under Ralos' Rise.
+
+- **when:** in region 5525, 5780, 5781, 6037
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Attala let us in, and I'd have bet on being turned away at the door.
+- A whole city under a mountain. How do they know when it's morning?
+- Somebody said their people came from Lovakengj, running from Xeric.
+- I try not to think about the Moons locked up somewhere under us.
+- I'm told they call themselves the Dwarves of Cam Torum, not Imcando.
+- I'd love to know how Teumo lost the right to let people in.
+
+### `area-aldarin`
+
+> Aldarin, the island off south-west Varlamore.
+
+- **when:** in region 5421
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Aldarin. I count three villas already and not one of them is ours.
+- I hear the Moonrise Brewery is the oldest in Varlamore.
+- Someone said the south coast is all dwarves and bandits.
+- I'd love a look at whatever the Alchemical Society is brewing.
+- Do you think the people in these villas ever cook their own dinner?
+
+### `area-auburnvale`
+
+> Auburnvale, in the Auburn Valley, Varlamore.
+
+- **when:** in region 5428, 5684
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Auburnvale. Half the trees here are new, and some of them walk.
+- The whole valley was wrecked in the War of Betrayal, they say.
+- I keep seeing animals that aren't quite there. Spirits, someone told me.
+- Do the Ents mind us cutting wood here, do you think?
+- Redwoods this big make me feel about two feet tall.
+
+### `area-tlati-rainforest`
+
+> Tlati Rainforest, Varlamore.
+
+- **when:** in region 5168
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- The Talkasti walked here from Kourend, someone said, and in this heat.
+- Is it always this wet, or did we pick a bad week?
+- Somebody said the whole of Tal Teklan is built round one temple.
+- I'd take that rowboat to Kastori over another mile of this mud.
+- Every leaf in this place is bigger than my head.
+
+### `area-ralos-rise`
+
+> Ralos' Rise, the mountain west of Civitas illa Fortis.
+
+- **when:** in region 5424, 5425, 5679, 5680, 5681, 5682
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- They say Ralos showed himself on this mountain once. Only the once.
+- The Church of Ralos and the Sect of Ranul share the summit, somehow.
+- I'm out of breath and we're not even halfway up.
+- People bless bones in a bowl up at the summit, and I'd like to watch.
+- Did you know Cam Torum's right under this mountain?
+
+### `area-hunter-guild`
+
+> Hunter Guild, Avium Savannah.
+
+- **when:** in region 6191, 6291
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Apatura runs the guild now. What would it take to get her job?
+- It was Cor Venationis once, someone told me, the Heart of the Hunt.
+- Who do you think starts all the rumours down in the Burrow?
+- Pellem's Fur Store is in here somewhere. I'm not sure I want to look.
+- I'd quite like a quetzal whistle, and it's only ten rumours away.
+
+### `area-fortis-colosseum`
+
+> Fortis Colosseum, east of Civitas illa Fortis.
+
+- **when:** in region 7216, 7316
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Twelve waves and then Sol Heredit. I'll be up in the seats, cheering.
+- They killed convicts for Ralos on this cliff once, someone said.
+- Does Minimus ever fight, do you think, or just watch?
+- I'd love to see our names on that scoreboard just once.
+- They say Tullus built this so the blood would count for Ralos.
+
+### `area-stranglewood`
+
+> The Stranglewood, south of Mount Quidamortem.
+
+- **when:** in region 4403, 4404, 4659, 4660, 4661, 4916
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Everything in this wood has the Strangler in it, the trees and all.
+- Somebody said the Old Ones made this by accident, playing with souls.
+- Vardorvis is out at the ritual site. I'd rather we went round.
+- Does my arm look strange to you? Be honest.
+- I keep checking my hands for vines.
+
+### `area-tithe-farm`
+
+> Tithe Farm, Hosidius.
+
+- **when:** in region 7222
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Golovanova, Bologano, Logavano. Who names these seeds?
+- How many watering cans did we bring? I lost count at six.
+- The leprechaun only holds one watering can. I asked.
+- I never get tired of the sound of a full sack landing.
+- My back aches just watching you plant all these.
+
+### `area-soul-wars`
+
+> Soul Wars, on the Isle of Souls. Reads the loaded map regions so it is heard inside the instance; no other place is near enough to be loaded with it.
+
+- **when:** in region 8493, 8748, 8749, 9005
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- Red or blue today? I only care which side has the shorter walk.
+- Is Nomad a name or a job, do you think?
+- Fifteen minutes to knock their Avatar down more than they knock ours.
+- What does a soul fragment feel like, I wonder?
+- The Isle of Souls. Even the name makes my neck prickle.
+
+### `area-giants-foundry`
+
+> Giants' Foundry, under the Giants' Plateau. Reads the loaded map regions so it is heard inside the instance; no other place is near enough to be loaded with it.
+
+- **when:** in region 13491
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- I'd love to see a giant swing one of Kovac's swords.
+- It's hot enough in here to bake bread on the walls.
+- A Narrow Spiked sword. Who comes up with these names?
+- Mixing your metals makes a better sword, or so I'm told.
+- I'd hate to drop one of those moulds on my foot.
+
+### `area-hallowed-sepulchre`
+
+> Hallowed Sepulchre, beneath Darkmeyer. Reads the loaded map regions so it is heard inside the instance; no other place is near enough to be loaded with it.
+
+- **when:** in region 8797, 9051, 9052, 9053, 9054, 9309, 9563, 9565, 9821, 10074, 10075, 10077
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- I'm keeping my voice down with half of Hallowvale buried here.
+- Someone said no vampyre has ever got past the traps down here.
+- Every coffin you open, I say sorry to whoever's in it.
+- Five floors of this. How far down do you want to go today?
+- Darkmeyer's right above us. I can't decide which is worse.
+
+### `area-last-man-standing`
+
+> Last Man Standing, on its islands. Reads the loaded map regions so it is heard inside the instance; no other place is near enough to be loaded with it.
+
+- **when:** in region 13658, 13659, 13660, 13914, 13915, 13916, 13918, 13919, 13920, 14174, 14175, 14176, 14430, 14431, 14432
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- They take all your things before the island. I'd want a receipt.
+- Desert Island or Wild Varrock, which do you reckon?
+- Twenty-odd people, one island, one left standing. I like your odds.
+- The fog comes in after a minute, and I'll be heading for the middle.
+- Have you found a bloody key yet?
+
+### `area-mahogany-homes`
+
+> Mahogany Homes: one of its four contractors (Amy, Marlo, Ellie, Angelo) comes into view.
+
+- **when:** Amy, Marlo, Ellie, Angelo appearing
+- **pacing:** priority 40, cooldown 30m, delay 2 ticks, overhead
+
+- I wonder whose house Mahogany Homes is fixing up today.
+- I never know which jobs want a steel bar as well as the planks.
+- Is it strange that I like seeing inside other people's houses?
+- Somebody in this town has a wobbly table and it's our problem now.
+- Amy's got contractors in four different towns now.
 
 ### `return-visit`
 
@@ -5541,6 +5883,1598 @@ Each entry: **when** it fires (plain English of the condition tree), **does** (a
 - {hp} HP is not a plan, {player}. Heal or go.
 - Eat. That thing has more left than you do.
 - {hp} HP against that? Eat first, be brave after.
+
+### `boss-tempoross-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Tempoross appearing
+- **does:** occasion (never held back); once ever
+- **pacing:** priority 90, cooldown 1h, both
+
+- Nobody said the fishing trip came with its own storm.
+- Is the sea supposed to shout at us like that?
+
+### `boss-tempoross-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Tempoross appearing AND 1+ days after `boss-tempoross-new` was said
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I'm tying myself to the same mast as last time.
+- My hair never really dried out after the last Tempoross.
+
+### `boss-tempoross-fight`
+
+> C3 boss lines, round 3 (D27 to D32). [unverified] Its attacks are waves and fires rather than hits, so this may never be said.
+
+- **when:** taking 15+ damage AND a 50% roll AND Tempoross within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I lost sight of you in the spray for a second there.
+- Was that the storm hitting you, or one of the fires?
+
+### `boss-tempoross-kill`
+
+> C3 boss lines, round 3 (D27 to D32). Tempoross is subdued, never killed, so this answers the game's "Your subdued Tempoross count is" message (the kill count pattern's wording).
+
+- **when:** killcount
+- **does:** mood +18; occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, delay 3-5 ticks, both
+
+- It's gone quiet, and I don't trust Tempoross when it's quiet.
+- Can we cook what's left of the harpoonfish before we go?
+
+### `boss-hespori-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Hespori appearing AND NOT (kill:hespori count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- You grew this Hespori on purpose?
+- I've never had a plant look back at me before.
+
+### `boss-hespori-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Hespori appearing AND kill:hespori count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Another Hespori, and I'm keeping my eye on the buds.
+- I still don't trust the roots on these things.
+
+### `boss-hespori-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Hespori within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I can't tell from here whether the roots have got you.
+- That plant hits harder than anything in my garden ever did.
+
+### `boss-hespori-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I'm telling everyone at the Farming Guild you did that.
+- I'd like to keep a leaf, if nobody minds.
+
+### `boss-royal-titans-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Branda the Fire Queen, Eldric the Ice King appearing AND NOT (kill:branda the fire queen count at 1+ OR kill:eldric the ice king count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Two of them, one on fire and the other frozen solid?
+- I don't know whether to wrap up warm or take my coat off.
+- Someone told me Branda and Eldric can't stand each other.
+
+### `boss-royal-titans-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Branda the Fire Queen, Eldric the Ice King appearing AND (kill:branda the fire queen count at 1+ OR kill:eldric the ice king count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I can never decide which one I like less, but today it's Eldric.
+- My eyebrows still haven't grown back from Branda.
+- I'm standing on the cold side this time, over by Eldric.
+
+### `boss-royal-titans-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Branda the Fire Queen, Eldric the Ice King within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Fire or ice, you look awful either way.
+- I felt the heat off Branda from over here.
+- I didn't think Eldric could hit that hard.
+
+### `boss-royal-titans-kill`
+
+> C3 boss lines, round 3 (D27 to D32). Said when the first of the two dies, at most once an hour.
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- One of them's down, and I'll cheer properly when it's both.
+- I can't tell if it just got warmer in here or colder.
+- I'm hoping for the prayer scroll. Is that greedy of me?
+
+### `boss-blood-moon-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Blood Moon appearing AND NOT (kill:blood moon count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Please tell me that's paint she's standing in.
+- Is this the moon they keep locked up in Neypotzli?
+
+### `boss-blood-moon-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Blood Moon appearing AND kill:blood moon count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Last time she healed off every hit she landed on you.
+- It's the Blood Moon, so I'm watching out for the jaguars.
+
+### `boss-blood-moon-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Blood Moon within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- She's healing off you, I can see it from here.
+- Where did that jaguar come from?
+
+### `boss-blood-moon-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- Do we walk through the blood, or wait for it to dry?
+- One moon down, and I'm not ready for the other two yet.
+
+### `boss-blue-moon-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Blue Moon appearing AND NOT (kill:blue moon count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Did it just get very cold, or is that me?
+- I bet this Blue Moon doesn't serve ale like the one in Varrock.
+
+### `boss-blue-moon-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Blue Moon appearing AND kill:blue moon count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Last time your hands froze up and I couldn't do a thing.
+- I've brought nothing warm again, and I never learn.
+
+### `boss-blue-moon-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Blue Moon within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Your hands are freezing up again, punch the ice!
+- That was one of the Blue Moon's ice spikes, wasn't it?
+
+### `boss-blue-moon-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I want to light every brazier on the way out.
+- I'm buying you a drink at the Blue Moon Inn after that.
+
+### `boss-eclipse-moon-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Eclipse Moon appearing AND NOT (kill:eclipse moon count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- It's so dark in here I can barely see you.
+- Apparently someone built Neypotzli just to keep her in.
+
+### `boss-eclipse-moon-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Eclipse Moon appearing AND kill:eclipse moon count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I always lose track of which Eclipse Moon is the real one.
+- My eyes still sting from the last time she blinded us.
+
+### `boss-eclipse-moon-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Eclipse Moon within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I can't keep up with which one's real and which one's a copy.
+- Are you still standing? I can't see a thing.
+
+### `boss-eclipse-moon-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- Is the light coming back, or is that just me?
+- I'm still not sure any of the copies were real.
+
+### `boss-doom-of-mokhaiotl-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Doom of Mokhaiotl appearing AND NOT (kill:doom of mokhaiotl count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- What is that? It looks like a beetle that never stopped growing.
+- Word is the Doom just digs deeper whenever it loses.
+
+### `boss-doom-of-mokhaiotl-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Doom of Mokhaiotl appearing AND kill:doom of mokhaiotl count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I lost count of the delve levels last time we came down.
+- I've been dreaming about those legs since the last Doom.
+
+### `boss-doom-of-mokhaiotl-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Doom of Mokhaiotl within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I didn't even see it move.
+- {damage}, from a bug?
+
+### `boss-doom-of-mokhaiotl-kill`
+
+> C3 boss lines, round 3 (D27 to D32). [unverified] It goes down to the next delve level rather than dying, so this may be said at each level or not at all.
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- It's going further down, isn't it, and we're following.
+- Do we really have to follow the Doom down there?
+
+### `boss-dagannoth-kings-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Dagannoth Rex, Dagannoth Prime, Dagannoth Supreme appearing AND NOT (kill:dagannoth rex count at 1+ OR kill:dagannoth prime count at 1+ OR kill:dagannoth supreme count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Three of them at once, and I don't know which one to hide from.
+- I heard one of these Kings drops the berserker ring.
+- So that's what lives down the ladder. I wish I hadn't asked.
+
+### `boss-dagannoth-kings-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Dagannoth Rex, Dagannoth Prime, Dagannoth Supreme appearing AND (kill:dagannoth rex count at 1+ OR kill:dagannoth prime count at 1+ OR kill:dagannoth supreme count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Rex, Prime and Supreme, and I still mix up the last two.
+- To me, Supreme's shots still sound like a wave spell.
+- Do you still fight Rex with magic? I would.
+
+### `boss-dagannoth-kings-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Dagannoth Rex, Dagannoth Prime, Dagannoth Supreme within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I couldn't tell you which King that was.
+- That sounded like Supreme, like a wave coming in.
+- Are they taking turns on you?
+
+### `boss-dagannoth-kings-kill`
+
+> C3 boss lines, round 3 (D27 to D32). Said when the first of the three dies, at most once an hour.
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- One King down, and I've lost track of which is which.
+- I want to see a berserker ring up close, if one drops.
+- Is that the last King, or are we still going?
+
+### `boss-tormented-demon-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Tormented Demon appearing AND NOT (kill:tormented demon count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- It looks like it hurts all the time, poor creature.
+- They say Lucien was the one who brought these here.
+
+### `boss-tormented-demon-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Tormented Demon appearing AND kill:tormented demon count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I haven't forgotten these demons switching prayers on you.
+- I still feel a bit sorry for every Tormented Demon we meet.
+
+### `boss-tormented-demon-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Tormented Demon within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- That fire bomb landed right where you were standing.
+- Is this one angrier than the last, or is it me?
+
+### `boss-tormented-demon-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I hope it's out of pain now, I really do.
+- I'd rather not know how many more there are in that temple.
+
+### `boss-gemstone-crab-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Gemstone Crab appearing
+- **does:** occasion (never held back); once ever
+- **pacing:** priority 90, cooldown 1h, both
+
+- Is it some kind of party, everyone hitting the crab?
+- I honestly can't tell if that's a crab or a rock with legs.
+
+### `boss-gemstone-crab-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Gemstone Crab appearing AND 1+ days after `boss-gemstone-crab-new` was said
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I wonder which mine the crab will dig to next.
+- I've stopped being scared of the Gemstone Crab.
+
+### `boss-gemstone-crab-fight`
+
+> C3 boss lines, round 3 (D27 to D32). [unverified] Its hits are weak, so this may never be said.
+
+- **when:** taking 15+ damage AND a 50% roll AND Gemstone Crab within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I thought the crab barely hit anyone.
+- I'd keep quiet about being hurt by a crab, if I were you.
+
+### `boss-gemstone-crab-kill`
+
+> C3 boss lines, round 3 (D27 to D32). The crab digs away when its health bar runs out. Whether the game reports that as a death is [unverified]; the burrow message reaches only players standing under it (OSRS wiki). No despawn listener: see FloodEventGatingTest.
+
+- **when:** (a kill OR a chat message (matching /The burrowing crab forces you out of its way/) OR a chat message (matching /The burrowing crab forces you out of its way/))
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- There it goes into the ground, and now we mine the shell.
+- I wonder where in Varlamore it'll come up next.
+
+### `boss-shellbane-gryphon-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Shellbane Gryphon appearing AND NOT (kill:shellbane gryphon count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Who let a gryphon loose on the Great Conch?
+- You need a tortugan shield for this one, I heard.
+
+### `boss-shellbane-gryphon-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Shellbane Gryphon appearing AND kill:shellbane gryphon count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I hope you brought the shield, I remember its melee without one.
+- Still the biggest bird I've ever seen, and I've looked.
+
+### `boss-shellbane-gryphon-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Shellbane Gryphon within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- That one looked like it went right through the shield.
+- I felt that one in my own ribs.
+
+### `boss-shellbane-gryphon-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I'm telling everyone on the Conch it was you.
+- Can I keep one of the feathers?
+
+### `boss-maggot-king-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Maggot King appearing AND NOT (kill:maggot king count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I don't like how that body's moving on its own.
+- There's a scoreboard for the Maggot King outside, someone said.
+
+### `boss-maggot-king-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Maggot King appearing AND kill:maggot king count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I remember melee doing nothing to the Maggot King at first.
+- I start itching the moment we get near Sangvesti now.
+
+### `boss-maggot-king-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Maggot King within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Something's crawling out of it and I can't look.
+- I can't believe a sack of maggots hit you that hard.
+
+### `boss-maggot-king-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- Are the maggots dead too, or just the body?
+- Can we look at the scoreboard on the way out?
+
+### `boss-mimic-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** The Mimic appearing AND NOT (kill:the mimic count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Since when do caskets have teeth?
+- Isn't this the thing Watson keeps upstairs?
+
+### `boss-mimic-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** The Mimic appearing AND kill:the mimic count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I'm never opening a casket again without poking it first.
+- I still flinch every time a casket creaks.
+
+### `boss-mimic-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND The Mimic within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- It hit you with a candy, and it hit like a brick.
+- A box shouldn't be able to do that.
+
+### `boss-mimic-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- Is it just a box again now? Can I poke it?
+- I want to see if it was teeth all the way down.
+
+### `boss-deranged-archaeologist-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Deranged Archaeologist appearing AND NOT (kill:deranged archaeologist count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- What did we do to make him shout about reading?
+- He's like the Crazy archaeologist in the Wilderness, only muddier.
+
+### `boss-deranged-archaeologist-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Deranged Archaeologist appearing AND kill:deranged archaeologist count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- He's still telling people to learn to read, and I can read.
+- Those exploding books are why I'm staying behind you.
+
+### `boss-deranged-archaeologist-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Deranged Archaeologist within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Who throws a book that explodes?
+- He throws those books like he means it.
+
+### `boss-deranged-archaeologist-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I wonder if he ever learned to read himself.
+- I heard he sometimes drops a steel ring.
+
+### `boss-ahrim-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Ahrim the Blighted appearing AND NOT (kill:ahrim the blighted count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- He doesn't look pleased to see us.
+- They say Ahrim's the oldest of the six, and he looks it.
+
+### `boss-ahrim-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Ahrim the Blighted appearing AND kill:ahrim the blighted count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Middle mound means Ahrim, and I'm getting good at this.
+- I still feel weak from his spell the last time.
+
+### `boss-ahrim-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Ahrim the Blighted within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- You've gone pale, was that a spell?
+- For the oldest of them, he hits awfully hard.
+
+### `boss-ahrim-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- That's one brother down for today.
+- Off back to sleep with you, Ahrim.
+
+### `boss-dharok-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Dharok the Wretched appearing AND NOT (kill:dharok the wretched count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I heard Dharok hits harder the more you hurt him.
+- The big one's looking right at you.
+
+### `boss-dharok-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Dharok the Wretched appearing AND kill:dharok the wretched count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- North-east mound. I knew it'd be Dharok.
+- He hit harder the lower he got, and I hated watching it.
+
+### `boss-dharok-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Dharok the Wretched within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- {damage}, and he's getting stronger as he goes.
+- Please tell me your melee prayer is on.
+
+### `boss-dharok-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- He's down, and I can breathe again.
+- Was I right that Dharok hit harder at the end?
+
+### `boss-guthan-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Guthan the Infested appearing AND NOT (kill:guthan the infested count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- It hardly seems fair that he heals when he hits you.
+- Somebody said Guthan's the third oldest.
+
+### `boss-guthan-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Guthan the Infested appearing AND kill:guthan the infested count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I'm counting how much Guthan heals back this time.
+- I'm standing further back from that spear of his.
+
+### `boss-guthan-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Guthan the Infested within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- And he's just healed off that, hasn't he?
+- He keeps poking you with that spear of his.
+
+### `boss-guthan-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I swear Guthan was healing right up to the end.
+- I hope he stays down. He looked like he might not.
+
+### `boss-karil-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Karil the Tainted appearing AND NOT (kill:karil the tainted count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Who's that shooting at you from back there?
+- I heard Karil makes your legs heavy.
+
+### `boss-karil-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Karil the Tainted appearing AND kill:karil the tainted count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- My legs still feel slow from the last time I saw Karil.
+- I always mix up whether Karil's is the south mound.
+
+### `boss-karil-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Karil the Tainted within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I didn't even see that one coming.
+- He's shooting from right there, is your missile prayer on?
+
+### `boss-karil-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- No more shooting, and I can stand up straight now.
+- Has your Agility come back now he's gone?
+
+### `boss-torag-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Torag the Corrupted appearing AND NOT (kill:torag the corrupted count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- He's going to hit you with hammers?
+- Apparently Torag's the easy one. I'll believe that when I see it.
+
+### `boss-torag-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Torag the Corrupted appearing AND kill:torag the corrupted count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- My feet are already tired, and it's only Torag.
+- Of all six, Torag's the one I mind least.
+
+### `boss-torag-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Torag the Corrupted within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Those hammers aren't just for show, are they?
+- I'm out of breath just watching you.
+
+### `boss-torag-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- He's taken all the run out of me, can we rest a minute?
+- I said he was the easy one. Didn't I say?
+
+### `boss-verac-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Verac the Defiled appearing AND NOT (kill:verac the defiled count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I heard prayers don't stop Verac.
+- He doesn't look like the youngest of anything.
+
+### `boss-verac-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Verac the Defiled appearing AND kill:verac the defiled count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I remember Verac hitting straight through your prayers.
+- I've never liked him, your armour does nothing against him.
+
+### `boss-verac-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Verac the Defiled within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- How does he keep hitting through your prayer?
+- Your armour didn't help at all with that one.
+
+### `boss-verac-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I'm glad Verac's down, since prayers never stopped him.
+- Is Verac the last of them, or is there another?
+
+### `boss-tekton-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Tekton appearing AND NOT (kill:tekton count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Is he working at an anvil in the middle of a fight?
+- Someone said Tekton made these chambers himself.
+
+### `boss-tekton-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Tekton appearing AND kill:tekton count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I can hear Tekton's anvil in my sleep.
+- He'll keep going back to the anvil to fix himself up.
+
+### `boss-tekton-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Tekton within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Was that Tekton or the sparks off the lava?
+- He hits like he's trying to forge you into something.
+
+### `boss-tekton-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I heard Tekton had children once, and I hope it's not true.
+- No more anvil. I can finally hear myself think.
+
+### `boss-vasa-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Vasa Nistirio appearing AND NOT (kill:vasa nistirio count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Is he made of rock, or is that crystal growing out of him?
+- They say Vasa was a high priest once.
+
+### `boss-vasa-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Vasa Nistirio appearing AND kill:vasa nistirio count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Here's Vasa, ready to teleport you all over the room.
+- I'm watching the crystals this time, and you watch him.
+
+### `boss-vasa-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Vasa Nistirio within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Where did he just send you?
+- {damage}, from a lump of crystal.
+
+### `boss-vasa-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I'm not touching Vasa to find out if he's just rock now.
+- I'll miss nothing about this room. Not one crystal.
+
+### `boss-vanguard-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Vanguard appearing AND NOT (kill:vanguard count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Are the three of them going to take turns?
+- Weren't these Xeric's commanders, once?
+
+### `boss-vanguard-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Vanguard appearing AND kill:vanguard count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I remember the Vanguards hiding in their shells.
+- You had to keep them all at about the same health, didn't you?
+
+### `boss-vanguard-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Vanguard within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Those rocks came up right under you.
+- They all look the same to me, which one hit you?
+
+### `boss-vanguard-kill`
+
+> C3 boss lines, round 3 (D27 to D32). There are three; this is said when the first of them dies, at most once an hour.
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- One Vanguard's down, and the others won't be far behind.
+- Back in their shells for good, I hope.
+
+### `boss-vespula-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Vespula appearing AND NOT (kill:vespula count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Is that a wasp the size of a cart?
+- Apparently Vespula came through a tear from the Abyss.
+
+### `boss-vespula-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Vespula appearing AND kill:vespula count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I'm watching the grubs, I remember what they turn into.
+- I've hated that buzzing since the first time I heard it.
+
+### `boss-vespula-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Vespula within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- That sting's going to poison you, isn't it?
+- I think Vespula's getting tired.
+
+### `boss-vespula-kill`
+
+> C3 boss lines, round 3 (D27 to D32). [unverified] The room ends when the abyssal portal dies; if Vespula doesn't die, this moves to the portal.
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- Is it over? I can still hear buzzing.
+- Can we please get away from the grubs now?
+
+### `boss-muttadile-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Muttadile appearing AND NOT (kill:muttadile count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Someone told me the Muttadile started out as a stray dog.
+- There's a bigger one in the water. I just saw it move.
+
+### `boss-muttadile-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Muttadile appearing AND kill:muttadile count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I always check the water first now, after the last Muttadile.
+- Do they still run off to eat from the meat tree?
+
+### `boss-muttadile-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Muttadile within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I didn't see the big one come out of the water.
+- Those jaws are bigger than they look.
+
+### `boss-muttadile-kill`
+
+> C3 boss lines, round 3 (D27 to D32). There are two; this is said when the first of them dies, at most once an hour.
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- Was that the big one or the little one?
+- Poor dog. It never asked for any of this.
+
+### `boss-ice-demon-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Ice demon appearing AND NOT (kill:ice demon count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- No wonder it's cold, it's a demon made of ice.
+- I'll hold my hands over those braziers once they're lit.
+
+### `boss-ice-demon-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Ice demon appearing AND kill:ice demon count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Lighting the braziers is the one part of this I like.
+- I'd have brought a scarf if I'd known it was the ice demon.
+
+### `boss-ice-demon-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Ice demon within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- That one froze my teeth, and it didn't even hit me.
+- I can't tell if you're frozen or just shivering.
+
+### `boss-ice-demon-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- Can we stand by the braziers a bit longer?
+- I'm warm again, mostly. My toes aren't.
+
+### `boss-skeletal-mystic-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Skeletal Mystic appearing AND NOT (kill:skeletal mystic count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Who teaches a skeleton magic?
+- I can't count them, they keep shuffling about.
+
+### `boss-skeletal-mystic-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Skeletal Mystic appearing AND kill:skeletal mystic count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- These mystics can hit you from right across the room.
+- I've seen enough bones today, thank you.
+
+### `boss-skeletal-mystic-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Skeletal Mystic within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Were they casting from all the way over there?
+- It's always the bony ones that hit hardest.
+
+### `boss-skeletal-mystic-kill`
+
+> C3 boss lines, round 3 (D27 to D32). There are several; this is said when the first of them dies, at most once an hour.
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- One less skeleton for Xeric, then.
+- I'd like to never hear bones rattle again.
+
+### `boss-maiden-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** The Maiden of Sugadinti appearing AND NOT (kill:the maiden of sugadinti count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- There's blood everywhere already, and she's only the first.
+- I heard her name was Serafina, before all this.
+
+### `boss-maiden-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** The Maiden of Sugadinti appearing AND kill:the maiden of sugadinti count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I'm not stepping in anything red near the Maiden.
+- The little ones will be crawling over to heal her again.
+
+### `boss-maiden-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND The Maiden of Sugadinti within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Did you step in the blood?
+- Those things are healing her, freeze them!
+
+### `boss-maiden-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I keep thinking about Serafina's brother.
+- One room down. I'm not counting the rest yet.
+
+### `boss-bloat-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Pestilent Bloat appearing AND NOT (kill:pestilent bloat count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Why's he walking round in a square?
+- I heard he's made of an ogre and an apple pie. Why the pie?
+
+### `boss-bloat-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Pestilent Bloat appearing AND kill:pestilent bloat count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I can smell the Bloat from here.
+- I remember waiting ages for him to stop walking.
+
+### `boss-bloat-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Pestilent Bloat within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I felt the floor shake when he stomped.
+- He was looking right at you when the flies came.
+
+### `boss-bloat-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- Has anyone got something that smells nice?
+- Is the Bloat properly finished this time?
+
+### `boss-nylocas-vasilias-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Nylocas Vasilias appearing AND NOT (kill:nylocas vasilias count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Why is it changing colour?
+- So all those little ones were just the warm-up?
+
+### `boss-nylocas-vasilias-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Nylocas Vasilias appearing AND kill:nylocas vasilias count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Blue for magic, green for ranged. I've been practising.
+- I remember it hitting back when you used the wrong style.
+
+### `boss-nylocas-vasilias-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Nylocas Vasilias within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I think it just bounced that one back at you.
+- Did it change again while I blinked?
+
+### `boss-nylocas-vasilias-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I lost track of what colour the Nylocas was at the end.
+- My eyes hurt from all the colours, and I'm glad that's done.
+
+### `boss-sotetseg-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Sotetseg appearing AND NOT (kill:sotetseg count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Somehow it's worse that Sotetseg doesn't move.
+- They say it's a dark beast gone bad, so does it count for Slayer?
+
+### `boss-sotetseg-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Sotetseg appearing AND kill:sotetseg count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I remember someone being pulled into the Shadow Realm.
+- It never moves, I remember. It doesn't need to.
+
+### `boss-sotetseg-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Sotetseg within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Wasn't that one meant to be shared out?
+- That went right through you, is your magic prayer on?
+
+### `boss-sotetseg-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I don't think Sotetseg moved once, the whole fight.
+- I'm glad it doesn't count for Slayer, I'd never come back.
+
+### `boss-xarpus-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Xarpus appearing AND NOT (kill:xarpus count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Is that a giant bat, or what's left of one?
+- I heard Xarpus is the last one of its kind.
+
+### `boss-xarpus-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Xarpus appearing AND kill:xarpus count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I'm not looking wherever Xarpus is looking.
+- We stood on the exhumed patches to stop it, didn't we?
+
+### `boss-xarpus-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Xarpus within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- It was looking right at you, I'd move if I were you.
+- It looks like it's spitting at you.
+
+### `boss-xarpus-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I heard a Drakan caught it and brought it here.
+- Was that really the last one ever?
+
+### `boss-akkha-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Akkha appearing AND NOT (kill:akkha count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Is he really changing his style every few hits?
+- He served Het, they say, until Het walked away from him.
+
+### `boss-akkha-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Akkha appearing AND kill:akkha count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I'm counting Akkha's shadows this time.
+- You stood very still for him before, and so did I.
+
+### `boss-akkha-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Akkha within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Was that one of his shadows?
+- He switched styles again and you didn't see it coming.
+
+### `boss-akkha-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- End of the Path of Het. I'll take it.
+- I almost feel bad for him. Almost.
+
+### `boss-baba-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Ba-Ba appearing AND NOT (kill:ba-ba count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- That's the biggest monkey I've ever seen.
+- I can hear something rolling, can you?
+
+### `boss-baba-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Ba-Ba appearing AND kill:ba-ba count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I keep one eye on the ceiling whenever it's Ba-Ba.
+- The boulders roll down in rows here, I haven't forgotten.
+
+### `boss-baba-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Ba-Ba within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Where did that boulder come from?
+- I saw a shadow on the ground just before it hit you.
+
+### `boss-baba-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- I heard Amascut promised her she'd live forever. Didn't work.
+- Do the monkeys on Ape Atoll know about her?
+
+### `boss-kephri-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Kephri appearing AND NOT (kill:kephri count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Is that a beetle with a shield made of more beetles?
+- Apparently Kephri's the last dawn scarab there is.
+
+### `boss-kephri-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Kephri appearing AND kill:kephri count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I'm not going anywhere near Kephri's dung.
+- I remember the swarms flying in to shield her.
+
+### `boss-kephri-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Kephri within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- Since when can a beetle throw fireballs?
+- I can hear the swarms coming back.
+
+### `boss-kephri-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- She really was the last of them, wasn't she?
+- I'd like to never see dung again, if that's all right.
+
+### `boss-zebak-new`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Zebak appearing AND NOT (kill:zebak count at 1+)
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- That crocodile looks starving.
+- Someone said Zebak can live forever but never eat.
+
+### `boss-zebak-seen`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** Zebak appearing AND kill:zebak count at 1+
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- I'll hide behind the stones and you fight Zebak.
+- My boots still have holes from Zebak's acid.
+
+### `boss-zebak-fight`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** taking 15+ damage AND a 50% roll AND Zebak within 12 tiles, in sight
+- **does:** occasion (never held back)
+- **pacing:** priority 90, cooldown 1h, both
+
+- That was acid, get behind a stone!
+- I thought you were covered, did that come through a gap?
+
+### `boss-zebak-kill`
+
+> C3 boss lines, round 3 (D27 to D32).
+
+- **when:** a kill
+- **does:** mood +18; occasion (never held back); marks this place: 'you put the {npc} down'
+- **pacing:** priority 90, cooldown 1h, delay 6-8 ticks, both
+
+- Is he still hungry, even now?
+- He guarded his god right to the end. I'll give him that.
 
 ### `kill-boss-celebrate`
 

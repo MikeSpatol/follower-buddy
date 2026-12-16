@@ -73,7 +73,6 @@ class RuleLoader extends MergingLoader<RuleFile>
 		super(gson, RuleFile.class, FILE_NAME, BASE_FILE, "rules", "rules");
 	}
 
-	@Override
 	boolean upToDate(byte[] shipped) throws IOException
 	{
 		var stampFile = file.resolveSibling(MERGE_STAMP);
@@ -81,7 +80,6 @@ class RuleLoader extends MergingLoader<RuleFile>
 			new String(Files.readAllBytes(stampFile), StandardCharsets.UTF_8));
 	}
 
-	@Override
 	void merged(byte[] shipped) throws IOException
 	{
 		Files.write(file.resolveSibling(MERGE_STAMP), mergeStamp(shipped).getBytes(StandardCharsets.UTF_8));
@@ -116,7 +114,6 @@ class RuleLoader extends MergingLoader<RuleFile>
 	 * phrases.json.bak, and new nickname hooks arrive as before, as do new
 	 * place names - existing keys are the user's to keep.
 	 */
-	@Override
 	void merge(JsonObject bundled, JsonObject ours, JsonObject base) throws IOException
 	{
 		// A rule missing from the base is judged by mergeRule without one.
@@ -242,7 +239,6 @@ class RuleLoader extends MergingLoader<RuleFile>
 	 * to date: 1.3.0's two rules that 1.4.0 retuned, and every rule of a file
 	 * older than 1.3.0, which lacks rules 1.4.0 added. Null when nothing fits.
 	 */
-	@Override
 	JsonObject unrecordedBase(JsonObject ours)
 	{
 		var shipped = resource(UNRECORDED_BASE);
@@ -289,19 +285,16 @@ class RuleLoader extends MergingLoader<RuleFile>
 			+ " " + Files.exists(baseFile);
 	}
 
-	@Override
 	int size()
 	{
 		return rules.size();
 	}
 
-	@Override
 	void unreadable(List<String> problems)
 	{
 		apply(Collections.emptyList(), problems, "read error");
 	}
 
-	@Override
 	void load(RuleFile parsed, List<String> problems)
 	{
 		if (parsed.version != RuleFile.SUPPORTED_VERSION)

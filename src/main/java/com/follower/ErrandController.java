@@ -661,16 +661,7 @@ class ErrandController
 	 * with lifecycle promises, and this is where a test can inject the thing
 	 * the fake scene cannot provide.
 	 */
-	boolean beginStudyAt(WorldPoint target, String objectName)
-	{
-		return beginSiteVisit(STUDY, target, siteKey("study", objectName));
-	}
 
-	/** The explore twin of {@link #beginStudyAt}, and a test seam for the same reason. */
-	boolean beginExploreAt(WorldPoint target, String objectName)
-	{
-		return beginSiteVisit(EXPLORE, target, siteKey("explore", objectName));
-	}
 
 	/**
 	 * The shared trip to a named thing: beside it, facing it, announced by

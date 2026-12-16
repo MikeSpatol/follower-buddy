@@ -81,7 +81,7 @@ class Crossing
 	Crossing(List<Frame> frames, int[] normal)
 	{
 		if (frames == null || frames.isEmpty())
-			throw new IllegalArgumentException("a crossing has at least one frame");
+			throw new IllegalArgumentException(Resources.text("crossingACrossingHas"));
 		// Rebased so the first frame is time zero whatever clock recorded it.
 		zero = frames.get(0).atMs;
 		this.frames = new ArrayList<>(frames.size());

@@ -42,7 +42,6 @@ class EaseInOutController extends AnimationController
 		this.standingPose = standingPose;
 	}
 
-	@Override
 	public void tick(int ticks)
 	{
 		super.tick(ticks);
@@ -56,7 +55,6 @@ class EaseInOutController extends AnimationController
 		return Math.max(0f, Math.min(1f, Math.min(elapsed, remaining) / (float) EASE_CYCLES));
 	}
 
-	@Override
 	public Model animate(Model model, AnimationController other)
 	{
 		var animation = getAnimation();

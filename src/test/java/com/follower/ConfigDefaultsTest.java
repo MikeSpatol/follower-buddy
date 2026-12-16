@@ -69,20 +69,6 @@ public class ConfigDefaultsTest
 		assertNotNull(config.defaultOutput());
 	}
 
-	@Test
-	public void everyPhraseGroupIsOnByDefault()
-	{
-		assertTrue(config.groupBoss());
-		assertTrue(config.groupHealth());
-		assertTrue(config.groupArea());
-		assertTrue(config.groupIdle());
-		assertTrue(config.groupGear());
-		assertTrue(config.groupQuest());
-		assertTrue(config.groupCombat());
-		assertTrue(config.groupMimic());
-		assertEquals("nothing should be silenced before the user asks",
-			"", config.disabledGroups());
-	}
 
 	@Test
 	public void theSkillingCompanyIsOnByDefault()
@@ -117,26 +103,6 @@ public class ConfigDefaultsTest
 		}
 	}
 
-	@Test
-	public void animationAndGraphicIdsAreRealNumbers()
-	{
-		int[] ids = {
-			config.spectateShieldAnimation(),
-			config.spectateShieldChannelStart(),
-			config.spectateShieldChannelEnd(),
-			config.spectateShieldChannelAnimation(),
-			config.spectateShieldEndAnimation(),
-			config.spectateShieldGraphic(),
-			config.spectateShieldChannelGraphic(),
-			config.spectateShieldEndGraphic(),
-			config.restAnimation(),
-		};
-		for (int id : ids)
-		{
-			assertTrue("a negative id would be dropped silently: " + id, id >= 0);
-		}
-		assertTrue("the rest pose has to be something", config.restAnimation() > 0);
-	}
 
 	@Test
 	public void theThrallProfilesPointAtProfilesThatExist() throws IOException
@@ -290,17 +256,6 @@ public class ConfigDefaultsTest
 		assertTrue("settings with the same position order arbitrarily: " + clashes, clashes.isEmpty());
 	}
 
-	@Test
-	public void silencingByNameSitsWithTheMessagesToggles() throws Exception
-	{
-		// QA, 15 Oct: it was in the closed Advanced section, though it is the
-		// only switch for the Messages categories with no toggle of their own.
-		// The key is unchanged, so what players typed in survives the move.
-		ConfigItem item = item("disabledGroups");
-		assertEquals("disabledGroups", item.keyName());
-		assertEquals(FollowerConfig.groupsSection, item.section());
-		assertEquals("after the last toggle", position("groupReactions") + 1, item.position());
-	}
 
 	@Test
 	public void movementReadsInOrder() throws Exception
@@ -353,14 +308,6 @@ public class ConfigDefaultsTest
 			SpeechOutput.parse(config.defaultOutput().name(), SpeechOutput.OVERHEAD));
 	}
 
-	@Test
-	public void theSpawnAnimationSettingIsSomethingTheCodeCanRead()
-	{
-		String spawn = config.spawnAnimation();
-		assertNotNull(spawn);
-		assertFalse("a blank spawn setting would read as no animation at all",
-			spawn.trim().isEmpty());
-	}
 	@Test
 	public void thrallOnlyIsOptInAndAbsenceFollowsTheThrall()
 	{

@@ -991,7 +991,7 @@ class KeepingCompany
 
 	void sit()
 	{
-		int pose = config.restAnimation();
+		int pose = 10061;
 		if (pose <= 0)
 			return;
 		putScrollAway();

@@ -36,7 +36,6 @@ public enum SpeechOutput
 		return this == CHATBOX || this == BOTH;
 	}
 
-	@Override
 	public String toString()
 	{
 		return label;
