@@ -1,6 +1,6 @@
 # C5 New places
 
-**Now:** built (D36, D37): 15 area rules, 77 lines, `NewPlacesTest`. Giants' Foundry heard in game (D38); Soul Wars, the Sepulchre and the LMS islands not tried yet.
+**Now:** built (D36, D37): 15 area rules, 77 lines, `NewPlacesTest`. Giants' Foundry heard in game (D38); LMS matched inside its instance but lost to the gap, left as is (D44); Soul Wars and the Sepulchre checked in game (D45).
 
 **Regions.** M = label on the game's own map (cache, 2026-12-11).
 R = RuneLite's Discord plugin list.

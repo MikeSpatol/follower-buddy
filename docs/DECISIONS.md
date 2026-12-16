@@ -178,3 +178,28 @@
   README counts are parked on branch `feat/area-depth`, cut from
   `feat/common-activities`; the release branch keeps only the draft, this log
   and the check.py change, so the plugin ships without C4.
+- D44 2026-12-15: LMS tried in game. `area-last-man-standing` matched inside
+  the instance (raw region 53743), so `anyLoadedRegion` sees through it, but
+  the line was held by the gap 25 s after another line and, having one chance,
+  was dropped. Mike: "Leave it as is", so no `waits` flag; it plays when the
+  gap allows. Soul Wars and the Sepulchre are still untried.
+- D45 2026-12-15: Mike checked everything left untested in game and it looks
+  good ("the test for 1 look good"; "All of item 1"): Soul Wars and the
+  Hallowed Sepulchre; Gemstone Crab, Tempoross, Vespula and Doom of Mokhaiotl;
+  clue and Slayer triggers, "Don't say that", the quiet moments and the
+  Talk-to topics. The transcript shows the Soul Wars line (16:03, region
+  8748); the rest is Mike's report.
+- D46 2026-12-15: Smoke step 5 failed for Mike: walking out of sight of a
+  parked follower snapped it back. Cause: the 40-tile stay leash
+  (`FollowerEntity.STAY_LEASH`, unchanged since the first commit); with a
+  120-tile draw distance the follower stays in view past 40. Mike: "Keep 40,
+  reword step", so the step now says walk 15 to 30 tiles away. Stay that holds
+  past the loaded map is left for a later release.
+- D47 2026-12-15: Step 5 re-run on the full build with the transcript, at
+  Minimal chattiness (45 s gap). The reunion was detected (`stay-reunion` held
+  18:20:55) but `stay-start`, `stay-reunion` and `comforted` were all held by
+  the gap after the login greeting (18:20:21) and, having one chance, dropped.
+  Option offered: make the three occasions (8 s gap). Mike: "Leave as is", so
+  Minimal stays strict and step 5 now says to leave a quiet minute. Step 2
+  passed (Mike's report; mood-low-idle and mood-high-idle matched after the
+  mood commands).

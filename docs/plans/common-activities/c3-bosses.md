@@ -67,7 +67,7 @@ chest), and the follower's count covers all 39.
 - Shared rules stay shared in every moment (Titans, Kings). A King dying fires
   the Kings' after-kill rule; the hour's cooldown keeps it to one line.
 
-**May not fire** [unverified, check in game]: Tempoross is subdued rather than
+**May not fire** (checked in game 2026-12-15, looks good per Mike, D45): Tempoross is subdued rather than
 killed, so `npcKill` may never fire for it; the same may hold for the Gemstone
 Crab and Hespori. If so, that boss's after-kill line moves to `killCount` with
 its name, or it keeps sight lines only. As built (D32): Tempoross answers its
