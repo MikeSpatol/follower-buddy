@@ -14655,7 +14655,7 @@
       "about": "Encouragement now and then during a boss fight.",
       "group": "combat",
       "priority": 40,
-      "cooldownMs": 45000,
+      "cooldownMs": 90000,
       "when": {
         "type": "all",
         "conditions": [

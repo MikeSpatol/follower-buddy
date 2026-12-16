@@ -2279,7 +2279,7 @@ Each entry: **when** it fires (plain English of the condition tree), **does** (a
 > Encouragement during a boss fight, where the ordinary cheer stands aside.
 
 - **when:** a boss fight AND a 12% roll
-- **pacing:** priority 40, cooldown 45s
+- **pacing:** priority 40, cooldown 1m
 
 - Stay sharp.
 - Mind the big one.

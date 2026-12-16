@@ -203,3 +203,13 @@
   Minimal stays strict and step 5 now says to leave a quiet minute. Step 2
   passed (Mike's report; mood-low-idle and mood-high-idle matched after the
   mood commands).
+- D48 2026-12-15: Boss cheers repeated in Mike's 40-minute boss fight (16:35
+  to 17:11, r6556): `combat-cheer-boss` said 54 times, 23 of the session's 24
+  repeats within a dozen. Cause: 5 of its 12 lines had reached the wear limit
+  (`SpeechRule.TIRED_AFTER`, 20 sayings) and stood aside, so 7 lines cycled;
+  the 5 were never said. Probe on the real picker, average repeats in that
+  fight: now 14.3; keep 12 in play 0.0; 12 more lines 0.9; cooldown doubled
+  3.3. Mike chose doubling the cooldown (45 s to 90 s), in 1.5.5.
+  `ShadowedRulesTest.aBossFightHasOneCheerNotTwo` now holds 90 s between
+  cheers. The wear shrink itself is unchanged and can do the same to other
+  busy rules.
